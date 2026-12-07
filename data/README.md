@@ -487,3 +487,9 @@ are in [`checks/roster_vocabulary.csv`](checks/roster_vocabulary.csv).
 | `checks/roster_*.csv` | ledgers: changes, vocabulary, unsettled cells, the blind check |
 
 <!-- rosters:end -->
+
+## Direct and indirect election of the sarpanch
+
+The [2020 amendment](raw/legislation/act_2020_ii.pdf), sections 5 and 12, returned the selection of the sarpanch to the elected council. It preserved the direct procedure for elections already ordered or underway. The [2022 amendment](raw/legislation/act_2022_xlii.pdf) restored direct elections effective July 27, 2022. An intervening council election can therefore fall outside the direct sarpanch returns. When linking two direct elections, check the individual GP’s intervening election history.
+
+The archived texts come from the [Maharashtra government document archive](https://cdnbbsr.s3waas.gov.in/s36a4cbdaedcbda0fa8ddc7ea32073c475/uploads/2025/02/2025021079046922.pdf) and the [Bombay High Court legislation archive](https://bombayhighcourt.gov.in/bhc/libweb/legislation/acts/Stateact/2022acts/2022.42.pdf).

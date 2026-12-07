@@ -1,7 +1,7 @@
 {
  "data/README.md": {
-  "sha256": "a7fa9e33e948d24158751878ac9b3eac00d3d60c3aad7e753607f4e9fbea2cc3",
-  "bytes": 40950
+  "sha256": "68318bdafc1d738ca1b2c805855a817193d7e0bda0b6cbc8de8b4a9faf59bca6",
+  "bytes": 41820
  },
  "data/checks/alias_review.csv": {
   "sha256": "208e8ea216f5d462eb44bf239c46675ac9780e5884e716cee96b4d7a88b323a6",
@@ -909,6 +909,14 @@
   "sha256": "e68a927921e20b47baa1017add84bc13483c84e6580f0414f3e1e4f221a641e4",
   "bytes": 32120,
   "rows": 142
+ },
+ "data/raw/legislation/act_2020_ii.pdf": {
+  "sha256": "df917acad2a6a9796d3a84e6b634dbf11e44c2c2cca9fdbce2164fbfa01523b3",
+  "bytes": 96556
+ },
+ "data/raw/legislation/act_2022_xlii.pdf": {
+  "sha256": "fde15cf99e8968a41e8bd1ff27433f64ad211e53cbcf8e54f0b966b4244a1886",
+  "bytes": 135616
  },
  "data/raw/sec/counting/2022-12-18_sarpanch_counting.xls": {
   "sha256": "8789168a9fe7f78bf57329b6bf323ad2e6fd674c5b4def69ce163d50d8c700bd",
