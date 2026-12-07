@@ -48,10 +48,6 @@ def build():
         )
     )
     exact = boundaries.full_description_agrees.eq(True) & boundaries.counts_agree.eq(True)
-    reviewed = pd.read_csv(BASE / "reference/winner_sex_review_2026.csv").set_index("ward_no")
-    eligible = published.loc[exact & published.woman_reserved.eq(0)]
-    if not reviewed.index.is_unique or set(eligible.index) != set(reviewed.index) or not eligible.winner.equals(reviewed.winner.reindex(eligible.index)):
-        raise ValueError("Review the winners in geographically matched open wards")
     # The author's four matched groups include 55 wards reserved in 2002.
     groups = {"1_NN": (0, 0), "2_RN": (1, 0), "3_NR": (0, 1), "4_RR": (1, 1)}
     ot = original.loc[original.groups_raw.isin(groups)].copy()
@@ -105,7 +101,7 @@ def build():
             "reviewed winner",
             current[2017].reserved_woman[exact],
             published.woman_reserved[exact],
-            reviewed.winner_woman,
+            published.winner_woman_reviewed[exact],
             current[2017].reserved_caste[exact],
             published.caste_reservation[exact],
         ),

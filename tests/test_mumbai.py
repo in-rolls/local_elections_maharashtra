@@ -144,6 +144,11 @@ def test_2026_gazette_coverage_and_wrapped_vote_rows():
     """All wards reconcile, including three rows whose votes wrap with the party."""
     rows = {r["ward_no"]: r for r in parse.winners_2026()}
     assert set(rows) == {str(i) for i in range(1, 228)}
+    reviewed = [r for r in rows.values() if r["winner_woman_reviewed"] != ""]
+    assert len(reviewed) == 113
+    assert sum((r["sec_gender_reported"] == "F") != bool(int(r["winner_woman_reviewed"])) for r in reviewed) == 11
+    assert rows["95"]["winner_woman_reviewed"] == "0"
+    assert rows["212"]["sec_votes"] == 8848
     assert rows["1"]["votes"] == 7544
     assert rows["143"]["votes"] == 5264
     assert rows["227"]["votes"] == 6131

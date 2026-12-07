@@ -656,6 +656,15 @@
   "sha256": "df7771111f020b151605387e498dacd9365b76e083c0d2d918945f20ee405712",
   "bytes": 881360
  },
+ "data/maharashtra/raw/mumbai/source_review/sec_statement_7.pdf": {
+  "sha256": "bb2a5e451b26b3efae5c3730180e648c4232e228b6689e42ab92a050d0a9cef1",
+  "bytes": 453080
+ },
+ "data/maharashtra/raw/mumbai/source_review/sec_statement_7_transcription.csv": {
+  "sha256": "a4a8430e9bac3872bac9d824b890e83022a225a2b9df0743e852c319b43e7c79",
+  "bytes": 70534,
+  "rows": 227
+ },
  "data/maharashtra/raw/mumbai/source_review/ward_107_reporting_2026.html": {
   "sha256": "d0dc786c38d26d870f03c92c8c0ef6484ad82686c30b63edd43584b6e5d881cf",
   "bytes": 798414
@@ -663,6 +672,10 @@
  "data/maharashtra/raw/mumbai/source_review/ward_172_reporting.html": {
   "sha256": "7c613ddbdf6204914c403eebe013559f632b997204d40b9ee87b44fde8dabe6d",
   "bytes": 265703
+ },
+ "data/maharashtra/raw/mumbai/source_review/ward_98_reporting_2026.html": {
+  "sha256": "7e120111f355c686e3fbd2bab79c2b42bb4501a66068a5dec1b65cd1b66e91a3",
+  "bytes": 323165
  },
  "data/maharashtra/raw/mumbai/source_review/ward_chart_2012.pdf": {
   "sha256": "496b04affbf2c6ef81a2be1e25e46c0a12481372dc795a0a81cdb96bb39cf07d",
@@ -678,8 +691,8 @@
   "bytes": 368
  },
  "data/maharashtra/readme.md": {
-  "sha256": "7af2de3b5914dff75ceff3cd27ec46206b881f2e0b741c4edc54aca68b0916b0",
-  "bytes": 2220
+  "sha256": "cc8f979606b956d255e356a4168242f2aec2fb1b81a3a6789e9cb8e9cead129a",
+  "bytes": 2251
  },
  "data/maharashtra/reference/reservation_review.csv": {
   "sha256": "47255578cb74d88cd0eef2e36b019f81c3d1c4f02abb4b2c113af7be38aff2e0",
@@ -692,9 +705,9 @@
   "rows": 18
  },
  "data/maharashtra/reference/winner_sex_review_2026.csv": {
-  "sha256": "cb0c58b18ea4e712429bea57a34d983b7e8f980068b95244ff0268ed24951642",
-  "bytes": 2272,
-  "rows": 38
+  "sha256": "614b4f0fb31d31657fda0fc1821837284718c5ffac768dff0c4d4448aab0de75",
+  "bytes": 6622,
+  "rows": 113
  },
  "data/maharashtra/release/mumbai/bhavnani_comparison_1997_2002.parquet": {
   "sha256": "7e4d9ff1e90dcbc317c3200ec698132bcc0ec247efed229b4c26e2e2806511f3",
@@ -747,8 +760,8 @@
   "rows": 227
  },
  "data/maharashtra/release/mumbai/bmc_winners_2026.csv": {
-  "sha256": "93e5e4c96018d115a480667571f7fb3adae4efcecadb851e02e339b8a90fc4c9",
-  "bytes": 103736,
+  "sha256": "100e098c5fb44b02e87e7e79a4fe44a3a6bd487f25f16be92ae208227a4f8a02",
+  "bytes": 111443,
   "rows": 227
  },
  "data/maharashtra/release/mumbai/historical_dictionary.csv": {
@@ -775,8 +788,8 @@
   "rows": 1361
  },
  "data/maharashtra/release/mumbai/ward_crosswalk_2017_2026.csv": {
-  "sha256": "57597ddec012a36594e0ee284305722ec51d2cee05687eeacad7d98e7fe6064a",
-  "bytes": 614575,
+  "sha256": "e5aff60c751e78a091c4e14031b672c7bee9646de6a51aa87fbd848f865772e1",
+  "bytes": 616613,
   "rows": 227
  },
  "data/maharashtra/release/mumbai/ward_transitions.csv": {
@@ -829,8 +842,8 @@
   "bytes": 197755
  },
  "data/maharashtra/source_review.md": {
-  "sha256": "e1f4607501a9049b665819b59662eae99206af3419c3f1efc1b32076e0830e02",
-  "bytes": 8780
+  "sha256": "fe429339c5e94a45a2d6fdc2b2188e734b769a94cfd08b6d1599f942bbf2625f",
+  "bytes": 9166
  },
  "data/manual/aliases.csv": {
   "sha256": "bf87a05d39247a3406d783d68f6b6272713043e6447462d07ab97ce8db3e6d09",
@@ -893,9 +906,9 @@
   "rows": 3014
  },
  "data/raw/fetch_log.csv": {
-  "sha256": "e7efb70682d1e44fca4ebfc4f3c3ecfaec4ad1bd494cc4cdc03c0e89352cafd0",
-  "bytes": 31135,
-  "rows": 139
+  "sha256": "e68a927921e20b47baa1017add84bc13483c84e6580f0414f3e1e4f221a641e4",
+  "bytes": 32120,
+  "rows": 142
  },
  "data/raw/sec/counting/2022-12-18_sarpanch_counting.xls": {
   "sha256": "8789168a9fe7f78bf57329b6bf323ad2e6fd674c5b4def69ce163d50d8c700bd",

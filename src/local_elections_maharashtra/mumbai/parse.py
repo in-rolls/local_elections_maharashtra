@@ -594,6 +594,26 @@ def reservations_2026():
     return rows
 
 
+def statement_7():
+    """Read the winner column directly from the SEC's all-city Statement 7."""
+    source = f"{REVIEW_DIR}/sec_statement_7.pdf"
+    text = subprocess.check_output(["pdftotext", "-layout", str(ROOT / source), "-"], text=True)
+    pattern = re.compile(r"^\s*BMC\s+(\d+)\s+(\d+)\s+(\d+)\s+(\S+).*?\s+([FM])\s+(?:[^\d]*?\s+)?(\d[\d,]*)\s+")
+    winners = {}
+    for page, body in enumerate(text.split("\f"), 1):
+        for line in body.splitlines():
+            match = pattern.match(line)
+            if match:
+                serial, ward, seat, reservation, gender, votes = match.groups()
+                if ward in winners or not serial == ward == seat:
+                    raise ValueError(f"Unexpected BMC row on Statement 7 page {page}")
+                winners[ward] = dict(sec_gender_reported=gender, sec_statement_page=page,
+                                     sec_reservation=reservation, sec_votes=int(votes.replace(",", "")))
+    if set(winners) != {str(i) for i in range(1, WARDS + 1)}:
+        raise ValueError("Incomplete BMC winner coverage in Statement 7")
+    return winners
+
+
 def winners_2026():
     """Check all compiled winner vote counts against the January 19 gazette."""
     text = subprocess.run(
@@ -603,6 +623,12 @@ def winners_2026():
         text=True,
     ).stdout
     reservations = reservations_2026()
+    statement = statement_7()
+    with (ROOT / "data/maharashtra/reference/winner_sex_review_2026.csv").open() as stream:
+        review_rows = list(csv.DictReader(stream))
+    reviews = {r["ward_no"]: r for r in review_rows}
+    if len(reviews) != len(review_rows) or set(reviews) != {w for w, r in reservations.items() if not r["woman_reserved"]}:
+        raise ValueError("Expected one reviewed winner per gender-open ward")
     official = {}
     pending = None
     for page, body in enumerate(text.split("\f"), 1):
@@ -629,6 +655,12 @@ def winners_2026():
     for row in compiled:
         ward = row["Ward No."]
         votes, page = official[ward]
+        sec = statement[ward]
+        review = reviews.get(ward, {})
+        if review and (review["winner"] != row["Elected Candidate Name"] or review["winner_woman"] not in {"0", "1"}):
+            raise ValueError(f"2026 ward {ward}: review names or codes differ")
+        if sec["sec_votes"] != votes:
+            raise ValueError(f"2026 ward {ward}: SEC and gazette votes differ")
         if int(row["Valid Votes Received"]) != votes:
             raise ValueError(f"2026 ward {ward}: compiled votes disagree with gazette")
         out.append(
@@ -644,6 +676,11 @@ def winners_2026():
                 "source_page": page,
                 "name_party_source_path": WINNERS_2026,
                 **reservations[ward],
+                **sec,
+                "winner_woman_reviewed": review.get("winner_woman", ""),
+                "review_source_file": review.get("source_file", ""),
+                "review_pdf_page": review.get("pdf_page", ""),
+                "review_evidence": review.get("evidence", ""),
                 "verification": ("all_vote_counts_match_gazette;names_parties_from_opencity"),
             }
         )

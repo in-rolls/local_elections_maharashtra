@@ -66,6 +66,9 @@ def build():
                 description_2025=route,
                 prior_quota=old.at[predecessor, "woman_reserved"],
                 current_quota=new.at[ward, "woman_reserved"],
+                prior_caste=old.at[predecessor, "caste_reservation"],
+                female_reviewed=new.at[ward, "winner_woman_reviewed"],
+                female_sec=int(new.at[ward, "sec_gender_reported"] == "F"),
                 current_caste=new.at[ward, "caste_reservation"],
             )
         )
