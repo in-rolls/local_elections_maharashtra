@@ -13,6 +13,7 @@ dependencies = [
     "openpyxl>=3.1.5",
     "pandas>=2.3",
     "pyarrow>=21",
+    "rapidfuzz>=3.14.7",
     "xlrd>=2.0",
 ]
 
@@ -24,6 +25,7 @@ Issues = "https://github.com/in-rolls/local_elections_maharashtra/issues"
 dev = ["ruff>=0.14", "pytest>=8"]
 
 [tool.ruff]
+extend-exclude = ["data/maharashtra/raw"]
 line-length = 130
 target-version = "py312"
 

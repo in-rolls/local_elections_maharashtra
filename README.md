@@ -1,4 +1,4 @@
-# Maharashtra Sarpanch Elections, 2017-2024
+# Maharashtra Local Elections
 
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC0 1.0](https://img.shields.io/badge/data-CC0%201.0-lightgrey.svg)](#license)
@@ -10,6 +10,10 @@ to the committed file and row it was read from.
 
 This is a sister repository of [in-rolls/local_elections](https://github.com/in-rolls/local_elections).
 Column names follow that repository's pooled schema.
+
+## Mumbai municipal elections
+
+[Municipal sources and release tables](data/maharashtra/) cover BMC wards from 1997 through 2026. The [source review](data/maharashtra/source_review.md) documents the inputs and the limits of comparisons across elections. Run `make mumbai` to rebuild the final tables and `make mumbai-check` to check them. The national repository imports these tables at a pinned revision. The rural sarpanch collection follows below.
 
 ## Status: read this first
 

@@ -16,7 +16,7 @@ admit:
 collect:
 	@echo "Sources were downloaded manually from the SEC portal; see data/README.md. Nothing to collect."
 
-data:
+data: mumbai
 	$(PY) -m local_elections_maharashtra.build.release
 	$(PY) -m local_elections_maharashtra.build.rosters
 	$(MAKE) checks readme manifest
@@ -37,5 +37,18 @@ lint:
 test:
 	$(PY) -m pytest -q
 
-check: lint test
+check: lint test mumbai-check
 	$(PY) -m local_elections_maharashtra.build.manifest verify
+
+.PHONY: mumbai mumbai-check mumbai-harvest mumbai-boundaries
+mumbai:
+	$(PY) -m local_elections_maharashtra.mumbai.parse
+
+mumbai-check:
+	$(PY) -m local_elections_maharashtra.mumbai.validate
+
+mumbai-harvest:
+	$(PY) -m local_elections_maharashtra.mumbai.harvest
+
+mumbai-boundaries:
+	$(PY) -m local_elections_maharashtra.mumbai.boundaries
