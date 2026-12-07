@@ -231,3 +231,16 @@ def test_historical_verify_detects_output_tampering(tmp_path):
         stream.write(b"tamper")
     with pytest.raises(ValueError, match="output checksum mismatch"):
         historical.verify_release(tmp_path)
+
+
+def test_transition_release_keeps_assignment_denominators_and_validated_outcomes():
+    from local_elections_maharashtra.mumbai import transitions
+
+    frame = transitions.build()
+    assert not frame.duplicated(["prior_year", "year", "outcome_source", "ward_no"]).any()
+    original = frame.loc[frame.year == 2002]
+    assert len(original) == 173
+    assert original.current_quota.eq(0).sum() == 118
+    latest = frame.loc[frame.year == 2026]
+    assert len(latest) == 67
+    assert latest.loc[latest.current_quota == 0, "female"].notna().sum() == 38

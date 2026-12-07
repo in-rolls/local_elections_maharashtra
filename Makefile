@@ -43,6 +43,7 @@ check: lint test mumbai-check
 .PHONY: mumbai mumbai-check mumbai-harvest mumbai-boundaries
 mumbai:
 	$(PY) -m local_elections_maharashtra.mumbai.parse
+	$(PY) -m local_elections_maharashtra.mumbai.transitions
 
 mumbai-check:
 	$(PY) -m local_elections_maharashtra.mumbai.validate
