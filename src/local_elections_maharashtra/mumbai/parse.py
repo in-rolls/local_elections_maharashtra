@@ -177,6 +177,7 @@ SERVICE_ITEMS = [
 COUNCILLOR_FIELDS = {
     "name": "councillor",
     "woman": "councillor_woman",
+    "sex": "councillor_sex_raw",
     "party": "councillor_party",
     "age": "councillor_age",
     "education_level": "councillor_education",

@@ -753,8 +753,8 @@
   "rows": 144
  },
  "data/maharashtra/release/mumbai/praja_ward_ratings_2011_2018.csv": {
-  "sha256": "4a42bc20ac4309d7477a43996d84ad10875f44e11efdc966266fe93c8e4c1fc2",
-  "bytes": 574007,
+  "sha256": "c01d8989787d771ee54181fab55727fb0663e623e2dfb8820ec5e1585ec732bf",
+  "bytes": 582147,
   "rows": 1361
  },
  "data/maharashtra/release/mumbai/winner_sex_source_audit_2012_2017.parquet": {
