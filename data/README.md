@@ -493,3 +493,22 @@ are in [`checks/roster_vocabulary.csv`](checks/roster_vocabulary.csv).
 The [2020 amendment](raw/legislation/act_2020_ii.pdf), sections 5 and 12, returned the selection of the sarpanch to the elected council. It preserved the direct procedure for elections already ordered or underway. The [2022 amendment](raw/legislation/act_2022_xlii.pdf) restored direct elections effective July 27, 2022. An intervening council election can therefore fall outside the direct sarpanch returns. When linking two direct elections, check the individual GP’s intervening election history.
 
 The archived texts come from the [Maharashtra government document archive](https://cdnbbsr.s3waas.gov.in/s36a4cbdaedcbda0fa8ddc7ea32073c475/uploads/2025/02/2025021079046922.pdf) and the [Bombay High Court legislation archive](https://bombayhighcourt.gov.in/bhc/libweb/legislation/acts/Stateact/2022acts/2022.42.pdf).
+
+
+## Candidate GP links
+
+`release/gp_link_candidates.parquet` has one row per exact printed district, block, and GP name shared by two ordinary election years (2017–2022 or 2018–2023). Both endpoint years and all three place names form the row key. The file covers only exact spellings. For ambiguity and intervening-event checks, letter case, Unicode representation, and whitespace may vary. Numbers, punctuation, and village-name qualifiers remain significant.
+
+`from_event_ids` and `to_event_ids` identify the ordinary SEC returns at the endpoints. A pipe separates IDs when several records match. Every ID, including those in the three evidence fields below, joins to `seat_event_id` in `sarpanch_results.parquet`, which records the SEC programme, source file, row, and reported quota.
+
+| Disposition, in order of precedence | Evidence |
+|---|---|
+| `ambiguous_endpoint` | An endpoint year has multiple ordinary events under the normalized place name, or the return flags a shared place name. |
+| `conflicting_quota` | The ward-seat and counting reports disagree on an endpoint reservation. |
+| `intervening_event` | At least one other event certainly falls between the endpoints. Its ID appears in `intervening_general_ids` or `intervening_by_election_ids`. |
+| `unresolved_event_order` | Another event could fall within the interval. Its ID appears in `uncertain_order_ids`. |
+| `candidate` | Both endpoints are unique, with no recorded interruption or unresolved event order. Geographic and mandate continuity require separate evidence. |
+
+A programme date fixes the day. A year alone allows any date within that calendar year. An undated programme can overlap either interval. Blank evidence fields for ambiguous or conflicting endpoints indicate that chronology was not assessed. For example, SEC returns for Ropale Kh. in Madha block, Solapur, occur in October 2017, September 2018, and December 2022. The middle return puts the apparent 2017–2022 pair in `intervening_event`.
+
+The returns omit indirectly elected heads in some programmes. Delayed elections, new GPs, name changes and boundary changes also affect continuity. Candidate status alone cannot establish the next election, length of service, or an unchanged electorate. Run `python -m local_elections_maharashtra.build.gp_link_candidates` after building the sarpanch returns to reproduce the file.

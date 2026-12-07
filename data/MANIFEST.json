@@ -1,7 +1,7 @@
 {
  "data/README.md": {
-  "sha256": "68318bdafc1d738ca1b2c805855a817193d7e0bda0b6cbc8de8b4a9faf59bca6",
-  "bytes": 41820
+  "sha256": "694e529409427e9230ff4afda9b386a109505675be70eb5b01442f19eb7f35ef",
+  "bytes": 44196
  },
  "data/checks/alias_review.csv": {
   "sha256": "208e8ea216f5d462eb44bf239c46675ac9780e5884e716cee96b4d7a88b323a6",
@@ -1165,6 +1165,24 @@
  "data/raw/sec/ward_seat/Ward_seat_details_report_24_11_2026_prog375.xls": {
   "sha256": "94ee512827f6cd11991ea4b6457b658adc42ad11de8cea29758e3073111754ca",
   "bytes": 2076
+ },
+ "data/release/gp_link_candidates.parquet": {
+  "sha256": "e3de51fac82a4fd247865fa3e98daa1ab2b2af297cb4adf0f3ff342ad8579631",
+  "bytes": 215424,
+  "rows": 5285,
+  "schema": {
+   "district": "large_string",
+   "block": "large_string",
+   "gram_panchayat": "large_string",
+   "from_year": "int64",
+   "to_year": "int64",
+   "from_event_ids": "large_string",
+   "to_event_ids": "large_string",
+   "disposition": "large_string",
+   "intervening_general_ids": "large_string",
+   "intervening_by_election_ids": "large_string",
+   "uncertain_order_ids": "large_string"
+  }
  },
  "data/release/sarpanch_candidates.parquet": {
   "sha256": "e858c20174e8bc5a9c4d67727ffe23ec5997c8e20e6cddbcf178a81cc556cef4",

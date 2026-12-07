@@ -18,6 +18,7 @@ collect:
 
 data: mumbai
 	$(PY) -m local_elections_maharashtra.build.release
+	$(PY) -m local_elections_maharashtra.build.gp_link_candidates
 	$(PY) -m local_elections_maharashtra.build.rosters
 	$(MAKE) checks readme manifest
 

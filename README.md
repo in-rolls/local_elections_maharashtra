@@ -54,6 +54,10 @@ Column names follow that repository's pooled schema.
 Sources, every column, what was changed from the sources, known issues and the checks are in
 [data/README.md](data/README.md).
 
+## Candidate GP links across elections
+
+The [candidate links](data/release/gp_link_candidates.parquet) list every exact district, block, and GP name appearing in ordinary sarpanch returns in both 2017 and 2022 or both 2018 and 2023. Each row identifies the endpoint returns and any observed intervening elections. The [field definitions and limitations](data/README.md#candidate-gp-links) explain how to trace each event to its SEC source.
+
 ## Sarpanch reservation rosters, 1995-2020
 
 A second table gives the category each GP's sarpanch seat was reserved for in each round from
