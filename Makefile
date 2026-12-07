@@ -44,6 +44,7 @@ check: lint test mumbai-check
 mumbai:
 	$(PY) -m local_elections_maharashtra.mumbai.parse
 	$(PY) -m local_elections_maharashtra.mumbai.transitions
+	$(PY) -m local_elections_maharashtra.mumbai.ward_crosswalk
 
 mumbai-check:
 	$(PY) -m local_elections_maharashtra.mumbai.validate
