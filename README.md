@@ -1,5 +1,7 @@
 # Maharashtra Local Elections
 
+Start with the [year-first catalog](data/release/CATALOG.md) or [catalog.csv](data/release/catalog.csv). The [guide](data/README.md#year-first-tables) explains the undated records and source tables.
+
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Data: CC0 1.0](https://img.shields.io/badge/data-CC0%201.0-lightgrey.svg)](#license)
 

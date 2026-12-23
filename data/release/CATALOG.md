@@ -1,0 +1,30 @@
+# Election tables
+
+Annual results omit nine undated events retained in [the source](sarpanch_results.parquet). See [definitions](../README.md) before pooling.
+
+| Table | Rows | Coverage | Built from |
+|---|---:|---|---|
+| [1997/municipal_corporation_ward_candidates.parquet](1997/municipal_corporation_ward_candidates.parquet) | 2,725 | Mumbai only | [data/maharashtra/release/mumbai/bmc_candidates_1997.csv](../../data/maharashtra/release/mumbai/bmc_candidates_1997.csv) |
+| [2002/municipal_corporation_ward_candidates.parquet](2002/municipal_corporation_ward_candidates.parquet) | 2,065 | Mumbai only | [data/maharashtra/release/mumbai/bmc_candidates_2002.csv](../../data/maharashtra/release/mumbai/bmc_candidates_2002.csv) |
+| [2007/municipal_corporation_ward_seats.parquet](2007/municipal_corporation_ward_seats.parquet) | 227 | Mumbai only | [data/maharashtra/release/mumbai/bmc_seats_2007.csv](../../data/maharashtra/release/mumbai/bmc_seats_2007.csv) |
+| [2012/municipal_corporation_ward_candidates.parquet](2012/municipal_corporation_ward_candidates.parquet) | 2,115 | Mumbai only | [data/maharashtra/release/mumbai/bmc_candidates_2012.csv](../../data/maharashtra/release/mumbai/bmc_candidates_2012.csv) |
+| [2012/municipal_corporation_ward_results.parquet](2012/municipal_corporation_ward_results.parquet) | 227 | Mumbai only | [data/maharashtra/release/ulb_ward_2012.csv](../../data/maharashtra/release/ulb_ward_2012.csv) |
+| [2017/gp_head_candidates.parquet](2017/gp_head_candidates.parquet) | 15,872 | Maharashtra SEC reports | [data/release/sarpanch_candidates.parquet](../../data/release/sarpanch_candidates.parquet) |
+| [2017/gp_head_results.parquet](2017/gp_head_results.parquet) | 5,337 | Maharashtra SEC reports | [data/release/sarpanch_results.parquet](../../data/release/sarpanch_results.parquet) |
+| [2017/municipal_corporation_ward_candidates.parquet](2017/municipal_corporation_ward_candidates.parquet) | 2,502 | Mumbai only | [data/maharashtra/release/mumbai/bmc_candidates_2017.csv](../../data/maharashtra/release/mumbai/bmc_candidates_2017.csv) |
+| [2017/municipal_corporation_ward_results.parquet](2017/municipal_corporation_ward_results.parquet) | 227 | Mumbai only | [data/maharashtra/release/ulb_ward_2017.csv](../../data/maharashtra/release/ulb_ward_2017.csv) |
+| [2018/gp_head_candidates.parquet](2018/gp_head_candidates.parquet) | 4,697 | Maharashtra SEC reports | [data/release/sarpanch_candidates.parquet](../../data/release/sarpanch_candidates.parquet) |
+| [2018/gp_head_results.parquet](2018/gp_head_results.parquet) | 2,174 | Maharashtra SEC reports | [data/release/sarpanch_results.parquet](../../data/release/sarpanch_results.parquet) |
+| [2019/gp_head_candidates.parquet](2019/gp_head_candidates.parquet) | 2,598 | Maharashtra SEC reports | [data/release/sarpanch_candidates.parquet](../../data/release/sarpanch_candidates.parquet) |
+| [2019/gp_head_results.parquet](2019/gp_head_results.parquet) | 1,359 | Maharashtra SEC reports | [data/release/sarpanch_results.parquet](../../data/release/sarpanch_results.parquet) |
+| [2020/gp_head_candidates.parquet](2020/gp_head_candidates.parquet) | 144 | Maharashtra SEC reports | [data/release/sarpanch_candidates.parquet](../../data/release/sarpanch_candidates.parquet) |
+| [2020/gp_head_results.parquet](2020/gp_head_results.parquet) | 48 | Maharashtra SEC reports | [data/release/sarpanch_results.parquet](../../data/release/sarpanch_results.parquet) |
+| [2022/gp_head_candidates.parquet](2022/gp_head_candidates.parquet) | 35,433 | Maharashtra SEC reports | [data/release/sarpanch_candidates.parquet](../../data/release/sarpanch_candidates.parquet) |
+| [2022/gp_head_results.parquet](2022/gp_head_results.parquet) | 9,505 | Maharashtra SEC reports | [data/release/sarpanch_results.parquet](../../data/release/sarpanch_results.parquet) |
+| [2023/gp_head_candidates.parquet](2023/gp_head_candidates.parquet) | 7,659 | Maharashtra SEC reports | [data/release/sarpanch_candidates.parquet](../../data/release/sarpanch_candidates.parquet) |
+| [2023/gp_head_results.parquet](2023/gp_head_results.parquet) | 2,352 | Maharashtra SEC reports | [data/release/sarpanch_results.parquet](../../data/release/sarpanch_results.parquet) |
+| [2024/gp_head_candidates.parquet](2024/gp_head_candidates.parquet) | 5 | Maharashtra SEC reports | [data/release/sarpanch_candidates.parquet](../../data/release/sarpanch_candidates.parquet) |
+| [2024/gp_head_results.parquet](2024/gp_head_results.parquet) | 1 | Maharashtra SEC reports | [data/release/sarpanch_results.parquet](../../data/release/sarpanch_results.parquet) |
+| [2026/municipal_corporation_ward_winners.parquet](2026/municipal_corporation_ward_winners.parquet) | 227 | Mumbai only | [data/maharashtra/release/mumbai/bmc_winners_2026.csv](../../data/maharashtra/release/mumbai/bmc_winners_2026.csv) |
+| [historical/gp_head_reservations.parquet](historical/gp_head_reservations.parquet) | 13,370 | RTI rosters in 35 talukas | [data/release/sarpanch_rti_reservations.parquet](../../data/release/sarpanch_rti_reservations.parquet) |
+| [linkage/gp_head_link_candidates.parquet](linkage/gp_head_link_candidates.parquet) | 5,285 | Selected election pairs | [data/release/gp_link_candidates.parquet](../../data/release/gp_link_candidates.parquet) |

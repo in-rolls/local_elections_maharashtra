@@ -1,0 +1,55 @@
+"""Reassemble each original using the public catalog, independently of the writer."""
+
+import csv
+import hashlib
+from collections import defaultdict
+
+import pyarrow as pa
+import pyarrow.parquet as pq
+
+from local_elections_maharashtra.paths import RELEASE, ROOT
+
+
+def test_round_trip():
+    groups = defaultdict(list)
+    with (RELEASE / "catalog.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == len({row["path"] for row in rows})
+    assert {p.relative_to(RELEASE).as_posix() for p in RELEASE.glob("*/*.parquet")} == {
+        row["path"] for row in rows
+    }
+    for row in rows:
+        path = RELEASE / row["path"]
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == row["sha256"]
+        part = pq.read_table(path)
+        assert part.num_rows == int(row["n_rows"])
+        if "year" in part.column_names:
+            assert set(part["year"].cast(pa.string()).to_pylist()) == {
+                row["year"] or None
+            }
+        groups[ROOT / row["source_table"]].append(part)
+    assert set(RELEASE.glob("*.parquet")) == {
+        p for p in groups if p.suffix == ".parquet"
+    }
+    assert len([p for p in groups if p.suffix == ".csv"]) == 8
+    for source, parts in groups.items():
+        actual = pa.concat_tables(parts)
+        if source.suffix == ".csv":
+            with source.open(newline="", encoding="utf-8-sig") as stream:
+                assert [list(row.values()) for row in actual.to_pylist()] == list(
+                    csv.reader(stream)
+                )[1:]
+        else:
+            expected = pq.read_table(source)
+            if "year" in expected.column_names:
+                assert expected["year"].null_count == (
+                    9 if source.name == "sarpanch_results.parquet" else 0
+                )
+                expected = expected.filter(expected["year"].is_valid())
+                order = [
+                    ("year", "ascending"),
+                    ("source_path", "ascending"),
+                    ("source_row_number", "ascending"),
+                ]
+                actual, expected = actual.sort_by(order), expected.sort_by(order)
+            assert actual.equals(expected), source

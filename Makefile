@@ -20,7 +20,12 @@ data: mumbai
 	$(PY) -m local_elections_maharashtra.build.release
 	$(PY) -m local_elections_maharashtra.build.gp_link_candidates
 	$(PY) -m local_elections_maharashtra.build.rosters
+	$(MAKE) catalog
 	$(MAKE) checks readme manifest
+
+.PHONY: catalog
+catalog:
+	$(PY) -m local_elections_maharashtra.build.catalog
 
 checks:
 	$(PY) -m local_elections_maharashtra.build.checks

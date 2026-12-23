@@ -512,3 +512,27 @@ The archived texts come from the [Maharashtra government document archive](https
 A programme date fixes the day. A year alone allows any date within that calendar year. An undated programme can overlap either interval. Blank evidence fields for ambiguous or conflicting endpoints indicate that chronology was not assessed. For example, SEC returns for Ropale Kh. in Madha block, Solapur, occur in October 2017, September 2018, and December 2022. The middle return puts the apparent 2017–2022 pair in `intervening_event`.
 
 The returns omit indirectly elected heads in some programmes. Delayed elections, new GPs, name changes and boundary changes also affect continuity. Candidate status alone cannot establish the next election, length of service, or an unchanged electorate. Run `python -m local_elections_maharashtra.build.gp_link_candidates` after building the sarpanch returns to reproduce the file.
+
+## Year-first tables
+
+Use [catalog.csv](release/catalog.csv) to select one office and record type across
+years. Paths are relative to this catalog. Each entry points back to a source
+table relative to the repository root. The original tables also support the
+national imports. Appending them to the annual views would count observations twice.
+
+The year follows the original election programme. The annual files contain 20,776 of
+20,785 sarpanch events. Nine lack a year and remain in the original results only.
+The historical RTI file uses roster rounds, including rounds
+without an identified election. The linkage/ pairs are possible matches across
+years. Check disposition before using a link.
+
+Village rows keep the original Parquet schema, including placeholders and NOTA
+tallies in the candidate files. Mumbai covers only the municipal corporation.
+The converted CSV columns are strings to preserve spelling, blank fields and
+leading zeros. Cast numeric values after checking the source dictionary.
+In particular the 2007 table describes seats and the 2026 file lists winners.
+Neither is an inventory of all candidates.
+
+Run `make catalog` to derive the views from the released tables and `make manifest`
+to update the full inventory after a deliberate change. `make data` does both.
+`make check` compares every included cell to the originals and checks the exclusion count.
