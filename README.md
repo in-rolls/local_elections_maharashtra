@@ -157,7 +157,22 @@ subset. Row 1 means the first data row after the header. The script compares
 four location and four period fields across the Excel sheet and CSV, then
 checks the reviewed subset by row number, ignoring outer whitespace.
 These files share a source. Agreement cannot verify the original transcription.
-The location flag compares district, block and English GP name with the released
-RTI roster after folding case and whitespace. Blank means incomplete geography.
-Spelling variants can evade the check. Verify against original documents before
-adding any values to the roster. Keep both review files private.
+
+`checks.csv` has one row per nonblank pending cell. It searches the published
+RTI roster using district, block and either English or Marathi GP name, folding
+case and whitespace. `roster_years_at_location` lists matching rounds.
+`same_roster_round` uses the roster's period mapping, including 2020 for
+2021-25. Blank indicates insufficient geography. Names can change or repeat.
+
+For `sec_check`, compare the reservation category and women's marker with
+one general election in the same district, block and English GP name. Require
+a unique location in the full workbook and one event in the comparison window.
+Use 2017–19 for 2015-20 and 2021–24 for 2021-25. Omit by-elections, undated
+records and 2020, when the round is unclear. These windows are assumptions.
+Join `seat_event_id` to `sarpanch_results.parquet` for SEC source provenance.
+When both recent workbook periods parse, `other_period_agrees` tests the
+same SEC event against the other period as a check on timing.
+
+Agreement applies only to comparable cells. Neither a match nor a difference
+settles what the original draw document printed. Check that document before
+adding values to the roster. Keep all review files private.

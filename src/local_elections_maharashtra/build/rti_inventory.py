@@ -5,12 +5,13 @@ import csv
 import hashlib
 import re
 import subprocess
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import openpyxl
 import pyarrow.parquet as pq
 
+from local_elections_maharashtra.build.rosters import TERMS, read_typed
 from local_elections_maharashtra.paths import MANUAL, RELEASE, ROOT
 
 ROSTERS = MANUAL / "rti_rosters"
@@ -100,6 +101,90 @@ def key(*names):
     return tuple(" ".join((v or "").casefold().split()) for v in names)
 
 
+def workbook_key(row):
+    return key(row["Districtname"], row["SubDistrictname"], row["LBName"])
+
+
+def result_index(results):
+    index = defaultdict(list)
+    for event in results:
+        year = event["year"]
+        if event["election_type"] != "General Election" or year is None:
+            continue
+        # The 2020 boundary is ambiguous between the draw and the election.
+        if 2017 <= year <= 2019:
+            period = "2015-20"
+        elif 2021 <= year <= 2024:
+            period = "2021-25"
+        else:
+            continue
+        place = key(event["district"], event["block"], event["gram_panchayat"])
+        index[place, period].append(event)
+    return index
+
+
+def compare_cells(pending, workbook, roster, results):
+    published = defaultdict(set)
+    for item in roster:
+        for name in (item["gram_panchayat"], item["gram_panchayat_devanagari"]):
+            if name:
+                published[key(item["district"], item["block"], name)].add(
+                    item["roster_year"]
+                )
+    frequencies = Counter(map(workbook_key, workbook))
+    index = result_index(results)
+    for row in pending:
+        place = workbook_key(row)
+        local = key(*place[:2], row["LBName_LL"])
+        years = set()
+        for location in (place, local):
+            if all(location):
+                years.update(published.get(location, ()))
+        for period in PERIODS:
+            if not row[period].strip():
+                continue
+            typed = read_typed(row[period])
+            matches = index.get((place, period), [])
+            event = {}
+            other_agrees = ""
+            if typed[0] is None:
+                status = "unparsed"
+            elif period not in ("2015-20", "2021-25"):
+                status = "outside_sec_years"
+            elif not all(place):
+                status = "missing_location"
+            elif frequencies[place] != 1 or len(matches) > 1:
+                status = "ambiguous"
+            elif not matches:
+                status = "no_match"
+            else:
+                event = matches[0]
+                observed = event["reserved_caste"], event["reserved_woman"]
+                if None in observed:
+                    status = "incomplete_sec"
+                else:
+                    status = "agree" if typed == observed else "disagree"
+                    other = "2015-20" if period == "2021-25" else "2021-25"
+                    alternative = read_typed(row[other])
+                    if alternative[0] is not None:
+                        other_agrees = alternative == observed
+            yield {
+                "original_row_number": row["original_row_number"],
+                **{k: row[k] for k in LOCATION},
+                "workbook_column": period,
+                "value_raw": row[period],
+                "roster_years_at_location": " ".join(map(str, sorted(years))),
+                "same_roster_round": (
+                    TERMS[period] in years if all(place) or all(local) else ""
+                ),
+                "sec_check": status,
+                "seat_event_id": event.get("seat_event_id", ""),
+                "year": event.get("year", ""),
+                "reserved_raw": event.get("reserved_raw", ""),
+                "other_period_agrees": other_agrees,
+            }
+
+
 def run(root):
     files = list(inventory(root))
 
@@ -114,20 +199,38 @@ def run(root):
     rows = read(source("Seat Reservations-GP Expiry Dates - Reservation Data.csv"))
     compare_sheet(source("Seat Reservations-GP Expiry Dates.xlsx"), rows)
     pending = list(remaining(rows, read(ROSTERS / "workbook_rows.csv")))
-    columns = ["district", "block", "gram_panchayat"]
-    table = pq.read_table(
-        RELEASE / "sarpanch_rti_reservations.parquet", columns=columns
+    roster = pq.read_table(
+        RELEASE / "sarpanch_rti_reservations.parquet",
+        columns=[
+            "district",
+            "block",
+            "gram_panchayat",
+            "gram_panchayat_devanagari",
+            "roster_year",
+        ],
     )
-    published = {key(*(r[c] for c in columns)) for r in table.to_pylist()}
-    for row in pending:
-        names = key(row["Districtname"], row["SubDistrictname"], row["LBName"])
-        row["same_location_in_roster"] = names in published if all(names) else ""
+    results = pq.read_table(
+        RELEASE / "sarpanch_results.parquet",
+        columns=[
+            "district",
+            "block",
+            "gram_panchayat",
+            "seat_event_id",
+            "year",
+            "election_type",
+            "reserved_raw",
+            "reserved_caste",
+            "reserved_woman",
+        ],
+    )
+    checks = list(compare_cells(pending, rows, roster.to_pylist(), results.to_pylist()))
 
     out = ROOT / "dist/rti-inventory"
     out.mkdir(parents=True, exist_ok=False)
     write(out / "files.csv", files)
     if pending:
         write(out / "pending.csv", pending)
+        write(out / "checks.csv", checks)
     print(len(files), "files,", len(pending), "workbook rows for review")
 
 
