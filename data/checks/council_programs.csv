@@ -1,0 +1,12 @@
+program,expected_rows,ward_files,counting_min,counting_max,possible_truncation
+271 Grampanchayat General Election Poll Date 04-08-2022,2051,1,5821,5821,False
+Amravati Division Gram Panchayat General Election - 2020 Date 15-01-2021,20993,2,58497,58497,False
+Aurangabad Division Grampanchayat General Election - 2020 Date 15-01-2021,34889,1,65535,86836,True
+Gadchiroli District Phase 1 Grampanchayat General Election - 2020 Date 15-01-2021,1639,1,3826,3826,False
+Gadchiroli District Phase 2 Grampanchayat General Election - 2020 Date 20-01-2021,1454,1,3833,3833,False
+Grampanchayat General Election Program - 2020 Dt 15-01-2021,602,1,1400,1400,False
+Kokan Division Grampanchayat General Election - 2020 Date 15-01-2021,6737,1,13104,13104,False
+Nagpur Division Grampanchayat General Election - 2020 Date 15-01-2021,9524,1,27754,27754,False
+Nashik Division Gram Panchayat General Election - 2020 Date 15-01-2021,22497,1,51150,51150,False
+Nashik Phase 2 Division Gram Panchayat General Election - 2020 Date 15-01-2021,331,1,836,836,False
+Pune Division Grampanchayat General Election - 2020 Date 15-01-2021,25111,1,55437,55437,False

@@ -65,6 +65,41 @@ and dated Local Government Directory records. The 2021 flag identifies leads
 for checking council records. It cannot establish indirect selection.
 See [sources, linkage rules and examples](data/sec_expiry.md#council-history).
 
+### Checking the January 2021 council list
+
+[Expected reports](data/checks/council_programs.csv) summarizes the
+[download log](data/search_log/files_examined.csv) by election program.
+The ten January programs account for 123,777 expected ward-seat rows.
+Amravati has two exports of 20,993 rows each. We count one per program.
+The last date outside January, August 4, 2022, adds 2,051 rows.
+A council can have several seats. These totals cannot measure council coverage.
+
+`counting_min` and `counting_max` describe separate vote-counting reports.
+`possible_truncation` flags a legacy Excel counting file with 65,535 rows
+plus its header. Aurangabad's HTML counting report has 86,836 rows.
+Neither file supplies a sarpanch result for that program.
+
+`make checks` rebuilds this inventory offline. With the private Ward Seat
+Details folder, run the following in the repository root.
+
+```sh
+.venv/bin/python -m local_elections_maharashtra.collect.council_reports "/path/to/Ward Seat Details Report"
+```
+
+The importer recognizes archived files by SHA-256 even when renamed.
+For regenerated files, use the original download name or the program
+name plus `.xls`. Supply a fresh directory with `--output` for a repeat run.
+Add `--include-august` to require the August program too.
+
+Local output in `dist/council-reports/` includes `programs.csv` and, when
+reports are available, `councils.csv`. Each council row groups one spelling
+of district, block and council within a program. Only a unique match after
+normalizing case and whitespace receives a workbook ID. Review ambiguous
+names and repeated IDs before counting councils. The importer rejects conflicting
+copies and exits unsuccessfully for missing reports or exports with only
+a structural match. A matching archived file establishes that a council appears
+in a ward report. It cannot identify how its sarpanch was selected.
+
 ## Candidate GP links across elections
 
 The [candidate links](data/release/gp_link_candidates.parquet) list every exact district, block, and GP name appearing in ordinary sarpanch returns in both 2017 and 2022 or both 2018 and 2023. Each row identifies the endpoint returns and any observed intervening elections. The [field definitions and limitations](data/README.md#candidate-gp-links) explain how to trace each event to its SEC source.
