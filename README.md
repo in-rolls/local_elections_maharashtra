@@ -138,3 +138,26 @@ Run `make year-first OUT=/path/to/new-directory` with the national
 PyArrow pin (23.0.1). For a source checkout, set
 `PYTHONPATH=/path/to/local_elections/src` before running Make.
 The export runs offline and requires a new output directory.
+
+### Review additional RTI material locally
+
+With Poppler's `pdfinfo` installed, run the following from the repository root
+with a fresh output directory. The original folder is private.
+
+```sh
+.venv/bin/python -m local_elections_maharashtra.build.rti_inventory "/path/to/maharashtra rti"
+```
+
+In ignored `dist/rti-inventory/`, `files.csv` groups copies by SHA-256 and
+checks membership in the roster document manifest. A workbook can be absent
+from that manifest even when some of its values are already in the release.
+
+`pending.csv` keeps rows with a nonblank period outside the reviewed workbook
+subset. Row 1 means the first data row after the header. The script compares
+four location and four period fields across the Excel sheet and CSV, then
+checks the reviewed subset by row number, ignoring outer whitespace.
+These files share a source. Agreement cannot verify the original transcription.
+The location flag compares district, block and English GP name with the released
+RTI roster after folding case and whitespace. Blank means incomplete geography.
+Spelling variants can evade the check. Verify against original documents before
+adding any values to the roster. Keep both review files private.
