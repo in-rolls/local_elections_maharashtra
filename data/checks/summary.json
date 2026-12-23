@@ -354,7 +354,7 @@
   "no district, taluka or GP name in the source row": 4
  },
  "alias_review_pairs": 6,
- "changes_rules": 65,
+ "changes_rules": 66,
  "accounting": {
   "files": 110,
   "balanced": 110
@@ -372,9 +372,10 @@
   "women_share_by_category": "info"
  },
  "release_mb": {
+  "gp_link_candidates.parquet": 0.2,
   "sarpanch_candidates.parquet": 3.0,
   "sarpanch_results.parquet": 1.8,
-  "sarpanch_rti_reservations.parquet": 0.3
+  "sarpanch_rti_reservations.parquet": 0.5
  },
  "columns": {
   "results": 58,

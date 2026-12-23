@@ -9,6 +9,7 @@ from local_elections_maharashtra.paths import CHECKS, DATA, MANUAL, RELEASE, ROO
 START, END = "<!-- rosters:start -->", "<!-- rosters:end -->"
 
 CHECK_TEXT = {
+    "workbook_only": "Priyadarshi Amar’s workbook, no page-level verification claimed",
     "two_readings": "two independent readings of the scan agree",
     "reading_agrees_workbook": "one reading of the scan agrees with the typed workbook",
     "corrected": "the typed value was corrected from the document (see `correction_reason`, `correction_source`)",
@@ -22,12 +23,13 @@ CHECK_TEXT = {
 STRATA = {"corrected": "corrected values", "handwritten": "handwritten pages", "reading_agrees_workbook": "one reading agreeing with the workbook",
           "reading_only": "values from the readings only", "sec_or_page": "SEC-backed or page-viewed", "two_readings": "two readings"}
 COLUMNS = {
+    "lbid": "Local body ID from the workbook snapshot, null without a unique link. Join to the coverage table using lbid and roster_year.",
     "district, block, gram_panchayat": "District, taluka and GP, whitespace tidied; typed values in the `*_raw` columns. For GPs not in the workbook, the name as the document prints it (Devanagari, `script` = `devanagari`)",
     "gram_panchayat_devanagari": "The GP's Devanagari name, from the workbook or the document",
     "tier, tier_local": "`gp_head`, `sarpanch`",
     "roster_year": "The reservation round as a year: 1995, 2000, 2005, 2010, 2015, 2020. No election year is assigned",
     "workbook_column, roster_year_basis": "The workbook column the value was typed in (null for values from the readings only); `workbook_column` or `document`",
-    "round_scope": "`partial` where the document lists only some categories for the round (values only for the GPs it lists), else `all`",
+    "round_scope": "`partial` where the document lists only some categories for the round (values only for the GPs it lists), `unknown` for workbook-only entries, otherwise `all`",
     "reserved_raw": "The value as typed in the workbook (after any correction), or as read from the document",
     "reserved_caste_local, reserved_caste": "`GEN`, `BCC`, `SC`, `ST`; pooled `NONE`, `BC`, `SC`, `ST`. A property of the seat",
     "reserved_woman": "1 women's seat, 0 not; null where the document gives the caste category only",
@@ -36,9 +38,10 @@ COLUMNS = {
     "transcription_corrected, correction_reason, correction_source": "Whether the typed value was corrected; why; the document and page",
     "document_check, document_check_detail": "How the released value was checked against the RTI document (see *How each value was checked*)",
     "workbook_remarks": "The research assistants' remark on the row, if any",
-    "transcription": "`workbook_2023` (typed by research assistants) or `rti_reading_2026` (from the scan readings only)",
+    "transcription": "`priyadarshi_workbook` (additional entries), `workbook_2023` (typed by research assistants) or `rti_reading_2026` (from the scan readings only)",
     "source_path, source_row_number, source_sha256, original_row_number": "The committed file and row the value comes from; its hash; the row in the original workbook",
-    "rti_documents, rti_document_kind, provenance_level": "The RTI replies for this taluka (see `manual/rti_rosters/documents.csv`); their kind; `document`",
+    "rti_documents, rti_document_kind, provenance_level": "The RTI replies for this taluka (see `manual/rti_rosters/documents.csv`); their kind; `document` or `workbook`",
+    "sec_check, sec_event_id": "For workbook additions only, comparison status and the matching SEC seat_event_id. See coverage below.",
 }
 
 
@@ -68,10 +71,15 @@ def render():
     withheld = pd.read_csv(MANUAL / "rti_rosters" / "withheld_workbook_rows.csv", dtype=str)
     wb = pd.read_csv(MANUAL / "rti_rosters" / "workbook_rows.csv", dtype=str, keep_default_na=False)
 
+    frame = pd.read_parquet(CHECKS / "sarpanch_coverage.parquet")
+    added = r[r["provenance_level"] == "workbook"]
+    counts = added["sec_check"].value_counts()
+    exclusions = pd.read_csv(CHECKS / "roster_exclusions.csv")
     gps = r.groupby(["district", "block", "gram_panchayat"]).ngroups
     by_round = r.groupby("roster_year").agg(rows=("gram_panchayat", "size"), valued=("reserved_caste", lambda s: s.notna().sum()))
     by_district = r.groupby("district").agg(talukas=("block", "nunique"), gps=("gram_panchayat", "nunique"), rows=("gram_panchayat", "size"),
                                             first=("roster_year", "min"), last=("roster_year", "max"))
+    by_district["gps"] = r.drop_duplicates(["district","block","gram_panchayat"]).groupby("district").size()
     checks = r["document_check"].value_counts()
     corrected = int(r["transcription_corrected"].fillna(False).sum())
     from_readings = int((r["transcription"] == "rti_reading_2026").sum())
@@ -84,7 +92,7 @@ def render():
     strata = spot.groupby("stratum").size()
     # agreement with SEC published reservations, where both exist (2015 and 2020 rounds)
     sec = cells[(cells["sec_value"] != "") & (cells["workbook_row"] != "")][["workbook_row", "roster_year", "sec_value"]]
-    rr = r[r["source_row_number"].notna() & r["reserved_caste_local"].notna() & r["reserved_woman"].notna()].copy()
+    rr = r[(r["provenance_level"] == "document") & r["source_row_number"].notna() & r["reserved_caste_local"].notna() & r["reserved_woman"].notna()].copy()
     rr["code"] = rr["reserved_caste_local"] + rr["reserved_woman"].map({1: "(W)", 0: ""})
     rr["k"] = rr["source_row_number"].astype(int).astype(str) + "|" + rr["roster_year"].astype(str)
     sec["k"] = sec["workbook_row"] + "|" + sec["roster_year"]
@@ -97,12 +105,13 @@ def render():
 | | |
 |---|---:|
 | GP-rounds (`sarpanch_rti_reservations`) | {n(len(r))} |
-| GPs / talukas / districts | {n(gps)} / {r.groupby(['district', 'block']).ngroups} / {r['district'].nunique()} |
+| Distinct GP names within blocks / talukas / districts | {n(gps)} / {r.groupby(['district', 'block']).ngroups} / {r['district'].nunique()} |
 | Rounds | {', '.join(str(y) for y in by_round.index)} |
-| Values checked against the scans | {n(len(r) - checks.get('not_read', 0) - checks.get('document_prints_no_category', 0))} |
+| Workbook-only rows | {n(len(added))} |
+| Values checked against the scans | {n(len(r) - len(added) - checks.get('not_read', 0) - checks.get('document_prints_no_category', 0))} |
 | Typed values corrected from the documents | {n(corrected)} |
 | Values from the scan readings only (1995 and 2000 rounds, blank cells, GPs not typed) | {n(from_readings)} |
-| Blind check of {n_spot} random cells | {n_spot - disagree} agree, {disagree} disagree |
+| Blind check of {n_spot} document-backed cells | {n_spot - disagree} agree, {disagree} disagree |
 
 {END}"""
     splice(ROOT / "README.md", status)
@@ -114,9 +123,48 @@ def render():
 
 `release/sarpanch_rti_reservations.parquet`: one row per gram panchayat (GP) per reservation round,
 giving the category the sarpanch seat was reserved for. {n(len(r))} rows, {n(gps)} GPs in
-{r.groupby(['district', 'block']).ngroups} talukas of {r['district'].nunique()} districts, rounds 1995 to 2020. The source is
-the depositor's own Right to Information (RTI) requests to tahsil and district offices. The SEC's
-reservations for the 2017-2024 elections are in `sarpanch_results` and are not repeated here.
+{r.groupby(['district', 'block']).ngroups} talukas of {r['district'].nunique()} districts, rounds 1995 to 2020. GP counts use distinct district, block and GP name combinations.
+The same GP can have multiple spellings or scripts. Use `sarpanch_results` for the
+reservation at election time. The roster describes rounds and can overlap election records.
+
+### Coverage and workbook additions
+
+[Priyadarshi Amar’s workbook extract](manual/rti_rosters/reservation_data.csv) supplies
+{n(len(added))} additional rows. `original_row_number` starts at 1 after the header.
+The extract retains the original period columns, geography, local body ID and expiry year.
+The original admission log (`search_log/roster_rows_not_admitted.csv`) describes the
+earlier document subset. Some entries came from result notifications. Workbook provenance
+does not identify a particular notification or page. The workbook's 2021-25 column
+maps to round 2020. [Exclusions](checks/roster_exclusions.csv) retain {n(len(exclusions))}
+nonblank cells with missing geography or uninterpretable category.
+
+[Coverage](checks/sarpanch_coverage.parquet) crosses {n(frame.lbid.nunique())} distinct nonblank
+workbook IDs with six rounds. The key is `lbid` and `roster_year`. Join on both after dropping null IDs from the roster. The workbook has
+{n(len(pd.read_csv(MANUAL / 'rti_rosters/reservation_data.csv')) - frame.lbid.nunique())} rows without IDs.
+Geography and `expiry_year` describe the workbook snapshot. They do not establish
+historical boundaries or the population eligible in any round. Do not divide the
+number of observations by the snapshot size to estimate historical coverage.
+
+{table([[y, n(x.roster_source.count()), n(x.seat_event_id.count()) if y >= 2015 else "outside window", n(x.existence_evidence.eq("unknown").sum())] for y,x in frame.groupby("roster_year")], ["Round", "Roster rows linked", "Direct contests linked", "Neither linked"])}
+
+`roster_source` gives the provenance of the entry at that workbook row and round.
+For document-only entries without a workbook row we require a unique Marathi name
+within district and block. {n(len(r)-frame.roster_source.count())} roster rows lack an ID link.
+`roster_category_known` requires a recorded category. `existence_evidence` is observed
+if either source links, otherwise unknown. `selection_method` is direct for linked SEC
+contests and unknown otherwise. Missing links cannot identify indirect elections.
+
+`sec_match` requires a unique district, block and English GP name in the workbook and
+one general election in 2017–19 for round 2015 or 2021–24 for round 2020. We fold case
+and whitespace. Exclude by-elections and the ambiguous 2020 boundary. Status is
+`matched`, `ambiguous`, `no_match` or `outside_window`. Join `seat_event_id` to
+`sarpanch_results` for the reported election year and reservation.
+
+Among the additions, `sec_check` records {n(counts.get("agree",0))} agreements and
+{n(counts.get("disagree",0))} disagreements on category and women's reservation.
+Other codes are `outside_sec_years`, `ambiguous`, `no_match` and `incomplete_sec`.
+Retain both values when they differ. The scan checks below apply only to the original
+document subset.
 
 {table([[d, n(x.talukas), n(x.gps), n(x.rows), f"{x.first}-{x.last}"] for d, x in by_district.iterrows()], ['District', 'Talukas', 'GPs', 'GP-rounds', 'Rounds'])}
 
@@ -164,7 +212,7 @@ attendees at the draws, the children who drew the chits, phone numbers).
 
 ### Blind check
 
-A random sample of {n_spot} released cells (seed 20261114), stratified by how each value was
+A random sample of {n_spot} document-subset cells (seed 20261114), stratified by how each value was
 checked ({', '.join(f'{STRATA.get(k, k)} {v}' for k, v in strata.items())}), was read again from the scans by fresh AI
 readers who saw no released, typed or earlier values. {n_spot - disagree - caste_only} agree in full; {caste_only} agree on
 the caste category where the pages shown carry no women's draw; {disagree} disagree.""" + (
@@ -172,7 +220,7 @@ the caste category where the pages shown carry no women's draw; {disagree} disag
 The sample and every answer are in [`checks/roster_spot_check.csv`](checks/roster_spot_check.csv). The check was made by AI
 readers, not by a person.
 
-Where the SEC's published reservation for the 2017-2024 elections can be matched to a GP and
+Within the document subset, where the SEC's published reservation for the 2017-2024 elections can be matched to a GP and
 round, the released value agrees with it in {n(sec_agree)} of {n(sec_n)} cells.
 
 ### Columns

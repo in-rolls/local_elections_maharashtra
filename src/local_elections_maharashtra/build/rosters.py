@@ -3,7 +3,7 @@
 One row per gram panchayat per reservation round for which a value is held. The round is given
 as ``roster_year`` (1995, 2000, 2005, 2010, 2015, 2020). No election year is assigned.
 
-Two sources, both read from the RTI replies:
+The document-backed subset uses two sources. The coverage module adds workbook-only cells.
 
 1. The workbook typed by research assistants (data/manual/rti_rosters/workbook_rows.csv; rounds
    2005, 2010, 2015, 2020). Where a document shows the typed value is wrong,
@@ -205,6 +205,11 @@ def build():
     kinds_doc = docs.drop_duplicates(["district", "taluka"]).set_index(["district", "taluka"])["kind"]
     out["rti_document_kind"] = [kinds_doc.get(k, kinds_doc.get((k[0], "*"))) for k in keys]
     out["provenance_level"] = "document"
+    from local_elections_maharashtra.build.coverage import expand
+
+    out = expand(out)
+    if out.duplicated(key).any():
+        raise ValueError("Duplicate location and round in expanded roster")
     out = out.sort_values(["district", "block", "gram_panchayat", "roster_year"]).reset_index(drop=True)
     out.to_parquet(RELEASE / "sarpanch_rti_reservations.parquet", index=False)
 
@@ -218,7 +223,7 @@ def build():
         changes.append(dict(rule_id=rule, table=TABLE, column=column, raw_value=raw, released_value=released,
                             rows_affected=int(n), reason=reason))
 
-    wbo = out[out["source_path"] == SOURCE]
+    wbo = out[out["roster_year_basis"] == "workbook_column"]
     for column, year in TERMS.items():
         log("T1", "roster_year", f"workbook column {column}", year, (wbo["workbook_column"] == column).sum(),
             "the round as a year; the workbook's label is kept in workbook_column")
@@ -245,6 +250,15 @@ def build():
     for chk, n in out["document_check"].value_counts().items():
         log("T9", "document_check", "", chk, n, "how the released value was checked against the RTI document")
     pd.DataFrame(changes).to_csv(CHECKS / "roster_changes.csv", index=False)
+    ledger = CHECKS / "changes.csv"
+    entries = pd.read_csv(ledger, dtype=str, keep_default_na=False)
+    entries = entries[entries["rule_id"] != "T-workbook"].copy()
+    summary = dict(rule_id="T-workbook", table=TABLE, column="roster_year, reserved_caste, reserved_woman",
+                   raw_value="workbook_column, workbook_value_raw", released_value="round and pooled reservation codes",
+                   rows_affected=str(out["provenance_level"].eq("workbook").sum()),
+                   reason="Period and category mapping for the additional workbook entries",
+                   evidence="data/checks/roster_changes.csv and data/checks/roster_vocabulary.csv")
+    pd.concat([entries, pd.DataFrame([summary])], ignore_index=True).to_csv(ledger, index=False)
     print(f"rosters: {len(out):,} GP-rounds, {out.groupby(['district', 'block', 'gram_panchayat']).ngroups:,} GPs, "
           f"{out.groupby(['district', 'block']).ngroups} talukas; {int(fixed.shape[0])} corrected from the documents; "
           f"{len(extra_df)} from the readings only {kinds}; {int((out['document_check'] == 'unsettled').sum())} unsettled; "

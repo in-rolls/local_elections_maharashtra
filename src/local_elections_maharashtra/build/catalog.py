@@ -69,7 +69,7 @@ def build():
                 record_type=stem.removeprefix(prefix + "_").removesuffix("s"),
                 year=folder if folder.isdigit() else "",
                 coverage=(
-                    "RTI rosters in 35 talukas"
+                    "Selected GP rounds from RTI documents and the reservation workbook"
                     if stem.endswith("reservations")
                     else (
                         "Selected election pairs"

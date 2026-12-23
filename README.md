@@ -62,25 +62,25 @@ The [candidate links](data/release/gp_link_candidates.parquet) list every exact 
 
 ## Sarpanch reservation rosters, 1995-2020
 
-A second table gives the category each GP's sarpanch seat was reserved for in each round from
-1995 to 2020, from the depositor's RTI requests to tahsil and district offices. Research
-assistants typed the replies into a workbook; every page was then read again from the scans by
-AI models, the typed values were checked and corrected against those readings, and the rounds the
-workbook lacks (1995, 2000) were added from them. How it was made, how each value was checked
-and what is not settled are in the roster section of
-[data/README.md](data/README.md#rti-sarpanch-reservation-rosters).
+The [historical roster](data/release/historical/gp_head_reservations.parquet) combines
+RTI documents with Priyadarshi Amar’s reservation workbook. Use the SEC seat table
+for the reservation at election time. The [coverage table](data/checks/sarpanch_coverage.parquet)
+links the workbook's local body IDs to observed roster rounds and direct elections.
+See [definitions and limits](data/README.md#coverage-and-workbook-additions) before
+using the snapshot as a reference population.
 
 <!-- rosters:start -->
 
 | | |
 |---|---:|
-| GP-rounds (`sarpanch_rti_reservations`) | 13,370 |
-| GPs / talukas / districts | 3,094 / 35 / 9 |
+| GP-rounds (`sarpanch_rti_reservations`) | 20,102 |
+| Distinct GP names within blocks / talukas / districts | 5,605 / 91 / 18 |
 | Rounds | 1995, 2000, 2005, 2010, 2015, 2020 |
+| Workbook-only rows | 6,732 |
 | Values checked against the scans | 12,942 |
 | Typed values corrected from the documents | 279 |
 | Values from the scan readings only (1995 and 2000 rounds, blank cells, GPs not typed) | 3,233 |
-| Blind check of 150 random cells | 150 agree, 0 disagree |
+| Blind check of 150 document-backed cells | 150 agree, 0 disagree |
 
 <!-- rosters:end -->
 
@@ -174,5 +174,10 @@ When both recent workbook periods parse, `other_period_agrees` tests the
 same SEC event against the other period as a check on timing.
 
 Agreement applies only to comparable cells. Neither a match nor a difference
-settles what the original draw document printed. Check that document before
-adding values to the roster. Keep all review files private.
+settles what the original draw document printed. The roster preserves the
+workbook value and the comparison flag. Keep the private review files out of Git.
+
+The public input is a column projection of the private Reservation Data CSV.
+To recreate it in a staging checkout without the projection or its log entry, run
+`.venv/bin/python -m local_elections_maharashtra.collect.workbook "/path/to/Reservation Data.csv"`.
+The script verifies the original export hash. Ordinary builds use the committed projection.

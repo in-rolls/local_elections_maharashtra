@@ -201,6 +201,7 @@ def run(root):
     pending = list(remaining(rows, read(ROSTERS / "workbook_rows.csv")))
     roster = pq.read_table(
         RELEASE / "sarpanch_rti_reservations.parquet",
+        filters=[("provenance_level", "=", "document")],
         columns=[
             "district",
             "block",

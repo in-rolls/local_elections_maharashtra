@@ -4,3 +4,6 @@ data/** -text
 *.parquet binary
 *.xls binary
 *.xlsx binary
+
+# The final reservation column retains spaces from the typed source.
+data/manual/rti_rosters/reservation_data.csv whitespace=-blank-at-eol

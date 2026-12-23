@@ -347,7 +347,7 @@ the source file; its `verdict` column is filled in by hand.
     path = DATA / "README.md"
     old = path.read_text() if path.exists() else ""
     if ROSTERS_START in old and ROSTERS_END in old:
-        rosters = old[old.index(ROSTERS_START):old.index(ROSTERS_END) + len(ROSTERS_END)]
+        rosters = old[old.index(ROSTERS_START):].rstrip()
     else:
         rosters = f"{ROSTERS_START}\n{ROSTERS_END}"
     path.write_text(doc + "\n" + rosters + "\n")

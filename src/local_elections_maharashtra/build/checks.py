@@ -100,6 +100,7 @@ def main() -> int:
     res = pd.read_parquet(RELEASE / "sarpanch_results.parquet")
     dropped = pd.read_csv(CHECKS / "dropped_rows.csv")
     fetch = pd.read_csv(FETCH_LOG, dtype=str, keep_default_na=False)
+    fetch = fetch[fetch["path"].str.startswith("data/raw/sec/")]
     extracts = pd.read_csv(EXTRACTS, dtype=str, keep_default_na=False)
     checks = []
 
@@ -261,6 +262,7 @@ def summarize(cand, res, acc, extracts, checks):
     examined = pd.read_csv(SEARCH_LOG / "files_examined.csv")
     not_used = pd.read_csv(SEARCH_LOG / "sources_not_used.csv")
     fetch = pd.read_csv(FETCH_LOG, dtype=str, keep_default_na=False)
+    fetch = fetch[fetch["path"].str.startswith("data/raw/sec/")]
     raw = fetch[fetch["duplicate_of"] == ""]
     raw_kind = raw["path"].str.split("/").str[3]
     s = {

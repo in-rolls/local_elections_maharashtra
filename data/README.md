@@ -159,7 +159,7 @@ reconciles row for row with its sources. 45 columns.
 ## What was changed from the sources
 
 Every value that differs from its source cell keeps the printed value in a `*_raw` column, and
-every rule is counted in [`checks/changes.csv`](checks/changes.csv) (65 rules). Rows not
+every rule is counted in [`checks/changes.csv`](checks/changes.csv) (66 rules). Rows not
 released are listed in [`checks/dropped_rows.csv`](checks/dropped_rows.csv) with the copy that was kept;
 reservation, gender and caste readings are in `checks/*_vocabulary.csv`; the place-name
 aliases used to join reports are in [`manual/aliases.csv`](manual/aliases.csv) (printed names are not changed).
@@ -236,6 +236,7 @@ spelling. The check `seat_aliases` compares the rows of each pair in the two dow
 | R3 | sarpanch_results | winner_woman_from_candidates | the winner's Candidate Gender cell in the counting file | copied to the seat row | 12,991 |
 | R3 | sarpanch_results | runner_up | two or more candidates tie for second place | null; runner_up_tie = true; runner_up_votes kept | 20 |
 | R3 | sarpanch_results | unopposed_from_candidates | one distinct candidate and no votes on any row | true | 1,087 |
+| T-workbook | sarpanch_rti_reservations | roster_year, reserved_caste, reserved_woman | workbook_column, workbook_value_raw | round and pooled reservation codes | 6,732 |
 
 ## Known issues
 
@@ -327,31 +328,86 @@ the source file; its `verdict` column is filled in by hand.
 ## RTI sarpanch reservation rosters
 
 `release/sarpanch_rti_reservations.parquet`: one row per gram panchayat (GP) per reservation round,
-giving the category the sarpanch seat was reserved for. 13,370 rows, 3,094 GPs in
-35 talukas of 9 districts, rounds 1995 to 2020. The source is
-the depositor's own Right to Information (RTI) requests to tahsil and district offices. The SEC's
-reservations for the 2017-2024 elections are in `sarpanch_results` and are not repeated here.
+giving the category the sarpanch seat was reserved for. 20,102 rows, 5,605 GPs in
+91 talukas of 18 districts, rounds 1995 to 2020. GP counts use distinct district, block and GP name combinations.
+The same GP can have multiple spellings or scripts. Use `sarpanch_results` for the
+reservation at election time. The roster describes rounds and can overlap election records.
+
+### Coverage and workbook additions
+
+[Priyadarshi Amar’s workbook extract](manual/rti_rosters/reservation_data.csv) supplies
+6,732 additional rows. `original_row_number` starts at 1 after the header.
+The extract retains the original period columns, geography, local body ID and expiry year.
+The original admission log (`search_log/roster_rows_not_admitted.csv`) describes the
+earlier document subset. Some entries came from result notifications. Workbook provenance
+does not identify a particular notification or page. The workbook's 2021-25 column
+maps to round 2020. [Exclusions](checks/roster_exclusions.csv) retain 68
+nonblank cells with missing geography or uninterpretable category.
+
+[Coverage](checks/sarpanch_coverage.parquet) crosses 27,813 distinct nonblank
+workbook IDs with six rounds. The key is `lbid` and `roster_year`. Join on both after dropping null IDs from the roster. The workbook has
+120 rows without IDs.
+Geography and `expiry_year` describe the workbook snapshot. They do not establish
+historical boundaries or the population eligible in any round. Do not divide the
+number of observations by the snapshot size to estimate historical coverage.
+
+| Round | Roster rows linked | Direct contests linked | Neither linked |
+|---|---|---|---|
+| 1995 | 1,518 | outside window | 26,295 |
+| 2000 | 1,517 | outside window | 26,296 |
+| 2005 | 3,012 | outside window | 24,801 |
+| 2010 | 3,989 | outside window | 23,824 |
+| 2015 | 4,482 | 6,953 | 17,787 |
+| 2020 | 5,287 | 10,972 | 14,039 |
+
+`roster_source` gives the provenance of the entry at that workbook row and round.
+For document-only entries without a workbook row we require a unique Marathi name
+within district and block. 297 roster rows lack an ID link.
+`roster_category_known` requires a recorded category. `existence_evidence` is observed
+if either source links, otherwise unknown. `selection_method` is direct for linked SEC
+contests and unknown otherwise. Missing links cannot identify indirect elections.
+
+`sec_match` requires a unique district, block and English GP name in the workbook and
+one general election in 2017–19 for round 2015 or 2021–24 for round 2020. We fold case
+and whitespace. Exclude by-elections and the ambiguous 2020 boundary. Status is
+`matched`, `ambiguous`, `no_match` or `outside_window`. Join `seat_event_id` to
+`sarpanch_results` for the reported election year and reservation.
+
+Among the additions, `sec_check` records 1,726 agreements and
+42 disagreements on category and women's reservation.
+Other codes are `outside_sec_years`, `ambiguous`, `no_match` and `incomplete_sec`.
+Retain both values when they differ. The scan checks below apply only to the original
+document subset.
 
 | District | Talukas | GPs | GP-rounds | Rounds |
 |---|---|---|---|---|
-| Chandrapur | 2 | 108 | 400 | 2005-2020 |
+| Amravati | 14 | 819 | 3,042 | 2005-2020 |
+| Chandrapur | 4 | 201 | 606 | 2005-2020 |
 | Dhule | 1 | 131 | 783 | 1995-2020 |
-| Gondia | 2 | 117 | 412 | 2005-2020 |
-| Kolhapur | 2 | 138 | 547 | 1995-2020 |
+| Gadchiroli | 3 | 74 | 251 | 2005-2020 |
+| Gondia | 2 | 120 | 412 | 2005-2020 |
+| Kolhapur | 3 | 139 | 550 | 1995-2020 |
+| Nagpur | 6 | 322 | 1,006 | 2005-2020 |
 | Nanded | 2 | 95 | 286 | 2005-2020 |
-| Palghar | 8 | 463 | 1,201 | 2010-2020 |
+| Nandurbar | 1 | 150 | 300 | 2010-2020 |
+| Palghar | 8 | 470 | 1,201 | 2010-2020 |
 | Parbhani | 1 | 118 | 335 | 2010-2020 |
-| Raigad | 6 | 399 | 906 | 2005-2020 |
-| Satara | 11 | 1,387 | 8,500 | 1995-2020 |
+| Raigad | 8 | 598 | 1,156 | 2005-2020 |
+| Sangli | 3 | 160 | 364 | 2005-2020 |
+| Satara | 11 | 1,504 | 8,500 | 1995-2020 |
+| Solapur | 1 | 9 | 9 | 2020-2020 |
+| Thane | 6 | 456 | 1,062 | 2005-2020 |
+| Washim | 1 | 85 | 85 | 2020-2020 |
+| Yavatmal | 16 | 154 | 154 | 2020-2020 |
 
 | Round | GP-rounds | With a category |
 |---|---|---|
 | 1995 | 1,532 | 1,532 |
 | 2000 | 1,535 | 1,535 |
-| 2005 | 1,903 | 1,897 |
-| 2010 | 2,598 | 2,589 |
-| 2015 | 2,911 | 2,908 |
-| 2020 | 2,891 | 2,891 |
+| 2005 | 3,049 | 3,043 |
+| 2010 | 4,061 | 4,052 |
+| 2015 | 4,587 | 4,584 |
+| 2020 | 5,338 | 5,338 |
 
 ### Sources
 
@@ -394,6 +450,7 @@ attendees at the draws, the children who drew the chits, phone numbers).
 | `document_check` | Meaning | Rows |
 |---|---|---|
 | `two_readings` | two independent readings of the scan agree | 10,944 |
+| `workbook_only` | Priyadarshi Amar’s workbook, no page-level verification claimed | 6,732 |
 | `reading_agrees_workbook` | one reading of the scan agrees with the typed workbook | 1,612 |
 | `not_read` | typed value kept; no reading covers this cell | 415 |
 | `corrected` | the typed value was corrected from the document (see `correction_reason`, `correction_source`) | 279 |
@@ -405,28 +462,29 @@ attendees at the draws, the children who drew the chits, phone numbers).
 
 ### Blind check
 
-A random sample of 150 released cells (seed 20261114), stratified by how each value was
+A random sample of 150 document-subset cells (seed 20261114), stratified by how each value was
 checked (corrected values 30, handwritten pages 30, one reading agreeing with the workbook 20, values from the readings only 30, SEC-backed or page-viewed 10, two readings 30), was read again from the scans by fresh AI
 readers who saw no released, typed or earlier values. 141 agree in full; 9 agree on
 the caste category where the pages shown carry no women's draw; 0 disagree. With no error in 150 cells, the error rate is below 2.0% at 95% confidence.
 The sample and every answer are in [`checks/roster_spot_check.csv`](checks/roster_spot_check.csv). The check was made by AI
 readers, not by a person.
 
-Where the SEC's published reservation for the 2017-2024 elections can be matched to a GP and
+Within the document subset, where the SEC's published reservation for the 2017-2024 elections can be matched to a GP and
 round, the released value agrees with it in 1,866 of 1,877 cells.
 
 ### Columns
 
-36 columns.
+39 columns.
 
 | Column | Meaning |
 |---|---|
+| `lbid` | Local body ID from the workbook snapshot, null without a unique link. Join to the coverage table using lbid and roster_year. |
 | `district`, `block`, `gram_panchayat` | District, taluka and GP, whitespace tidied; typed values in the `*_raw` columns. For GPs not in the workbook, the name as the document prints it (Devanagari, `script` = `devanagari`) |
 | `gram_panchayat_devanagari` | The GP's Devanagari name, from the workbook or the document |
 | `tier`, `tier_local` | `gp_head`, `sarpanch` |
 | `roster_year` | The reservation round as a year: 1995, 2000, 2005, 2010, 2015, 2020. No election year is assigned |
 | `workbook_column`, `roster_year_basis` | The workbook column the value was typed in (null for values from the readings only); `workbook_column` or `document` |
-| `round_scope` | `partial` where the document lists only some categories for the round (values only for the GPs it lists), else `all` |
+| `round_scope` | `partial` where the document lists only some categories for the round (values only for the GPs it lists), `unknown` for workbook-only entries, otherwise `all` |
 | `reserved_raw` | The value as typed in the workbook (after any correction), or as read from the document |
 | `reserved_caste_local`, `reserved_caste` | `GEN`, `BCC`, `SC`, `ST`; pooled `NONE`, `BC`, `SC`, `ST`. A property of the seat |
 | `reserved_woman` | 1 women's seat, 0 not; null where the document gives the caste category only |
@@ -435,9 +493,10 @@ round, the released value agrees with it in 1,866 of 1,877 cells.
 | `transcription_corrected`, `correction_reason`, `correction_source` | Whether the typed value was corrected; why; the document and page |
 | `document_check`, `document_check_detail` | How the released value was checked against the RTI document (see *How each value was checked*) |
 | `workbook_remarks` | The research assistants' remark on the row, if any |
-| `transcription` | `workbook_2023` (typed by research assistants) or `rti_reading_2026` (from the scan readings only) |
+| `transcription` | `priyadarshi_workbook` (additional entries), `workbook_2023` (typed by research assistants) or `rti_reading_2026` (from the scan readings only) |
 | `source_path`, `source_row_number`, `source_sha256`, `original_row_number` | The committed file and row the value comes from; its hash; the row in the original workbook |
-| `rti_documents`, `rti_document_kind`, `provenance_level` | The RTI replies for this taluka (see `manual/rti_rosters/documents.csv`); their kind; `document` |
+| `rti_documents`, `rti_document_kind`, `provenance_level` | The RTI replies for this taluka (see `manual/rti_rosters/documents.csv`); their kind; `document` or `workbook` |
+| `sec_check`, `sec_event_id` | For workbook additions only, comparison status and the matching SEC seat_event_id. See coverage below. |
 
 ### What was changed from the sources
 

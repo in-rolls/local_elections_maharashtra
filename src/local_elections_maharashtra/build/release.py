@@ -106,6 +106,7 @@ def load_sources():
     """Sarpanch rows of every committed source, with provenance columns attached."""
     parts = {"counting": [], "ward_seat": [], "winner_report": []}
     fetch = pd.read_csv(FETCH_LOG, dtype=str, keep_default_na=False)
+    fetch = fetch[fetch["path"].str.startswith("data/raw/sec/")]
     for row in fetch[fetch["duplicate_of"] == ""].itertuples():
         data = (ROOT / row.path).read_bytes()
         digest = hashlib.sha256(data).hexdigest()
