@@ -56,6 +56,15 @@ Column names follow that repository's pooled schema.
 Sources, every column, what was changed from the sources, known issues and the checks are in
 [data/README.md](data/README.md).
 
+## Council history and term dates
+
+[Council history](data/checks/gp_history.parquet) has one row per workbook local
+body ID. Join it to [coverage](data/checks/sarpanch_coverage.parquet) on `lbid`
+as a many-to-one join. It links the [SEC expiry register](data/checks/gp_expiry.parquet)
+and dated Local Government Directory records. The 2021 flag identifies leads
+for checking council records. It cannot establish indirect selection.
+See [sources, linkage rules and examples](data/sec_expiry.md#council-history).
+
 ## Candidate GP links across elections
 
 The [candidate links](data/release/gp_link_candidates.parquet) list every exact district, block, and GP name appearing in ordinary sarpanch returns in both 2017 and 2022 or both 2018 and 2023. Each row identifies the endpoint returns and any observed intervening elections. The [field definitions and limitations](data/README.md#candidate-gp-links) explain how to trace each event to its SEC source.

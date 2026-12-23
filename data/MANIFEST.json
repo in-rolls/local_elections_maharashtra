@@ -1,7 +1,7 @@
 {
  "data/README.md": {
-  "sha256": "647b637da23a467348425c502c4be49afe55de1bf674f4a7824e3f9b2cd977e2",
-  "bytes": 49351
+  "sha256": "5c9529d52b6b7335ae802ac4059ccc40a7439a55d71f7a446460648cf3bb5815",
+  "bytes": 50066
  },
  "data/checks/alias_review.csv": {
   "sha256": "208e8ea216f5d462eb44bf239c46675ac9780e5884e716cee96b4d7a88b323a6",
@@ -19,9 +19,9 @@
   "rows": 4
  },
  "data/checks/changes.csv": {
-  "sha256": "3599f9096b9eb51f5abeab95c71a5f4ba60fed07cd21cbc75739899c36f9dc0d",
-  "bytes": 17474,
-  "rows": 66
+  "sha256": "6cee87917f1ffe0f3e7ddeec4749e6164851b9a956f540508a4b2fd9ffb65e29",
+  "bytes": 18801,
+  "rows": 72
  },
  "data/checks/checks.json": {
   "sha256": "e61c0b5b0495faacd971542f8d1b57441e033a4564a89929e40e8e31a2df191f",
@@ -36,6 +36,58 @@
   "sha256": "f83cf766b64901ce04b6cfe1d423f210804ac4905349f16c31a37512092b898e",
   "bytes": 10663372,
   "rows": 47064
+ },
+ "data/checks/gp_expiry.parquet": {
+  "sha256": "bf6629cb3c173da4d72fc9d65676879331082280b3fb81404db42a38d768bf24",
+  "bytes": 1959901,
+  "rows": 27832,
+  "schema": {
+   "lbid": "string",
+   "panchayat": "string",
+   "panchayat_marathi": "string",
+   "district": "string",
+   "block": "string",
+   "expiry_day_raw": "string",
+   "expiry_month_raw": "string",
+   "expiry_year_raw": "string",
+   "due_month_raw": "string",
+   "due_year_raw": "string",
+   "lbid_raw": "string",
+   "panchayat_raw": "string",
+   "panchayat_marathi_raw": "string",
+   "district_raw": "string",
+   "block_raw": "string",
+   "source_row": "int64",
+   "expiry_date": "date32[day]",
+   "date_issue": "string",
+   "source_path": "string",
+   "source_sha256": "string"
+  }
+ },
+ "data/checks/gp_history.parquet": {
+  "sha256": "9af57887c05ad8fc3cf33c9d2612e2aa82113c9e53598f9abdca90bc7e72378b",
+  "bytes": 946278,
+  "rows": 27813,
+  "schema": {
+   "lbid": "large_string",
+   "original_row_number": "int64",
+   "district": "large_string",
+   "block": "large_string",
+   "gram_panchayat": "large_string",
+   "workbook_expiry_year": "large_string",
+   "sec_expiry_match": "large_string",
+   "sec_source_row": "int64",
+   "sec_expiry_date": "date32[day]",
+   "lgd_gp_code": "large_string",
+   "lgd_match": "large_string",
+   "lgd_snapshot_date": "date32[day]",
+   "lgd_first_event": "date32[day]",
+   "lgd_creation": "date32[day]",
+   "name_occurrences_2021": "int64",
+   "unique_name_both": "bool",
+   "candidate_2021": "bool",
+   "direct_2021_24": "bool"
+  }
  },
  "data/checks/hand_check.csv": {
   "sha256": "8342557009b9f94aafec8c43c7df794d21b16f22b7eb879b4825db524414a4b4",
@@ -128,8 +180,12 @@
    "existence_evidence": "large_string"
   }
  },
+ "data/checks/sec_expiry_summary.json": {
+  "sha256": "60c22e7645acef186745b10e51a5f829d1ab718351c2ea6198aae5f70f688825",
+  "bytes": 1040
+ },
  "data/checks/summary.json": {
-  "sha256": "dae6edc5448d2b05001a63daddf98be2881411f49b784d8624c0509d7eb95674",
+  "sha256": "618410ad194cb3d7af18231c25d79ea409cafe19656ef107effaef2b9e69ecd9",
   "bytes": 12771
  },
  "data/checks/ward_number_seats.csv": {
@@ -881,6 +937,21 @@
   "bytes": 113636,
   "rows": 279
  },
+ "data/manual/gp_feb2022.csv": {
+  "sha256": "564869bf5e05300d5eace1fa52808dff01530b348db1b2f27cbdc547629f6249",
+  "bytes": 1217579,
+  "rows": 27898
+ },
+ "data/manual/gp_lifecycle.csv": {
+  "sha256": "a360676b27dd2e63c8a87c0846c01d7819ee275128d58587c176066d42ba74ff",
+  "bytes": 1051578,
+  "rows": 28090
+ },
+ "data/manual/names_2021.csv": {
+  "sha256": "d4ee6426fed31971feb5ce4d2577e413aa12482959868c6d7f7aad7decd8b1bd",
+  "bytes": 140958,
+  "rows": 11153
+ },
  "data/manual/not_used.csv": {
   "sha256": "1626dde8d5afcc1202f67d9ff21aa06775c6273ce648652d96e510013cb872e6",
   "bytes": 4393,
@@ -937,9 +1008,9 @@
   "rows": 3014
  },
  "data/raw/fetch_log.csv": {
-  "sha256": "5d297fd54807c6fae4ecb92b89553ce522eea7bf98565c27414cc80ba679c0d6",
-  "bytes": 32281,
-  "rows": 143
+  "sha256": "fe20142e0fecf5dc2dc4feae5eee4c3fadd457b028d60dc65eeaf51b12c5c90f",
+  "bytes": 35264,
+  "rows": 154
  },
  "data/raw/legislation/act_2020_ii.pdf": {
   "sha256": "df917acad2a6a9796d3a84e6b634dbf11e44c2c2cca9fdbce2164fbfa01523b3",
@@ -1068,6 +1139,38 @@
  "data/raw/sec/counting/Counting_Report_24_11_2026_prog375.xls": {
   "sha256": "6da910adfb2bb6fa82c2c4581d10c7d197f1b4c6019f8bfd4dae7ba291348080",
   "bytes": 7030
+ },
+ "data/raw/sec/expiry/report_2026-11-17.xls": {
+  "sha256": "9cba1ca3965048fb9a1a1e8d694e7e2eb9c56a8f6bb55e849a1882c70f21d548",
+  "bytes": 64766280
+ },
+ "data/raw/sec/expiry/report_2026-11-17.xls.fetch.json": {
+  "sha256": "37f5de237698e3365786daec795dec8b973c07e8d37f4f8b89f9c695d107404c",
+  "bytes": 535
+ },
+ "data/raw/sec/programmes/election_programme_aug2022.pdf": {
+  "sha256": "4cf475b4b4be63c9ac832937ee2f4d904ad16a456383b6f6798b452cadf5b1f3",
+  "bytes": 1085214
+ },
+ "data/raw/sec/programmes/election_programme_aug2022.pdf.fetch.json": {
+  "sha256": "1604b6922391b6efcd5d03ec9907eae61ea510f9d819be5d18beb1a12b3aca46",
+  "bytes": 384
+ },
+ "data/raw/sec/programmes/election_programme_dec2020.pdf": {
+  "sha256": "6c4fc333fe4781ead0971b61930ee7b9570af512074a270f49a09f6d510f3491",
+  "bytes": 2239706
+ },
+ "data/raw/sec/programmes/election_programme_dec2020.pdf.fetch.json": {
+  "sha256": "1bffcc57dc80a62480b4be48ad25783421e790dbfc11a13fdaec41ed1118a66a",
+  "bytes": 353
+ },
+ "data/raw/sec/programmes/year_chart.pdf": {
+  "sha256": "17efb283aa0de57ec093cdd0e1d8df8184360d8a1d41baf633aa5ce44dfdcd5a",
+  "bytes": 201110
+ },
+ "data/raw/sec/programmes/year_chart.pdf.fetch.json": {
+  "sha256": "c9e6007194cc5344747a206b55c6a540ee11039caeb5dae40cc07f350bbdec23",
+  "bytes": 378
  },
  "data/raw/sec/ward_seat/Ward_seat_details_report_03_02_2024 (10).xls": {
   "sha256": "e29b482944a9fee84e9fa26732612ca9b407216d425658674309f591b884d624",
@@ -2475,5 +2578,9 @@
   "sha256": "d96bcf280aaca6769273aa10a1ca7d892a484044f7b5200bc17149f0e6b67842",
   "bytes": 6047,
   "rows": 18
+ },
+ "data/sec_expiry.md": {
+  "sha256": "784d045707bc7ecd193cb63cead271bb0132c1e4402c920d31a3264c597873c9",
+  "bytes": 8921
  }
 }

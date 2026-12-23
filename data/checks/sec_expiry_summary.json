@@ -1,0 +1,36 @@
+{
+  "source": {
+    "url": "https://www.mahasecelec.in/UpcomingElectionProgram/UpcomingElectionProgram.aspx?MenuID=1400",
+    "method": "POST",
+    "action": "Export to Excel",
+    "date_filter": [
+      "01/01/2010",
+      "31/12/2035"
+    ],
+    "status": 200,
+    "bytes": 64766280,
+    "sha256": "9cba1ca3965048fb9a1a1e8d694e7e2eb9c56a8f6bb55e849a1882c70f21d548",
+    "content_type": "application/excel; charset=utf-8",
+    "content_disposition": "attachment; filename=Report_UpComingElectionProgram17-11-2026.xls",
+    "fetched_at": "2026-11-17T04:53:00.480028+00:00"
+  },
+  "records": 27832,
+  "lbids": 27828,
+  "lbids_with_multiple_records": 4,
+  "invalid_expiry_dates": 0,
+  "expiry_year_counts": {
+    "2018": 1,
+    "2019": 6,
+    "2020": 50,
+    "2021": 1003,
+    "2022": 5968,
+    "2023": 2083,
+    "2024": 1580,
+    "2025": 103,
+    "2026": 14129,
+    "2027": 1752,
+    "2028": 1155,
+    "2031": 2
+  },
+  "interpretation": "Reported expiry dates; no actual election dates, mandate starts or direct/indirect labels inferred."
+}

@@ -159,7 +159,7 @@ reconciles row for row with its sources. 45 columns.
 ## What was changed from the sources
 
 Every value that differs from its source cell keeps the printed value in a `*_raw` column, and
-every rule is counted in [`checks/changes.csv`](checks/changes.csv) (66 rules). Rows not
+every rule is counted in [`checks/changes.csv`](checks/changes.csv) (72 rules). Rows not
 released are listed in [`checks/dropped_rows.csv`](checks/dropped_rows.csv) with the copy that was kept;
 reservation, gender and caste readings are in `checks/*_vocabulary.csv`; the place-name
 aliases used to join reports are in [`manual/aliases.csv`](manual/aliases.csv) (printed names are not changed).
@@ -237,6 +237,12 @@ spelling. The check `seat_aliases` compares the rows of each pair in the two dow
 | R3 | sarpanch_results | runner_up | two or more candidates tie for second place | null; runner_up_tie = true; runner_up_votes kept | 20 |
 | R3 | sarpanch_results | unopposed_from_candidates | one distinct candidate and no votes on any row | true | 1,087 |
 | T-workbook | sarpanch_rti_reservations | roster_year, reserved_caste, reserved_woman | workbook_column, workbook_value_raw | round and pooled reservation codes | 6,732 |
+| SEC-EXPIRY-WS | gp_expiry | lbid | see lbid_raw | collapse surrounding/internal whitespace | 27,832 |
+| SEC-EXPIRY-WS | gp_expiry | panchayat | see panchayat_raw | collapse surrounding/internal whitespace | 27,832 |
+| SEC-EXPIRY-WS | gp_expiry | panchayat_marathi | see panchayat_marathi_raw | collapse surrounding/internal whitespace | 27,832 |
+| SEC-EXPIRY-WS | gp_expiry | district | see district_raw | collapse surrounding/internal whitespace | 27,832 |
+| SEC-EXPIRY-WS | gp_expiry | block | see block_raw | collapse surrounding/internal whitespace | 27,832 |
+| SEC-EXPIRY-DATE | gp_expiry | expiry_date | expiry_day_raw / expiry_month_raw / expiry_year_raw | calendar date or null with date_issue | 27,832 |
 
 ## Known issues
 

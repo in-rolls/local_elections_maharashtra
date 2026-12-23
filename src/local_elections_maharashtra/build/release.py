@@ -20,7 +20,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from local_elections_maharashtra.paths import CHECKS, EXTRACTS, FETCH_LOG, RELEASE, ROOT
+from local_elections_maharashtra.paths import CHECKS, EXTRACTS, FETCH_LOG, RELEASE, ROOT, SEC_REPORT_PATHS
 from local_elections_maharashtra.readers import (
     CANDIDATE_CASTE,
     CANDIDATE_WOMAN,
@@ -106,7 +106,7 @@ def load_sources():
     """Sarpanch rows of every committed source, with provenance columns attached."""
     parts = {"counting": [], "ward_seat": [], "winner_report": []}
     fetch = pd.read_csv(FETCH_LOG, dtype=str, keep_default_na=False)
-    fetch = fetch[fetch["path"].str.startswith("data/raw/sec/")]
+    fetch = fetch[fetch["path"].str.startswith(SEC_REPORT_PATHS)]
     for row in fetch[fetch["duplicate_of"] == ""].itertuples():
         data = (ROOT / row.path).read_bytes()
         digest = hashlib.sha256(data).hexdigest()

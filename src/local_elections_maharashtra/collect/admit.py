@@ -54,6 +54,7 @@ from local_elections_maharashtra.paths import (
     RAW,
     ROOT,
     SEARCH_LOG,
+    SEC_REPORT_PATHS,
 )
 from local_elections_maharashtra.readers import (
     aliases,
@@ -412,7 +413,7 @@ def main(sources: list[tuple[str, int, Path]]) -> None:
             examined.append(rec)
     if FETCH_LOG.exists():
         previous = pd.read_csv(FETCH_LOG, dtype=str, keep_default_na=False)
-        fetch.extend(previous[~previous["path"].str.startswith("data/raw/sec/")].to_dict("records"))
+        fetch.extend(previous[~previous["path"].str.startswith(SEC_REPORT_PATHS)].to_dict("records"))
     pd.DataFrame(fetch).to_csv(FETCH_LOG, index=False)
     pd.DataFrame(extracts).to_csv(EXTRACTS, index=False)
     pd.DataFrame(skipped).to_csv(SEARCH_LOG / "sources_not_used.csv", index=False)

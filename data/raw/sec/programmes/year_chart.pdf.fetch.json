@@ -1,0 +1,9 @@
+{
+  "path": "data/panels/sec_discovery/year_chart.pdf",
+  "url": "https://mahasec.maharashtra.gov.in/Upload/PDF/GRAM%20PANCHAYAT%20%20YEAR%20WISE%20CHART%202018-2022.pdf",
+  "status": 200,
+  "bytes": 201110,
+  "sha256": "17efb283aa0de57ec093cdd0e1d8df8184360d8a1d41baf633aa5ce44dfdcd5a",
+  "content_type": "application/pdf",
+  "fetched_at": "2026-11-17T04:47:22.495156+00:00"
+}

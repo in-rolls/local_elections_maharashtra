@@ -21,7 +21,16 @@ from collections import Counter
 
 import pandas as pd
 
-from local_elections_maharashtra.paths import CHECKS, EXTRACTS, FETCH_LOG, MEMBER_ELECTORS, RELEASE, ROOT, SEARCH_LOG
+from local_elections_maharashtra.paths import (
+    CHECKS,
+    EXTRACTS,
+    FETCH_LOG,
+    MEMBER_ELECTORS,
+    RELEASE,
+    ROOT,
+    SEARCH_LOG,
+    SEC_REPORT_PATHS,
+)
 from local_elections_maharashtra.readers import aliases, gp_key, nk, read_table, sarpanch_mask, seat_aliases, tidy
 
 FORBIDDEN_WORDS = {"gender", "sex", "female", "women", "category", "quota"}
@@ -100,7 +109,7 @@ def main() -> int:
     res = pd.read_parquet(RELEASE / "sarpanch_results.parquet")
     dropped = pd.read_csv(CHECKS / "dropped_rows.csv")
     fetch = pd.read_csv(FETCH_LOG, dtype=str, keep_default_na=False)
-    fetch = fetch[fetch["path"].str.startswith("data/raw/sec/")]
+    fetch = fetch[fetch["path"].str.startswith(SEC_REPORT_PATHS)]
     extracts = pd.read_csv(EXTRACTS, dtype=str, keep_default_na=False)
     checks = []
 
@@ -262,7 +271,7 @@ def summarize(cand, res, acc, extracts, checks):
     examined = pd.read_csv(SEARCH_LOG / "files_examined.csv")
     not_used = pd.read_csv(SEARCH_LOG / "sources_not_used.csv")
     fetch = pd.read_csv(FETCH_LOG, dtype=str, keep_default_na=False)
-    fetch = fetch[fetch["path"].str.startswith("data/raw/sec/")]
+    fetch = fetch[fetch["path"].str.startswith(SEC_REPORT_PATHS)]
     raw = fetch[fetch["duplicate_of"] == ""]
     raw_kind = raw["path"].str.split("/").str[3]
     s = {

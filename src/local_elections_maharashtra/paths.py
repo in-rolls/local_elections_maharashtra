@@ -12,3 +12,6 @@ SEARCH_LOG = DATA / "search_log"
 FETCH_LOG = RAW / "fetch_log.csv"
 EXTRACTS = EXTRACTED / "sarpanch_extracts.csv"
 MEMBER_ELECTORS = EXTRACTED / "member_gp_electors.csv"
+
+# The shared log also records municipal sources, term schedules and workbook extracts.
+SEC_REPORT_PATHS = ("data/raw/sec/counting/", "data/raw/sec/ward_seat/", "data/raw/sec/winner_report/")
