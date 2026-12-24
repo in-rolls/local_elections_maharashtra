@@ -66,7 +66,7 @@ def test_printed_sequences():
         ("block_member", 106, {75, 76}, [9, 14, 14, 15, 14, 14, 15, 9]),
     ]:
         path = RELEASE / "2017" / f"{office}_reservations.parquet"
-        df = pd.read_parquet(path)
+        df = pd.read_parquet(path).query("district == 'Thane'")
         assert df.constituency_number.tolist() == sorted(
             set(range(1, last + 1)) - missing
         )
