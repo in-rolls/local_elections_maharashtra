@@ -135,3 +135,38 @@ def divisions():
             if [r["constituency_number"] for r in rows] != sorted(expected):
                 raise ValueError(f"Review {year} {kind}")
             yield pdf, str(year), "zp_member_" + kind, pa.Table.from_pylist(rows)
+
+
+def block_seats():
+    """Read block divisions separately from district seats with the same numbers."""
+    hashes = {ROOT / r["path"]: r["sha256"] for r in read(FETCH_LOG)}
+    path = MANUAL / "hingoli_block_seats.csv"
+    if hashlib.sha256(path.read_bytes()).hexdigest() != hashes[path]:
+        raise ValueError(path)
+    records = read(path)
+    for year, first, size in [(2002, 6, 100), (2007, 5, 100), (2017, 4, 104)]:
+        pdf = RAW / f"rti/hingoli_{year}_blocks_redacted.pdf"
+        if hashlib.sha256(pdf.read_bytes()).hexdigest() != hashes[pdf]:
+            raise ValueError(pdf)
+        rows = []
+        for r in records:
+            if int(r["year"]) != year:
+                continue
+            page = int(r["original_page"])
+            rows.append(
+                dict(
+                    year=year,
+                    district="Hingoli",
+                    block=r["block"],
+                    constituency_number=int(r["constituency_number"]),
+                    constituency_name_mr=r["constituency_name_mr"] or None,
+                    original_page=page,
+                    source_page=page - first + 1,
+                    source_table_row=int(r["source_table_row"]),
+                    source_path=pdf.relative_to(ROOT).as_posix(),
+                    source_sha256=hashes[pdf],
+                )
+            )
+        if [r["constituency_number"] for r in rows] != list(range(1, size + 1)):
+            raise ValueError(year)
+        yield pdf, str(year), "block_member_seats", pa.Table.from_pylist(rows)

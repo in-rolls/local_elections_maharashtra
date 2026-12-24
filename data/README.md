@@ -862,3 +862,32 @@ link each public PDF to the [private source inventory](manual/rti_rosters/source
 To reproduce these copies in a checkout without the outputs, run
 `.venv/bin/python -m local_elections_maharashtra.collect.hingoli_divisions ORIGINAL_PDF ...`.
 Run `make catalog` to build from the public receipts and transcriptions.
+
+## Hingoli block seats
+
+The [transcription](manual/hingoli_block_seats.csv) lists constituencies in the
+Panchayat Samiti returns. These tables establish seats only. The division
+numbers restart in each round and overlap the Zilla Parishad numbers. Include
+year, district and tier in the key. Never assign a district category to a block
+seat using its number.
+
+| Year | Block seats | Original pages | Public columns |
+|---|---:|---|---|
+| 2002 | 100 | 6–13 | [Handwritten return](raw/rti/hingoli_2002_blocks_redacted.pdf) |
+| 2007 | 100 | 5–9 | [Return](raw/rti/hingoli_2007_blocks_redacted.pdf) |
+| 2012 | 100 | 7–12 | [Combined return](raw/rti/hingoli_2012_seats_redacted.pdf) |
+| 2017 | 104 | 4–7 | [Return](raw/rti/hingoli_2017_blocks_redacted.pdf) |
+
+The three separate block PDFs retain the serial, block and constituency
+columns. Page and row numbers start at one and exclude headers from the row
+count. Repeated marks in the block column carry down the printed block.
+Seven 2002 names are left blank where the handwriting was unclear. Other
+names are single manual readings and may contain spelling errors. Use the
+PDF when identifying places. The 2007 and 2017 block counts are twice the
+district counts in each block after accounting for the missing 2007 district
+category. This checks assignment counts only.
+
+To recreate the separate receipts from the same three private returns used
+for the district tables, run
+`.venv/bin/python -m local_elections_maharashtra.collect.hingoli_blocks ORIGINAL_PDF ...`
+in a checkout without those outputs. Then run `make catalog`.
