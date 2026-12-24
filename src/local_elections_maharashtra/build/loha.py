@@ -89,3 +89,52 @@ def reservations():
     if june.pop("Mangarul") != 7 or len(june) != 32 or dict(totals) != june:
         raise ValueError("Check council coverage and totals against June")
     yield PDF, "2022", "gp_ward_reservations", pa.Table.from_pylist(result)
+
+
+def comparison():
+    """Compare the published August seats with June, retaining unmatched councils."""
+    import pyarrow.parquet as pq
+
+    from local_elections_maharashtra.paths import RELEASE
+
+    august = {}
+    for row in pq.read_table(RELEASE / "2022/gp_ward_reservations.parquet").to_pylist():
+        if (row["district"], row["block"]) != ("Nanded", "Loha"):
+            continue
+        group = august.setdefault(row["gram_panchayat"], Counter())
+        group["seats"] += 1
+        group[row["reserved_caste_local"]] += 1
+        group["women"] += row["reserved_woman"]
+        group["page"] = row["source_page"]
+    for r in read(JUNE_ROWS):
+        name = r["gram_panchayat"]
+        a = august.pop(name, None)
+        expected = (a["seats"] + 1) // 2 if a else None
+        yield dict(
+            gram_panchayat=name,
+            june_page=r["source_page"],
+            august_page=a["page"] if a else None,
+            june_seats=int(r["seats"]),
+            august_seats=a["seats"] if a else None,
+            june_sc=int(r["sc"]),
+            august_sc=a["SC"] if a else None,
+            june_st=int(r["st"]),
+            august_st=a["ST"] if a else None,
+            sc_st_counts_match=(
+                (a["SC"] == int(r["sc"]) and a["ST"] == int(r["st"])) if a else None
+            ),
+            august_women_reserved=a["women"] if a else None,
+            half_rounded_up=expected,
+        )
+    if august:
+        raise ValueError(f"August councils absent from June: {list(august)}")
+
+
+if __name__ == "__main__":
+    from local_elections_maharashtra.paths import CHECKS
+
+    rows = list(comparison())
+    with (CHECKS / "loha_2022.csv").open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)

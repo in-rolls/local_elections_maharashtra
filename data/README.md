@@ -755,6 +755,36 @@ shared councils have matching seat totals. The August packet lacks Mangarul
 Loha that year. This checks council coverage only. Do not count the June seats
 again or substitute June categories for missing August ones.
 
+### Loha carry-forward check
+
+The [July 22 SEC amendment](https://mahasec.maharashtra.gov.in/Upload/PDF/Gp%20ward%20formation%20revised%20order%2022-07-2022.pdf#page=3),
+paragraph 5, directs that SC and ST seats in the June 21 final ward arrangements
+remain unchanged. The [council comparison](checks/loha_2022.csv) checks counts
+against the August written labels. Of 32 shared councils, 31 retain both counts.
+Equal totals cannot show whether the same wards retained the seats. Mangarul
+has no August comparison. Run `make catalog` followed by
+`.venv/bin/python -m local_elections_maharashtra.build.loha` to regenerate the check.
+
+**Kaudgaon** has seven seats in both rounds. In the [June and draft tables](raw/rti/kaudgaon_2022_tables.pdf),
+June ward 3 has one SC seat and one general women's seat. By the August 1
+draft it has two general seats, one reserved for women. The
+[August 17 notice](raw/rti/loha_2022_08_tables.pdf#page=59) and its count
+sheet on page 60 agree with the draft. Ward 3 still has 376 residents,
+including 256 SC residents, and covers houses 116–149 in both final notices.
+This is a discrepancy with the carry-forward instruction. The documents do
+not establish its cause or the category actually used at the poll. Keep each
+reading as dated. The public extracts come from original June page 2 and
+draft page 22. Recreate them with
+`.venv/bin/python -m local_elections_maharashtra.collect.schedules --kaudgaon JUNE_PDF AUGUST_DRAFT_PDF`
+in a checkout without the output.
+
+**Women's reservations** account for 144 of 256 seats (56.25%).
+All 32 councils have odd seat counts. Each reserves half rounded up.
+The 22 seven-seat councils reserve four each, six nine-seat councils reserve
+five each, and two councils each of sizes 11 and 13 reserve six and seven,
+respectively. Rounding adds 16 seats above 128. This measures reservations.
+It cannot establish how many women won.
+
 ## Gondia council categories
 
 The [readable table](checks/gondia_categories.csv) contains 482 and 422 rows

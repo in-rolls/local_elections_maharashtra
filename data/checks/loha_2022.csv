@@ -1,0 +1,34 @@
+gram_panchayat,june_page,august_page,june_seats,august_seats,june_sc,august_sc,june_st,august_st,sc_st_counts_match,august_women_reserved,half_rounded_up
+Chincholi,1,61,7,7,0,0,0,0,True,4,4
+Kaudgaon,2,59,7,7,1,0,0,0,False,4,4
+Umara,3,39,13,13,1,1,0,0,True,7,7
+Nandgaon,4,47,7,7,0,0,0,0,True,4,4
+Risangaon,5,21,11,11,2,2,0,0,True,6,6
+Madaki,6,31,7,7,0,0,0,0,True,4,4
+Bhendegaon,7,1,7,7,0,0,0,0,True,4,4
+Haranwadi,8,19,7,7,0,0,0,0,True,4,4
+Kanjala,9,43,9,9,0,0,0,0,True,5,5
+Kanjala Tanda,10,41,7,7,0,0,0,0,True,4,4
+Walkewadi,11,3,7,7,0,0,0,0,True,4,4
+Pimparanwadi,12,57,7,7,0,0,0,0,True,4,4
+Hadoli (Ja),13,63,11,11,1,1,0,0,True,6,6
+Sonkhed,14,29,13,13,2,2,0,0,True,7,7
+Ghotaka,15,35,9,9,3,3,0,0,True,5,5
+Limboti,16,33,9,9,2,2,0,0,True,5,5
+Nagarwadi,17,37,7,7,0,0,1,1,True,4,4
+Lavhral,18,55,7,7,2,2,2,2,True,4,4
+Landgewadi,19,13,7,7,0,0,0,0,True,4,4
+Hirabori Tanda,20,15,7,7,0,0,0,0,True,4,4
+Ghugewadi,21,17,7,7,1,1,0,0,True,4,4
+Hipparga (Chi),22,7,7,7,1,1,0,0,True,4,4
+Kabegaon,23,53,7,7,0,0,0,0,True,4,4
+Kharabi,24,51,7,7,0,0,0,0,True,4,4
+Bamani,25,5,7,7,2,2,0,0,True,4,4
+Berali Khu.,26,23,9,9,2,2,0,0,True,5,5
+Mangarul,27,,7,,2,,0,,,,
+Polewadi,28,49,7,7,0,0,0,0,True,4,4
+Maski,29,27,7,7,1,1,0,0,True,4,4
+Paradi,30,25,9,9,2,2,0,0,True,5,5
+Dagadsangavi,31,9,9,9,2,2,0,0,True,5,5
+Kadmachi Wadi,32,11,7,7,0,0,0,0,True,4,4
+Palashi,33,45,7,7,1,1,0,0,True,4,4
