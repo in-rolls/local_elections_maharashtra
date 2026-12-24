@@ -160,3 +160,30 @@ def test_majalgaon():
             r.reserved_caste_local,
             r.reserved_woman,
         )
+
+
+def test_majalgaon_2017():
+    df = pd.read_parquet(RELEASE / "2017/gp_ward_reservations.parquet")
+    assert len(df) == 674
+    assert not df.duplicated(["source_page", "source_table_row"]).any()
+    assert (df.original_page == df.source_page + 1).all()
+    assert df.groupby("schedule_date_raw").gp_number.nunique().tolist() == [44, 34]
+    assert df.groupby("schedule_date_raw").size().tolist() == [358, 316]
+    assert df.groupby(["schedule_date_raw", "gp_number", "ward_number"]).ngroups == 252
+    assert df.reserved_caste_local.value_counts().to_dict() == dict(
+        GEN=373, BCC=174, SC=123, ST=4
+    )
+    assert df.reserved_woman.sum() == 370
+    raw = pd.read_csv(MANUAL / "majalgaon_2017.csv")
+    heads = raw.query("office=='gp_head' and schedule_date_raw=='27/12/2017'")
+    sec = pd.read_parquet(RELEASE / "sarpanch_results.parquet")
+    dec = sec.query("district=='Beed' and block=='Majalgaon' and year==2017")
+    both = heads.merge(dec, on="gram_panchayat", validate="1:1")
+    assert len(both) == len(heads) == len(dec) == 34
+    assert both.programme_date.astype(str).eq("2017-12-26").all()
+    assert both.category.eq(
+        both.reserved_caste_local.str.replace(".", "", regex=False)
+    ).all()
+    gaps = both[both.women != both.reserved_woman]
+    assert gaps.gram_panchayat.tolist() == ["Talewadi"]
+    assert (gaps.women.item(), gaps.reserved_woman.item()) == (0, 1)

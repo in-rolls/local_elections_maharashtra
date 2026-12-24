@@ -652,6 +652,38 @@ after checking the workbook CSV hash and comparing every previously published fi
 See [date interpretation](sec_expiry.md#workbook-dates). Ordinary builds use the
 committed inputs. The source folder and working copies remain private.
 
+## Majalgaon 2017
+
+The [ward table](release/2017/gp_ward_reservations.parquet) records categories
+beside listed elected members. A women's marker describes the seat reservation.
+The list alone cannot establish vacancies or how many women won.
+
+| Printed date | Council entries | Wards | Members | Seats marked for women |
+|---|---:|---:|---:|---:|
+| October 7 | 44 | 137 | 358 | 198 |
+| December 27 | 34 | 115 | 316 | 172 |
+
+The [scan](raw/rti/majalgaon_2017_wards_redacted.pdf) covers original pages
+2–23 up to the February heading. The private original and rebuild commands
+are the same as for [2018](#majalgaon-2018). Count data rows from one per
+page including council heads, skipping headers. On public page 12 the October
+list ends at row 22 and December starts at row 23. Identify a ward within
+this file by `schedule_date_raw`, `gp_number` and `ward_number`. Use
+`source_page` and `source_table_row` to distinguish individual entries.
+
+The [manual readings](manual/majalgaon_2017.csv) include council heads for
+comparison only. October names are Marathi readings, with uncertain spellings.
+December uses matched SEC English names. The two lists can overlap in name.
+Do not assume 78 distinct councils. GEN, BCC, SC and ST follow the printed
+categories. The member entries have no independent second transcription.
+
+All 34 December head categories match the SEC general election file dated
+December 26. The dates differ by one day for reasons we cannot establish.
+The women's markers agree for 33 heads. For Talewadi, public page 14 row 2
+reads सर्वसाधारण (general) and the SEC marks the head seat for women.
+Both source values remain intact. The SEC comparison does not cover the
+October list or validate any ward member.
+
 ## Majalgaon 2018
 
 The [ward table](release/2018/gp_ward_reservations.parquet) records the seat

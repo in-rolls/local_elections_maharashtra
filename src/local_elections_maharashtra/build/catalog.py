@@ -117,6 +117,8 @@ def build():
             coverage = "Hingoli district, constituencies in the elected member return"
         elif source == loha.PDF:
             coverage = "Nanded, Loha block, August 2022 notices for 32 councils"
+        elif source == majalgaon.EARLY_PDF:
+            coverage = "Beed, Majalgaon block, October and December 2017 schedules"
         elif source == majalgaon.PDF:
             coverage = "Beed, Majalgaon block, February 2018 schedule only"
         elif folder == "historical":

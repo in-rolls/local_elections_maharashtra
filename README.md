@@ -19,9 +19,9 @@ The [Gondia workbooks](data/README.md#gondia-council-categories) supply undated
 category evidence. See the [source review](data/manual/rti_rosters/source_review.csv)
 for coverage and outstanding scans.
 
-The [Majalgaon ward table](data/README.md#majalgaon-2018) records 80 member
-entries across 30 wards in eight councils. The [scanned schedule](data/raw/rti/majalgaon_2018_wards_redacted.pdf)
-shows why several entries can share a ward number.
+The [Majalgaon ward tables](data/README.md#majalgaon-2017) record 674 member
+entries in 2017 and 80 in 2018. Several members can share a ward. In 2017,
+the council numbers restart in December, so include the schedule date in joins.
 
 The [Thane 2017 reservation tables](data/README.md#thane-2017) cover 52 Zilla
 Parishad and 104 Panchayat Samiti constituencies. Each record points to a

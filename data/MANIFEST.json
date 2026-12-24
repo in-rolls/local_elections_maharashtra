@@ -1007,6 +1007,11 @@
   "bytes": 1034,
   "rows": 33
  },
+ "data/manual/majalgaon_2017.csv": {
+  "sha256": "e95a2f829dfedb047631268242ff3b50ff62525d5acaa98cbb70e94866930579",
+  "bytes": 40901,
+  "rows": 752
+ },
  "data/manual/majalgaon_2018.csv": {
   "sha256": "9c3aa9b5e98dbe3f6dd88be3f987f253efb5cd02e50349814dfc9dbd7db0659a",
   "bytes": 3048,
@@ -1063,8 +1068,8 @@
   "rows": 78
  },
  "data/manual/rti_rosters/source_review.csv": {
-  "sha256": "23e27e84bab173544d54a6ea8976787ade208cf1cb58698ea751efe525b7ee4b",
-  "bytes": 6773,
+  "sha256": "e4a09c4632dd3c8a0cd0a9af5df7e66dbdb5397f17a6561581cee3555d86aeec",
+  "bytes": 6776,
   "rows": 39
  },
  "data/manual/rti_rosters/superseded_draws.csv": {
@@ -1093,9 +1098,9 @@
   "rows": 159
  },
  "data/raw/fetch_log.csv": {
-  "sha256": "20b1df11f2c11b0bef66cb2dde171c8609554efc1eb8a723aaa8ee78e935a948",
-  "bytes": 41132,
-  "rows": 183
+  "sha256": "8b41938252602458f15b5a38e281762c22ad5c97f7da89fe9802bc7112d1dcd5",
+  "bytes": 41532,
+  "rows": 185
  },
  "data/raw/legislation/act_2020_ii.pdf": {
   "sha256": "df917acad2a6a9796d3a84e6b634dbf11e44c2c2cca9fdbce2164fbfa01523b3",
@@ -1160,6 +1165,10 @@
  "data/raw/rti/loha_2022_08_tables.pdf": {
   "sha256": "7685b9236ce643c67a285c786edf5592e81104577e0f6fa8b070c34a8b3a01de",
   "bytes": 24535953
+ },
+ "data/raw/rti/majalgaon_2017_wards_redacted.pdf": {
+  "sha256": "f42a9ce2aa85f927be12edc835e6ed73bcf18ee419d58c8195f8b16c1efe6317",
+  "bytes": 24561745
  },
  "data/raw/rti/majalgaon_2018_wards_redacted.pdf": {
   "sha256": "fd802dd03245fa0295cffa4d631d7d9a700f7a240251b79e13407c9562def330",
@@ -1949,6 +1958,31 @@
    "result_source_path": "large_string",
    "result_source_row_number": "int64",
    "body_type": "string",
+   "record_type": "string"
+  }
+ },
+ "data/release/2017/gp_ward_reservations.parquet": {
+  "sha256": "d291c140a1ce661ff5df88b2428e12b64eee75041202cbae86b4f07b70b3a2d5",
+  "bytes": 9177,
+  "rows": 674,
+  "schema": {
+   "year": "int64",
+   "district": "string",
+   "block": "string",
+   "gram_panchayat": "string",
+   "gp_number": "int64",
+   "ward_number": "int64",
+   "reserved_caste_local": "string",
+   "reserved_woman": "int64",
+   "schedule_date_raw": "string",
+   "original_page": "int64",
+   "source_page": "int64",
+   "source_table_row": "int64",
+   "source_path": "string",
+   "source_sha256": "string",
+   "state": "string",
+   "body_type": "string",
+   "tier": "string",
    "record_type": "string"
   }
  },
@@ -2888,13 +2922,13 @@
   }
  },
  "data/release/CATALOG.md": {
-  "sha256": "95e2b3ae5e34890bd4bc89b59004833caa2cccd2a17d6703fbcd96c7e1f9a09a",
-  "bytes": 9312
+  "sha256": "76af075c035b570e531e91960dbc535e2dc4692218f36230f458a63a5e8e2ade",
+  "bytes": 9559
  },
  "data/release/catalog.csv": {
-  "sha256": "0141530aeda1d9ed157ec6eaa9e27803a8ccb6f18d9006deba7c26992d778c16",
-  "bytes": 9779,
-  "rows": 41
+  "sha256": "96a24cbb5de7656a036e6c42531356e7a628df0dcae5a3c90e43c512c088526d",
+  "bytes": 10042,
+  "rows": 42
  },
  "data/release/gp_link_candidates.parquet": {
   "sha256": "e3de51fac82a4fd247865fa3e98daa1ab2b2af297cb4adf0f3ff342ad8579631",

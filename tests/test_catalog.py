@@ -47,6 +47,7 @@ def test_round_trip():
         if source.suffix == ".pdf":
             assert source.name in {
                 "thane_2017_gazette_62_redacted.pdf",
+                "majalgaon_2017_wards_redacted.pdf",
                 "majalgaon_2018_wards_redacted.pdf",
                 "loha_2022_08_tables.pdf",
                 "hingoli_2002_seats_redacted.pdf",
