@@ -681,3 +681,108 @@ enter the ward release. This comparison cannot verify the member categories.
 To reproduce the public excerpt with the original in a staging checkout without
 the output, run `.venv/bin/python -m local_elections_maharashtra.collect.majalgaon "/path/to/Majalgaon, Beed (Grampanchayat).pdf"`.
 Use `make catalog` to build the table from the reviewed readings.
+
+## Thane member register
+
+The [register extract](manual/thane_2017_register.csv) preserves columns 4–8.
+Use year, district, tier and constituency number to join the
+[district](release/2017/zp_member_officeholders.parquet) and
+[block](release/2017/block_member_officeholders.parquet) tables to the
+[reservation gazette](#thane-2017). Read the register as the list of seats.
+The 156 entries dated December 14 match the gazette by number within office.
+All three omitted numbers appear in the register with December 27 dates.
+The register supplies no categories for those seats. The chronology explains
+why the earlier publication could miss them. It gives no reason for the delay.
+
+| Office | Seat | Constituency | Election or nomination date | Term start as printed |
+|---|---:|---|---|---|
+| District | 38 | शेलार | 27/12/2017 | 15/01/2017 |
+| Block | 75 | शेलार | 27/12/2017 | 8/01/2018 |
+| Block | 76 | कोलीवली | 27/12/2017 | 8/01/2018 |
+
+The first row has `term_before_election=true`. Its formation date also precedes
+the election. Both values remain as printed. Column 5 records election or
+nomination, which can differ from polling day. Party is the registered affiliation.
+Table and row numbers start at one and count headings. The original contains
+personal information. To reproduce the public extract in an empty destination,
+run `.venv/bin/python -m local_elections_maharashtra.collect.thane_register /path/to/रजिस्टर.docx`.
+
+## Hingoli 2012
+
+The [elected-member return](raw/rti/hingoli_2012_seats_redacted.pdf) lists
+[50 district](release/2012/zp_member_seats.parquet) and
+[100 block](release/2012/block_member_seats.parquet) constituencies.
+Its pages 1–4 and 5–10 correspond to original pages 3–6 and 7–12.
+The [seat transcription](manual/hingoli_2012_seats.csv) keeps the constituency
+number even when the name is illegible (district 49). Treat Marathi spellings
+as manual readings. The original contains names and addresses. Recreate the
+image-only public copy with
+`.venv/bin/python -m local_elections_maharashtra.collect.hingoli "/path/to/zp- ps mem. 2012.pdf"`
+in a checkout without that output.
+
+The [district reservation schedule](raw/rti/hingoli_2012_reservations_tables.pdf)
+is dated November 18, 2011 for the 2012 round. Its pages are out of sequence.
+The [transcription](manual/hingoli_2012_reservations.csv) counts only new
+numbered entries on each page, skipping village lists continued from earlier
+pages. The [reservations](release/2012/zp_member_reservations.parquet) use
+the block in the return. Join on district, tier, year and constituency number.
+District 18 has no visible category in the supplied schedule. The return
+establishes the block seats but supplies no block reservation categories.
+
+## Loha 2022
+
+The [August 17 notice](raw/rti/loha_2022_08_tables.pdf) covers 32 councils in Loha,
+Nanded. The [ward table](release/2022/gp_ward_reservations.parquet) has 256
+seats in 102 wards. Use council, ward and `slot_in_ward` within this schedule.
+The slot is the order of the category labels in a ward. It cannot identify a
+person across sources. The odd page gives the written categories. The following
+even page gives counts. The [two readings](manual/loha_2022_august.csv) preserve
+both. SC, ST, BCC and GEN follow the [Thane definitions](#thane-2017).
+The suffix `_W` marks a women's reservation. The ward number locates the row.
+
+In 100 wards the labels reproduce every numeric category. In Bamani the written
+list gives wards 2 and 3 two and one women's seats respectively. Page 6 gives
+one and two. The release follows page 5 and flags all four seats in these wards
+with `numeric_agreement=false`. For Palashi the general women's subtotal on
+page 46 reads four. The ward entries sum to three and agree with page 45.
+The check compares ward rows only. Both readings were made from the same packet
+and may share errors.
+
+The [June 21 summary](raw/rti/loha_2022_06_tables.pdf) lists 263 seats in 33 councils.
+Its [totals](manual/loha_2022_june.csv) omit a separate BCC column. The 32
+shared councils have matching seat totals. The August packet lacks Mangarul
+(seven June seats). All 33 council names match the SEC head-election list for
+Loha that year. This checks council coverage only. Do not count the June seats
+again or substitute June categories for missing August ones.
+
+## Gondia council categories
+
+The [readable table](checks/gondia_categories.csv) contains 482 and 422 rows
+from two workbooks dated March 12 and 13, 2021. Dates identify the files.
+The category header alone cannot establish a seat reservation or election
+year. Among 355 shared sheet and trimmed council labels, two differ on the
+women's marker. Preserve both readings. The 904 rows represent repeated evidence.
+
+Use file hash, sheet and Excel row to find the [source cells](manual/gondia_categories.csv).
+The private originals contain identifiers. The extract retains serial, council
+(column D) and category (F or H). The strings require legacy fonts. The
+[decoder](../src/local_elections_maharashtra/build/gondia.py) handles only
+reviewed forms. Category names are standardized glosses. Unrecognized or
+compound categories remain blank in 21 rows. A zero indicates no women's
+marker in a recognized category. It says nothing about a person's sex.
+
+Only a unique Marathi match within the same block in the
+[register](manual/rti_rosters/reservation_data.csv) gets an LBID.
+The 665 exact matches cover 394 distinct IDs. The 226 unmatched readings
+may contain decoding errors. Thirteen rows have no usable reading.
+Recreate the extract with
+`.venv/bin/python -m local_elections_maharashtra.collect.gondia /path/to/march12.xlsx /path/to/march13.xlsx`
+in a checkout without the extract. Run `make checks` for the readable table.
+Run `make catalog` to rebuild the annual tables from the public inputs.
+
+The public schedule PDFs preserve page order and the fields transcribed.
+They omit signatures and may cut off unrelated totals or continuation text.
+Each schedule entry in [the fetch log](raw/fetch_log.csv) identifies the
+private original by SHA-256. Rebuild the three image-only receipts with
+`.venv/bin/python -m local_elections_maharashtra.collect.schedules JUNE_PDF AUGUST_PDF HINGOLI_PDF`
+using the original scans and an empty destination.

@@ -7,7 +7,7 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
-from local_elections_maharashtra.build import majalgaon
+from local_elections_maharashtra.build import hingoli, loha, majalgaon, thane_register
 from local_elections_maharashtra.build.thane import GAZETTE, reservations
 from local_elections_maharashtra.paths import DATA, RELEASE
 
@@ -18,6 +18,9 @@ OFFICE = "municipal_corporation_ward"
 def tables():
     yield from reservations()
     yield from majalgaon.reservations()
+    yield from loha.reservations()
+    yield from hingoli.tables()
+    yield from thane_register.tables()
     for kind in ("results", "candidates"):
         source = RELEASE / f"sarpanch_{kind}.parquet"
         table = pq.read_table(source)
@@ -87,6 +90,14 @@ def build():
             raise ValueError(f"Changed cells in {path}")
         if source == GAZETTE:
             coverage = "Thane district, Gazette 62 only"
+        elif source == thane_register.PUBLIC:
+            coverage = "Thane district, member register, party and dates only"
+        elif source == hingoli.NOTICE:
+            coverage = "Hingoli district, missing division 18"
+        elif source == hingoli.SEATS:
+            coverage = "Hingoli district, constituencies in the elected member return"
+        elif source == loha.PDF:
+            coverage = "Nanded, Loha block, August 2022 notices for 32 councils"
         elif source == majalgaon.PDF:
             coverage = "Beed, Majalgaon block, February 2018 schedule only"
         elif folder == "historical":

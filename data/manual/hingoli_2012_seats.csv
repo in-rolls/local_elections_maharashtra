@@ -1,0 +1,151 @@
+tier,original_page,source_table_row,constituency_number,block,constituency_name_mr
+zp_member,3,1,1,Hingoli,फाळेगाव
+zp_member,3,2,2,Hingoli,आडगाव
+zp_member,3,3,3,Hingoli,भांडेगाव
+zp_member,3,4,4,Hingoli,खेडी
+zp_member,3,5,5,Hingoli,पेडगाव
+zp_member,3,6,6,Hingoli,बासंबा
+zp_member,3,7,7,Hingoli,डिग्रस कऱ्हाळे
+zp_member,3,8,8,Hingoli,नर्सी नामदेव
+zp_member,4,1,9,Kalamnuri,खरवड
+zp_member,4,2,10,Kalamnuri,वाकोडी
+zp_member,4,3,11,Kalamnuri,नांदापुर
+zp_member,4,4,12,Kalamnuri,येहळेगाव (तु.)
+zp_member,4,5,13,Kalamnuri,सिंदगी
+zp_member,4,6,14,Kalamnuri,पोत्रा
+zp_member,4,7,15,Kalamnuri,आ.बाळापुर
+zp_member,4,8,16,Kalamnuri,शेवाळा
+zp_member,4,9,17,Kalamnuri,वारंगा फाटा
+zp_member,4,10,18,Kalamnuri,जवळा पांचाळ
+zp_member,4,11,19,Kalamnuri,डोंगरकडा
+zp_member,4,12,20,Sengaon,सवना
+zp_member,4,13,21,Sengaon,गोरेगाव
+zp_member,4,14,22,Sengaon,बाभुळगाव
+zp_member,4,15,23,Sengaon,आजेंगाव
+zp_member,4,16,24,Sengaon,वरुडचक्रपान
+zp_member,4,17,25,Sengaon,पानकन्हेरगाव
+zp_member,5,1,26,Sengaon,साखरा
+zp_member,5,2,27,Sengaon,हत्ता
+zp_member,5,3,28,Sengaon,सेनगाव
+zp_member,5,4,29,Sengaon,पुसेगाव
+zp_member,5,5,30,Aundha Nagnath,येहळेगाव (सो.)
+zp_member,5,6,31,Aundha Nagnath,पिंपळदरी त.ना.
+zp_member,5,7,32,Aundha Nagnath,औंढा (ना.)
+zp_member,5,8,33,Aundha Nagnath,सिद्धेश्वर
+zp_member,5,9,34,Aundha Nagnath,माथा
+zp_member,5,10,35,Aundha Nagnath,उखळी
+zp_member,5,11,36,Aundha Nagnath,जवळाबाजार
+zp_member,5,12,37,Aundha Nagnath,पुरजळ
+zp_member,5,13,38,Aundha Nagnath,शिरडशहापुर
+zp_member,5,14,39,Basmath,पांग्रा शिंदे
+zp_member,6,1,40,Basmath,कुरुंदा
+zp_member,6,2,41,Basmath,कोठा
+zp_member,6,3,42,Basmath,आंबा
+zp_member,6,4,43,Basmath,टेंभुर्णी
+zp_member,6,5,44,Basmath,करंजाळा
+zp_member,6,6,45,Basmath,हट्टा
+zp_member,6,7,46,Basmath,खांडेगाव
+zp_member,6,8,47,Basmath,हयातनगर
+zp_member,6,9,48,Basmath,गिरगाव
+zp_member,6,10,49,Basmath,
+zp_member,6,11,50,Basmath,आसेगाव
+block_member,7,1,1,Hingoli,फाळेगाव
+block_member,7,2,2,Hingoli,वडद
+block_member,7,3,3,Hingoli,आडगाव
+block_member,7,4,4,Hingoli,खंडाळा
+block_member,7,5,5,Hingoli,भांडेगाव
+block_member,7,6,6,Hingoli,पांगरी
+block_member,7,7,7,Hingoli,खेडी
+block_member,7,8,8,Hingoli,सावरगाव (बंगला)
+block_member,7,9,9,Hingoli,पेडगाव
+block_member,8,1,10,Hingoli,इसापुर
+block_member,8,2,11,Hingoli,बासंबा
+block_member,8,3,12,Hingoli,कोथळज
+block_member,8,4,13,Hingoli,डिग्रस कऱ्हाळे
+block_member,8,5,14,Hingoli,राहोली बु
+block_member,8,6,15,Hingoli,नर्सी (ना.)
+block_member,8,7,16,Hingoli,पहेंणी
+block_member,8,8,17,Kalamnuri,खरवड
+block_member,8,9,18,Kalamnuri,मसोड
+block_member,8,10,19,Kalamnuri,वाकोडी
+block_member,8,11,20,Kalamnuri,बाभळी
+block_member,8,12,21,Kalamnuri,नांदापुर
+block_member,8,13,22,Kalamnuri,सालेगाव
+block_member,8,14,23,Kalamnuri,येहळेगाव तु.
+block_member,8,15,24,Kalamnuri,घोडा
+block_member,8,16,25,Kalamnuri,सिंदगी
+block_member,8,17,26,Kalamnuri,कोंढूर
+block_member,8,18,27,Kalamnuri,पोत्रा
+block_member,8,19,28,Kalamnuri,बोथी
+block_member,8,20,29,Kalamnuri,आ.बाळापुर
+block_member,9,1,30,Kalamnuri,कांडली
+block_member,9,2,31,Kalamnuri,शेवाळा
+block_member,9,3,32,Kalamnuri,दाती
+block_member,9,4,33,Kalamnuri,वारंगाफाटा
+block_member,9,5,34,Kalamnuri,तोंडापुर
+block_member,9,6,35,Kalamnuri,जवळापांचाळ
+block_member,9,7,36,Kalamnuri,दांडेगाव
+block_member,9,8,37,Kalamnuri,डोंगरकडा
+block_member,9,9,38,Kalamnuri,वरुड
+block_member,9,10,39,Sengaon,सवना
+block_member,9,11,40,Sengaon,कडोळी
+block_member,9,12,41,Sengaon,गोरेगाव
+block_member,9,13,42,Sengaon,माझोड
+block_member,9,14,43,Sengaon,बाभुळगाव
+block_member,9,15,44,Sengaon,कहाकर बु
+block_member,9,16,45,Sengaon,आजेंगाव
+block_member,9,17,46,Sengaon,जवळा बु
+block_member,9,18,47,Sengaon,वरुडचक्रपान
+block_member,9,19,48,Sengaon,वटकळी
+block_member,9,20,49,Sengaon,पानकन्हेरगाव
+block_member,10,1,50,Sengaon,जयपुर
+block_member,10,2,51,Sengaon,साखरा
+block_member,10,3,52,Sengaon,कापडसिंगी
+block_member,10,4,53,Sengaon,हत्ता
+block_member,10,5,54,Sengaon,ब्रम्हवाडी
+block_member,10,6,55,Sengaon,सेनगाव
+block_member,10,7,56,Sengaon,सापटगाव
+block_member,10,8,57,Sengaon,पुसेगाव
+block_member,10,9,58,Sengaon,मकोडी
+block_member,10,10,59,Aundha Nagnath,येहळेगाव (सो)
+block_member,10,11,60,Aundha Nagnath,लाख
+block_member,10,12,61,Aundha Nagnath,पिंपळदरी त.ना.
+block_member,10,13,62,Aundha Nagnath,येळद
+block_member,10,14,63,Aundha Nagnath,औंढा(ना.)
+block_member,10,15,64,Aundha Nagnath,असोला त.लाख
+block_member,10,16,65,Aundha Nagnath,सिद्धेश्वर
+block_member,10,17,66,Aundha Nagnath,भोसी
+block_member,10,18,67,Aundha Nagnath,माथा
+block_member,10,19,68,Aundha Nagnath,रूपुर
+block_member,10,20,69,Aundha Nagnath,उखळी
+block_member,10,21,70,Aundha Nagnath,दौडगाव
+block_member,11,1,71,Aundha Nagnath,जवळाबाजार
+block_member,11,2,72,Aundha Nagnath,आजळसोंडा
+block_member,11,3,73,Aundha Nagnath,पुरजळ
+block_member,11,4,74,Aundha Nagnath,असोला त.औंढा
+block_member,11,5,75,Aundha Nagnath,शिरडशहापुर
+block_member,11,6,76,Aundha Nagnath,जलालदाभा
+block_member,11,7,77,Basmath,पांग्रा शिंदे
+block_member,11,8,78,Basmath,सुकळी
+block_member,11,9,79,Basmath,कुरुंदा
+block_member,11,10,80,Basmath,पार्डी (खु.)
+block_member,11,11,81,Basmath,कोठा
+block_member,11,12,82,Basmath,धामणगाव
+block_member,11,13,83,Basmath,आंबा
+block_member,11,14,84,Basmath,कोटी
+block_member,11,15,85,Basmath,टेंभुर्णी
+block_member,11,16,86,Basmath,आरळ
+block_member,11,17,87,Basmath,करंजाळा
+block_member,11,18,88,Basmath,बोरीसावंत
+block_member,11,19,89,Basmath,हट्टा
+block_member,12,1,90,Basmath,आडगांव
+block_member,12,2,91,Basmath,खांडेगांव
+block_member,12,3,92,Basmath,अकोली
+block_member,12,4,93,Basmath,हयातनगर
+block_member,12,5,94,Basmath,रिधोरा
+block_member,12,6,95,Basmath,गिरगांव
+block_member,12,7,96,Basmath,पार्डी बु.
+block_member,12,8,97,Basmath,बाभुळगांव
+block_member,12,9,98,Basmath,वाखारी
+block_member,12,10,99,Basmath,आसेगांव
+block_member,12,11,100,Basmath,पळसगांव त. माळवटा

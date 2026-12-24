@@ -1,0 +1,40 @@
+sha256,filename,pages,status,evidence
+030fc7ca858ece8dc0a33be0dd003b16ff9f920cb7cc4f445230a4c990ae665c,zp -ps mem. 2002.pdf,13,review,Hingoli 2002 member return. Remove names and addresses and check against the division schedule.
+0ed400f9e23e315ec3b7aa14496b1dc30abf4d64d24cbe5f483d1dabb3528033,"Majalgaon, Beed (Grampanchayat).pdf",26,partial,Majalgaon pages 23–26 released. Earlier ward lists need separate dates and redaction.
+13f8b4f64807163aae4183c92ad78485a57a86701b5ab722e2780d0b13da41b5,Seat Reservations-GP Expiry Dates - Reservation Data.csv,,used,Reservation workbook CSV retained as the council register.
+189185b0c38cafdc3abade3382a7303e8ba734f8d81f2d07b987e31d64c5f844,Khatav-2.jpg,,alternate,Khatav photo. Check against the corresponding roster before adding any rows.
+268d17b4bd8809d756650afb587804023eb16f6b72e9ae0195126cece26bf4e9,zp-ps mem.2007.pdf,9,review,Hingoli 2007 member return. Reconcile with the reservation schedule before pooling.
+377069ff0011375837ef8aeae8b1dc816db9ec285e2aae398bffb4dfe127d1ee,Khatav-1.jpg,,alternate,Khatav photo. Check against the corresponding roster before adding any rows.
+37f58bbec46ae78bdc68258da010dde5ad217dedcc1cacd9d87b0fabfcddd79b,"1Loha taluka, Nanded.pdf",66,draft,Loha June 9 draft. Keep separate from the August final notice.
+45df57cdc7b387271022fd7a1eebd0e761d4ed8205adc516b7f9f5cf61ddb805,reservation 2002.pdf,17,review,Hingoli 2002 division schedule. Match numbers to the elected return.
+4625caeb6f726d53a1a5bda69596408892f794b1d006a53de2fa3e28b6085cf5,"Panchayat Samiti Hinganghaat, Wardha.pdf",28,review,Hinganghat response includes ward tables. Verify office from each heading.
+4ad49abe1643b80ff8d7078bbd33f7f229ada4cb56ef4c8ef1dd39d698f9cfe5,District and Blockwise table.xlsx,,exclude,Block summary template without usable council records.
+4cde4042e99090425f229fcd8c7809482f5ac5030dfed5acdb12f1b70ddc15a4,SARPANCH INFORMATION YASHADA   13.03.2021 (4).xlsx,,used,Gondia March 13 workbook. Council and category columns only.
+4f81eee29ea100b968a23ef0f9e33543c3d143178ccac1efee26c698f38a651d,"Dhule taluka, Dhule District 1995-2025.pdf",4,alternate,Dhule scan reuses images from the roster collection.
+4ff530e750091444faf37b656e930fe9c3090efc3353a2c33a7c8c68c50ac7c6,Book (Priyadarshi Amar_s conflicted copy 2023-03-04).xlsx,,exclude,Summary counts without identified seat observations.
+51321d36e48fb052e8322e97d1b94162c2c2687fce7f0cfaf0a7a7ee2d480ba0,Khatav-5.jpg,,alternate,Khatav photo. Check against the corresponding roster before adding any rows.
+56995e6a411d4783a1b6cde767ee152f0490e635c575f99d2c0b42127aea7674,"Panchayat Samiti Dharur , Beed.pdf",163,review,Dharur scans. Check orientation and handwritten terms before assigning years.
+74310a5dc838446e78bcca36ca41969986fac11ab775294bbe5dc66f51adb3d9,Seat Reservations-GP Expiry Dates.xlsx,,used,Workbook term fields checked against published reservation rows.
+75fbf6b00868131b6a51419d4c3a89a8e4ebff5e4df9c965a134a931af7bde61,"3Loha taluka, Nanded district.pdf",63,draft,Loha August 1 draft. Exclude from the final notice.
+8795cec60b66c35a900c6adbcbef3fa058fddb1cf5fb6a9b99216771666e0f45,Zp Gazzet year 1997 to 2017.pdf,21,review,Multiple Zilla Parishad gazettes. Separate rounds and remove private addresses.
+8e3908cde4091ab28e3e419d34637e013b14e8ee37f9420be20555f52b8d9afd,GPs_Buldhana_Maharashtra.pdf,14,review,Buldhana council and term fields. Check overlap with the expiry workbook.
+91ae2c63b7b5359366632e691440d56e477edf84c7a6cc988bd337bb98074bbf,"Dharmabad, Nanded (Grampanchayat).pdf",130,review,Dharmabad notices. Separate dates and remove personal fields.
+9d674ef50a4bbda813678969dbde272c8b6e841a3dc0bd506c32adfd756fb674,zp- ps mem. .pdf,7,review,Hingoli 2017 member return. Match divisions to the reservation schedule.
+a5fb1ca01aa407cddb4400cd832416ba2ed47209be1ae2c164753976a88c0b60,Zilha Parishad Buldhana.pdf,39,review,Buldhana response. Check which pages document membership and which identify seats.
+abc149109c991f54690871c412a5598f3c2edf541b18ef5a24bde1b301f5ea13,resrvation 2007.pdf,21,review,Hingoli 2007 division schedule. Match numbers to the elected return.
+b4af4e9f581d3bcc50607346f23d0737f47fe3596531e7248103a930f81e6aae,reservation 2017.pdf,13,review,Hingoli 2017 division schedule. Check gaps against the member return.
+bcc73932942ca03c978e5e5cc4df6c9590587695c7503646189fe5e4ec0af53d,GPs_Maharashtra.pdf,99,review,Multiple RTI replies including Sangameshwar. Filename does not establish statewide coverage.
+ca5ba272b5b0e67d412394ec70aeaf3d44f1bc72dc85da19411054dfd7c827e3,Khatav-3.jpg,,alternate,Khatav photo. Check against the corresponding roster before adding any rows.
+cf36ebadb8b285f4287bcc4f420365e1024669375efdd2fa16a14540db570be1,New Doc 2019-07-17.pdf,20,review,Gazette bundle including March 1997. Establish district and office by notice.
+d093b9c7449c4997ddf53ed07762fa52230322c517e169da52fa27a0a8303d96,Khatav-4.jpg,,alternate,Khatav photo. Check against the corresponding roster before adding any rows.
+d4bdee963aa785ce027b3ae0e990f2ffed5d4d2a9f8c3b17c12530bf77b9c9ff,GazetteSearch.pdf,13,used,Thane Gazette 62. Redacted district and block reservation receipt.
+da0b39b2c7215b9c375eaccb77d53a3270db1485b7b6243e61046c9f92ebc7dd,"2Loha taluka, Nanded district.pdf",33,draft,Loha February 25 draft. Exclude from the final notice.
+db201219232e81640356e32fe76328c4d5033ba409cd914be65f1135f182690e,"4Loha taluka, Nanded district.pdf",64,used,Loha August final notice. Ward labels and counts read separately.
+dd37a21060ffe82879d63830cd5fa6278d7eb9bcee5a32ff3b0c95ae05702d81,zp- ps mem. 2012.pdf,12,used,Hingoli elected register pages 3–12. Only seat columns retained.
+de30f408b45de15a8d2d02d0cd7a8ca8b807c94cec3b8ea2ba5d31453af9feda,resrvation 2012.pdf,17,used,Hingoli division schedule. Missing division 18.
+e23b93fac6ce1e69fb2692ee3f7da184cffaa2e09fe88def6c9621da41028a25,"5Loha taluka, Nanded district.pdf",33,used,Loha June summary for comparison only.
+ee69aa579d8259d957a9bb6a9ed43a4da9f174c19dd104536264b07931eab973,SARPANCH INFORMATION YASHADA  12.03.2021 (1) copy.xlsx,,used,Gondia March 12 workbook. Council and category columns only.
+f0825f7e087650e323aff87366b27158ac989f010cb71c81ff6085e3f9e346cb,रजिस्टर.docx,,used,Thane party register. Columns 4–8 from three tables.
+f2aac36669f08ba3ddf92253f8939ed98b34afc289c1b1c9dca26003c9fc22e9,documents beed (Grampanchayat).pdf,471,review,Beed mixed gram panchayat notices. Split by election and redact before release.
+f7abff988d98856c4c3dd3bf1aa39f98f203932c2cdb59945f5ebcf0ad163da8,Ps Gazzet year 1997 to 2017.pdf,29,review,Multiple Panchayat Samiti gazettes. Separate rounds and remove private addresses.
+f8c4deca5540e7fd12246f520a1ab299996bd960756e72492e9140b5a5610237,"Dharur, Beed (Grampanchayat).pdf",57,review,Dharur GP scans. Verify handwritten terms and office.

@@ -10,6 +10,14 @@ reports, October 2017 to September 2024: one row per sarpanch seat event with it
 and, where the SEC's counting report has it, its candidates, votes and winner. Every row points
 to the committed file and row it was read from.
 
+The [Loha schedule](data/README.md#loha-2022) lists 256 ward seats across 32
+councils. The [Hingoli returns](data/README.md#hingoli-2012) identify 50 district
+and 100 block seats. The [Thane register](data/README.md#thane-member-register)
+accounts for all 159 seats, including three missing from the reservation gazette.
+The [Gondia workbooks](data/README.md#gondia-council-categories) supply undated
+category evidence. See the [source review](data/manual/rti_rosters/source_review.csv)
+for coverage and outstanding scans.
+
 The [Majalgaon ward table](data/README.md#majalgaon-2018) records 80 member
 entries across 30 wards in eight councils. The [scanned schedule](data/raw/rti/majalgaon_2018_wards_redacted.pdf)
 shows why several entries can share a ward number.

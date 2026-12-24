@@ -30,6 +30,7 @@ catalog:
 	$(PY) -m local_elections_maharashtra.build.catalog
 
 checks:
+	$(PY) -m local_elections_maharashtra.build.gondia
 	$(PY) -m local_elections_maharashtra.collect.council_reports --inventory-only
 	$(PY) -m local_elections_maharashtra.build.checks
 

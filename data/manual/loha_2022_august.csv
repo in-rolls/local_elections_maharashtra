@@ -1,0 +1,103 @@
+source_page,gram_panchayat,ward_number,categories,count_page,seats,sc,st,bcc,general,sc_women,st_women,bcc_women,general_women,women
+1,Bhendegaon,1,GEN|GEN_W|BCC_W,2,3,0,0,1,2,0,0,1,1,2
+1,Bhendegaon,2,GEN|GEN_W,2,2,0,0,0,2,0,0,0,1,1
+1,Bhendegaon,3,GEN|GEN_W,2,2,0,0,0,2,0,0,0,1,1
+3,Walkewadi,1,GEN|GEN_W|BCC_W,4,3,0,0,1,2,0,0,1,1,2
+3,Walkewadi,2,GEN|GEN_W,4,2,0,0,0,2,0,0,0,1,1
+3,Walkewadi,3,GEN|GEN_W,4,2,0,0,0,2,0,0,0,1,1
+5,Bamani,1,SC|GEN_W|BCC,6,3,1,0,1,1,0,0,0,1,1
+5,Bamani,2,GEN_W|GEN_W,6,2,0,0,0,2,0,0,0,1,1
+5,Bamani,3,SC_W|GEN,6,2,1,0,0,1,1,0,0,1,2
+7,Hipparga (Chi),1,GEN_W|GEN_W|SC,8,3,1,0,0,2,0,0,0,2,2
+7,Hipparga (Chi),2,GEN|GEN_W,8,2,0,0,0,2,0,0,0,1,1
+7,Hipparga (Chi),3,GEN|BCC_W,8,2,0,0,1,1,0,0,1,0,1
+9,Dagadsangavi,1,GEN_W|GEN|BCC,10,3,0,0,1,2,0,0,0,1,1
+9,Dagadsangavi,2,GEN|BCC_W|GEN_W,10,3,0,0,1,2,0,0,1,1,2
+9,Dagadsangavi,3,SC_W|GEN_W|SC,10,3,2,0,0,1,1,0,0,1,2
+11,Kadmachi Wadi,1,GEN_W|GEN_W|BCC,12,3,0,0,1,2,0,0,0,2,2
+11,Kadmachi Wadi,2,GEN|GEN_W,12,2,0,0,0,2,0,0,0,1,1
+11,Kadmachi Wadi,3,GEN_W|GEN,12,2,0,0,0,2,0,0,0,1,1
+13,Landgewadi,1,GEN_W|GEN|BCC_W,14,3,0,0,1,2,0,0,1,1,2
+13,Landgewadi,2,GEN|GEN_W,14,2,0,0,0,2,0,0,0,1,1
+13,Landgewadi,3,GEN_W|GEN,14,2,0,0,0,2,0,0,0,1,1
+15,Hirabori Tanda,1,GEN|BCC_W|GEN_W,16,3,0,0,1,2,0,0,1,1,2
+15,Hirabori Tanda,2,GEN|GEN_W,16,2,0,0,0,2,0,0,0,1,1
+15,Hirabori Tanda,3,GEN|GEN_W,16,2,0,0,0,2,0,0,0,1,1
+17,Ghugewadi,1,SC|BCC_W|GEN_W,18,3,1,0,1,1,0,0,1,1,2
+17,Ghugewadi,2,GEN|GEN_W,18,2,0,0,0,2,0,0,0,1,1
+17,Ghugewadi,3,GEN|GEN_W,18,2,0,0,0,2,0,0,0,1,1
+19,Haranwadi,1,BCC|GEN_W|GEN_W,20,3,0,0,1,2,0,0,0,2,2
+19,Haranwadi,2,GEN|GEN_W,20,2,0,0,0,2,0,0,0,1,1
+19,Haranwadi,3,GEN|GEN_W,20,2,0,0,0,2,0,0,0,1,1
+21,Risangaon,1,SC|BCC_W|GEN_W,22,3,1,0,1,1,0,0,1,1,2
+21,Risangaon,2,BCC|GEN|GEN_W,22,3,0,0,1,2,0,0,0,1,1
+21,Risangaon,3,GEN|GEN_W,22,2,0,0,0,2,0,0,0,1,1
+21,Risangaon,4,SC_W|GEN|GEN_W,22,3,1,0,0,2,1,0,0,1,2
+23,Berali Khu.,1,SC|BCC|GEN_W,24,3,1,0,1,1,0,0,0,1,1
+23,Berali Khu.,2,SC_W|GEN|BCC_W,24,3,1,0,1,1,1,0,1,0,2
+23,Berali Khu.,3,GEN|GEN_W|GEN_W,24,3,0,0,0,3,0,0,0,2,2
+25,Paradi,1,BCC|GEN_W|GEN_W,26,3,0,0,1,2,0,0,0,2,2
+25,Paradi,2,SC_W|GEN|GEN_W,26,3,1,0,0,2,1,0,0,1,2
+25,Paradi,3,SC|GEN|BCC_W,26,3,1,0,1,1,0,0,1,0,1
+27,Maski,1,GEN|GEN_W|GEN_W,28,3,0,0,0,3,0,0,0,2,2
+27,Maski,2,GEN_W|GEN_W,28,2,0,0,0,2,0,0,0,2,2
+27,Maski,3,SC|BCC,28,2,1,0,1,0,0,0,0,0,0
+29,Sonkhed,1,SC|SC_W|GEN_W,30,3,2,0,0,1,1,0,0,1,2
+29,Sonkhed,2,BCC_W|GEN,30,2,0,0,1,1,0,0,1,0,1
+29,Sonkhed,3,GEN_W|GEN,30,2,0,0,0,2,0,0,0,1,1
+29,Sonkhed,4,BCC|GEN|GEN_W,30,3,0,0,1,2,0,0,0,1,1
+29,Sonkhed,5,GEN_W|GEN_W|GEN,30,3,0,0,0,3,0,0,0,2,2
+31,Madaki,1,BCC_W|GEN_W|GEN,32,3,0,0,1,2,0,0,1,1,2
+31,Madaki,2,GEN_W|GEN,32,2,0,0,0,2,0,0,0,1,1
+31,Madaki,3,GEN_W|GEN,32,2,0,0,0,2,0,0,0,1,1
+33,Limboti,1,SC_W|BCC_W|GEN,34,3,1,0,1,1,1,0,1,0,2
+33,Limboti,2,BCC|GEN_W|GEN_W,34,3,0,0,1,2,0,0,0,2,2
+33,Limboti,3,SC|GEN_W|GEN,34,3,1,0,0,2,0,0,0,1,1
+35,Ghotaka,1,SC_W|SC_W|GEN,36,3,2,0,0,1,2,0,0,0,2
+35,Ghotaka,2,BCC_W|GEN_W|GEN,36,3,0,0,1,2,0,0,1,1,2
+35,Ghotaka,3,SC|GEN_W|GEN,36,3,1,0,0,2,0,0,0,1,1
+37,Nagarwadi,1,ST_W|GEN|BCC_W,38,3,0,1,1,1,0,1,1,0,2
+37,Nagarwadi,2,GEN|GEN_W,38,2,0,0,0,2,0,0,0,1,1
+37,Nagarwadi,3,GEN|GEN_W,38,2,0,0,0,2,0,0,0,1,1
+39,Umara,1,GEN|GEN_W,40,2,0,0,0,2,0,0,0,1,1
+39,Umara,2,GEN|GEN_W|BCC_W,40,3,0,0,1,2,0,0,1,1,2
+39,Umara,3,SC|GEN_W|BCC_W,40,3,1,0,1,1,0,0,1,1,2
+39,Umara,4,GEN|GEN_W|BCC,40,3,0,0,1,2,0,0,0,1,1
+39,Umara,5,GEN|GEN_W,40,2,0,0,0,2,0,0,0,1,1
+41,Kanjala Tanda,1,BCC_W|GEN_W|GEN,42,3,0,0,1,2,0,0,1,1,2
+41,Kanjala Tanda,2,GEN_W|GEN,42,2,0,0,0,2,0,0,0,1,1
+41,Kanjala Tanda,3,GEN_W|GEN,42,2,0,0,0,2,0,0,0,1,1
+43,Kanjala,1,BCC|GEN_W|GEN,44,3,0,0,1,2,0,0,0,1,1
+43,Kanjala,2,BCC_W|GEN|GEN_W,44,3,0,0,1,2,0,0,1,1,2
+43,Kanjala,3,GEN_W|GEN_W|GEN,44,3,0,0,0,3,0,0,0,2,2
+45,Palashi,1,GEN_W|GEN|GEN_W,46,3,0,0,0,3,0,0,0,2,2
+45,Palashi,2,GEN_W|GEN,46,2,0,0,0,2,0,0,0,1,1
+45,Palashi,3,SC_W|GEN,46,2,1,0,0,1,1,0,0,0,1
+47,Nandgaon,1,GEN|GEN_W|GEN_W,48,3,0,0,0,3,0,0,0,2,2
+47,Nandgaon,2,GEN|GEN_W,48,2,0,0,0,2,0,0,0,1,1
+47,Nandgaon,3,GEN|GEN_W,48,2,0,0,0,2,0,0,0,1,1
+49,Polewadi,1,GEN_W|GEN_W|GEN,50,3,0,0,0,3,0,0,0,2,2
+49,Polewadi,2,GEN_W|GEN,50,2,0,0,0,2,0,0,0,1,1
+49,Polewadi,3,GEN_W|GEN,50,2,0,0,0,2,0,0,0,1,1
+51,Kharabi,1,GEN_W|GEN_W|GEN,52,3,0,0,0,3,0,0,0,2,2
+51,Kharabi,2,GEN_W|GEN,52,2,0,0,0,2,0,0,0,1,1
+51,Kharabi,3,GEN_W|GEN,52,2,0,0,0,2,0,0,0,1,1
+53,Kabegaon,1,GEN_W|GEN|GEN_W,54,3,0,0,0,3,0,0,0,2,2
+53,Kabegaon,2,GEN_W|GEN,54,2,0,0,0,2,0,0,0,1,1
+53,Kabegaon,3,GEN_W|GEN,54,2,0,0,0,2,0,0,0,1,1
+55,Lavhral,1,SC|GEN_W|GEN,56,3,1,0,0,2,0,0,0,1,1
+55,Lavhral,2,SC_W|ST,56,2,1,1,0,0,1,0,0,0,1
+55,Lavhral,3,ST_W|GEN_W,56,2,0,1,0,1,0,1,0,1,2
+57,Pimparanwadi,1,GEN|GEN_W|GEN_W,58,3,0,0,0,3,0,0,0,2,2
+57,Pimparanwadi,2,GEN|GEN_W,58,2,0,0,0,2,0,0,0,1,1
+57,Pimparanwadi,3,GEN|GEN_W,58,2,0,0,0,2,0,0,0,1,1
+59,Kaudgaon,1,GEN|GEN_W|GEN_W,60,3,0,0,0,3,0,0,0,2,2
+59,Kaudgaon,2,GEN|GEN_W,60,2,0,0,0,2,0,0,0,1,1
+59,Kaudgaon,3,GEN|GEN_W,60,2,0,0,0,2,0,0,0,1,1
+61,Chincholi,1,GEN|GEN_W|GEN_W,62,3,0,0,0,3,0,0,0,2,2
+61,Chincholi,2,GEN|GEN_W,62,2,0,0,0,2,0,0,0,1,1
+61,Chincholi,3,GEN|GEN_W,62,2,0,0,0,2,0,0,0,1,1
+63,Hadoli (Ja),1,BCC_W|GEN,64,2,0,0,1,1,0,0,1,0,1
+63,Hadoli (Ja),2,SC|GEN|GEN_W,64,3,1,0,0,2,0,0,0,1,1
+63,Hadoli (Ja),3,GEN_W|GEN_W|GEN,64,3,0,0,0,3,0,0,0,2,2
+63,Hadoli (Ja),4,BCC|GEN_W|GEN_W,64,3,0,0,1,2,0,0,0,2,2

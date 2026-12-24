@@ -34,6 +34,9 @@ def test_round_trip():
             assert source.name in {
                 "thane_2017_gazette_62_redacted.pdf",
                 "majalgaon_2018_wards_redacted.pdf",
+                "loha_2022_08_tables.pdf",
+                "hingoli_2012_seats_redacted.pdf",
+                "hingoli_2012_reservations_tables.pdf",
             }
             assert part["source_sha256"].unique().to_pylist() == [
                 hashlib.sha256(source.read_bytes()).hexdigest()
@@ -49,9 +52,13 @@ def test_round_trip():
     assert set(RELEASE.glob("*.parquet")) == {
         p for p in groups if p.suffix == ".parquet"
     }
-    assert len([p for p in groups if p.suffix == ".csv"]) == 8
+    assert len([p for p in groups if p.suffix == ".csv"]) == 9
     for source, parts in groups.items():
         actual = pa.concat_tables(parts)
+        if source.name == "thane_2017_register.csv":
+            actual = pa.concat_tables(
+                sorted(parts, key=lambda t: t["original_table"][0].as_py())
+            )
         if source.suffix == ".csv":
             with source.open(newline="", encoding="utf-8-sig") as stream:
                 assert [list(row.values()) for row in actual.to_pylist()] == list(
