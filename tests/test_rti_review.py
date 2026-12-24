@@ -138,3 +138,29 @@ def test_divisions(year, total, missing, women):
         assert seats[12]["constituency_name_mr"] == "येहळेगाव तु."
         assert seats[13]["constituency_name_mr"] == "नांदापुर"
         assert labels[33]["review_note"] == "different_heading"
+
+
+def test_loha_carry_forward_and_rounding():
+    rows = list(loha.comparison())
+    with (CHECKS / "loha_2022.csv").open() as f:
+        assert list(csv.DictReader(f)) == [
+            {k: "" if v is None else str(v) for k, v in r.items()} for r in rows
+        ]
+    assert [r["gram_panchayat"] for r in rows if r["sc_st_counts_match"] is None] == [
+        "Mangarul"
+    ]
+    shared = [r for r in rows if r["august_page"]]
+    assert len(shared) == 32
+    assert all(r["june_seats"] == r["august_seats"] for r in shared)
+    assert [
+        (r["gram_panchayat"], r["june_sc"], r["august_sc"])
+        for r in shared
+        if not r["sc_st_counts_match"]
+    ] == [("Kaudgaon", 1, 0)]
+    assert Counter((r["august_seats"], r["august_women_reserved"]) for r in shared) == {
+        (7, 4): 22,
+        (9, 5): 6,
+        (11, 6): 2,
+        (13, 7): 2,
+    }
+    assert all(r["august_women_reserved"] == r["half_rounded_up"] for r in shared)

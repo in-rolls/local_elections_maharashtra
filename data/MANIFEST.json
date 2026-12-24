@@ -1,7 +1,7 @@
 {
  "data/README.md": {
-  "sha256": "9f3067e0ae9418ebae9dd5ba4523ac4ed5195d20dcffa68a6ea0d5489784f326",
-  "bytes": 64417
+  "sha256": "6a3846deb7b66fa96eb7b4d3e4c0811e3003f792b4f1eb5ca37dad04c90fa15a",
+  "bytes": 66319
  },
  "data/checks/alias_review.csv": {
   "sha256": "208e8ea216f5d462eb44bf239c46675ac9780e5884e716cee96b4d7a88b323a6",
@@ -113,6 +113,11 @@
   "sha256": "6a442dee334249ef0fa3822915363860461e177bee1ff3f34dd87dcfdd002c5c",
   "bytes": 1459342,
   "rows": 37759
+ },
+ "data/checks/loha_2022.csv": {
+  "sha256": "3458091a3222ad3bd2e0247a8528d24892a406d8efb7a1e8e647a380203591ac",
+  "bytes": 1353,
+  "rows": 33
  },
  "data/checks/reserved_vocabulary.csv": {
   "sha256": "57e87ef3e630376cf9bf5d11161731b2cd1a71e7452146bb26f7d33ca4288f76",
@@ -1083,9 +1088,9 @@
   "rows": 159
  },
  "data/raw/fetch_log.csv": {
-  "sha256": "4de3c0351daf96691411443d11c6bad98030663ee5dc17e4111fbafa9acac697",
-  "bytes": 39926,
-  "rows": 178
+  "sha256": "150ddb089559edec3a00e2acb6f646296bd0be778fc70572c857a224c97141d2",
+  "bytes": 40234,
+  "rows": 179
  },
  "data/raw/legislation/act_2020_ii.pdf": {
   "sha256": "df917acad2a6a9796d3a84e6b634dbf11e44c2c2cca9fdbce2164fbfa01523b3",
@@ -1126,6 +1131,10 @@
  "data/raw/rti/hingoli_2017_seats_redacted.pdf": {
   "sha256": "e3c380225fdc62565919d3a3cdcdf246ad4355cbe1e82725fbe02e7b561ebbd3",
   "bytes": 280353
+ },
+ "data/raw/rti/kaudgaon_2022_tables.pdf": {
+  "sha256": "2bbb62d9f0f7ab8d96b541bb267de9c04e43baab29b4e62d5f201db518997aee",
+  "bytes": 1474939
  },
  "data/raw/rti/loha_2022_06_tables.pdf": {
   "sha256": "061a621657b78add21c4e8e7026e74cd1a855302dfaf814ac524a1e727643693",

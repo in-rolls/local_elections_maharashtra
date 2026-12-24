@@ -105,6 +105,42 @@ def publish(path):
             f.write(out.tobytes(no_new_id=True))
 
 
+def kaudgaon(june, draft):
+    """Retain June ward rows below the council summary and the draft count table."""
+    inputs = [
+        (
+            june,
+            "e23b93fac6ce1e69fb2692ee3f7da184cffaa2e09fe88def6c9621da41028a25",
+            2,
+            0.38,
+            0.8,
+        ),
+        (
+            draft,
+            "75fbf6b00868131b6a51419d4c3a89a8e4ebff5e4df9c965a134a931af7bde61",
+            22,
+            0.1,
+            0.46,
+        ),
+    ]
+    with pymupdf.open() as out:
+        for path, digest, page, top, bottom in inputs:
+            if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                raise ValueError(path)
+            with pymupdf.open(path) as doc:
+                p = doc[page - 1]
+                w, h = p.rect.width, p.rect.height
+                box = pymupdf.Rect(0.08 * w, top * h, 0.975 * w, bottom * h)
+                pix = p.get_pixmap(clip=box, dpi=210, colorspace=pymupdf.csGRAY)
+                dest = out.new_page(width=box.width, height=box.height)
+                dest.insert_image(dest.rect, pixmap=pix)
+        with (RAW / "rti/kaudgaon_2022_tables.pdf").open("xb") as f:
+            f.write(out.tobytes(no_new_id=True, deflate=True))
+
+
 if __name__ == "__main__":
-    for name in argv[1:]:
-        publish(Path(name))
+    if argv[1:2] == ["--kaudgaon"]:
+        kaudgaon(Path(argv[2]), Path(argv[3]))
+    else:
+        for name in argv[1:]:
+            publish(Path(name))
