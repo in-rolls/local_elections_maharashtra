@@ -17,6 +17,7 @@ Annual results omit nine undated events retained in [the source](sarpanch_result
 | [2017/zp_member_reservations.parquet](2017/zp_member_reservations.parquet) | 52 | Thane district, Gazette 62 only | [data/raw/rti/thane_2017_gazette_62_redacted.pdf](../../data/raw/rti/thane_2017_gazette_62_redacted.pdf) |
 | [2018/gp_head_candidates.parquet](2018/gp_head_candidates.parquet) | 4,697 | Maharashtra SEC reports | [data/release/sarpanch_candidates.parquet](../../data/release/sarpanch_candidates.parquet) |
 | [2018/gp_head_results.parquet](2018/gp_head_results.parquet) | 2,174 | Maharashtra SEC reports | [data/release/sarpanch_results.parquet](../../data/release/sarpanch_results.parquet) |
+| [2018/gp_ward_reservations.parquet](2018/gp_ward_reservations.parquet) | 80 | Beed, Majalgaon block, February 2018 schedule only | [data/raw/rti/majalgaon_2018_wards_redacted.pdf](../../data/raw/rti/majalgaon_2018_wards_redacted.pdf) |
 | [2019/gp_head_candidates.parquet](2019/gp_head_candidates.parquet) | 2,598 | Maharashtra SEC reports | [data/release/sarpanch_candidates.parquet](../../data/release/sarpanch_candidates.parquet) |
 | [2019/gp_head_results.parquet](2019/gp_head_results.parquet) | 1,359 | Maharashtra SEC reports | [data/release/sarpanch_results.parquet](../../data/release/sarpanch_results.parquet) |
 | [2020/gp_head_candidates.parquet](2020/gp_head_candidates.parquet) | 144 | Maharashtra SEC reports | [data/release/sarpanch_candidates.parquet](../../data/release/sarpanch_candidates.parquet) |

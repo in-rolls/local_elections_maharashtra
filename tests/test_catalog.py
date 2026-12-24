@@ -31,7 +31,10 @@ def test_round_trip():
             assert part[field].unique().to_pylist() == [row[field]]
         source = ROOT / row["source_table"]
         if source.suffix == ".pdf":
-            assert source.name == "thane_2017_gazette_62_redacted.pdf"
+            assert source.name in {
+                "thane_2017_gazette_62_redacted.pdf",
+                "majalgaon_2018_wards_redacted.pdf",
+            }
             assert part["source_sha256"].unique().to_pylist() == [
                 hashlib.sha256(source.read_bytes()).hexdigest()
             ]

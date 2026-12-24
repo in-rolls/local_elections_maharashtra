@@ -1,0 +1,89 @@
+original_page,row_on_page,gp_number,gram_panchayat,office,ward,category,women
+23,1,1,Kothrul,gp_head,,GEN,1
+23,2,1,Kothrul,gp_ward,1,BCC,0
+23,3,1,Kothrul,gp_ward,1,GEN,0
+23,4,1,Kothrul,gp_ward,1,GEN,1
+23,5,1,Kothrul,gp_ward,2,GEN,0
+24,1,1,Kothrul,gp_ward,2,BCC,1
+24,2,1,Kothrul,gp_ward,2,GEN,1
+24,3,1,Kothrul,gp_ward,3,GEN,0
+24,4,1,Kothrul,gp_ward,3,GEN,1
+24,5,1,Kothrul,gp_ward,3,GEN,1
+24,6,2,Patrud,gp_head,,GEN,0
+24,7,2,Patrud,gp_ward,1,GEN,0
+24,8,2,Patrud,gp_ward,1,GEN,1
+24,9,2,Patrud,gp_ward,1,GEN,1
+24,10,2,Patrud,gp_ward,2,BCC,1
+24,11,2,Patrud,gp_ward,2,GEN,0
+24,12,2,Patrud,gp_ward,2,GEN,1
+24,13,2,Patrud,gp_ward,3,GEN,0
+24,14,2,Patrud,gp_ward,3,BCC,1
+24,15,2,Patrud,gp_ward,4,GEN,0
+24,16,2,Patrud,gp_ward,4,BCC,1
+24,17,2,Patrud,gp_ward,4,GEN,1
+24,18,2,Patrud,gp_ward,5,GEN,0
+24,19,2,Patrud,gp_ward,5,GEN,0
+24,20,2,Patrud,gp_ward,5,GEN,1
+24,21,2,Patrud,gp_ward,6,SC,0
+24,22,2,Patrud,gp_ward,6,BCC,0
+24,23,2,Patrud,gp_ward,6,GEN,1
+24,24,3,Belura,gp_head,,SC,1
+24,25,3,Belura,gp_ward,1,SC,0
+24,26,3,Belura,gp_ward,1,BCC,0
+24,27,3,Belura,gp_ward,1,GEN,0
+24,28,3,Belura,gp_ward,2,GEN,0
+24,29,3,Belura,gp_ward,2,BCC,1
+24,30,3,Belura,gp_ward,2,GEN,1
+24,31,3,Belura,gp_ward,3,SC,1
+24,32,3,Belura,gp_ward,3,BCC,1
+24,33,3,Belura,gp_ward,3,GEN,1
+24,34,3,Belura,gp_ward,4,GEN,0
+24,35,3,Belura,gp_ward,4,SC,1
+25,1,4,Ghalatwadi,gp_head,,GEN,1
+25,2,4,Ghalatwadi,gp_ward,1,GEN,0
+25,3,4,Ghalatwadi,gp_ward,1,BCC,1
+25,4,4,Ghalatwadi,gp_ward,1,GEN,1
+25,5,4,Ghalatwadi,gp_ward,2,BCC,0
+25,6,4,Ghalatwadi,gp_ward,2,GEN,0
+25,7,4,Ghalatwadi,gp_ward,2,GEN,1
+25,8,4,Ghalatwadi,gp_ward,3,GEN,0
+25,9,4,Ghalatwadi,gp_ward,3,GEN,0
+25,10,4,Ghalatwadi,gp_ward,3,GEN,1
+25,11,4,Ghalatwadi,gp_ward,4,BCC,1
+25,12,4,Ghalatwadi,gp_ward,4,GEN,1
+25,13,5,Barabhaitanda,gp_head,,GEN,1
+25,14,5,Barabhaitanda,gp_ward,1,BCC,0
+25,15,5,Barabhaitanda,gp_ward,1,GEN,0
+25,16,5,Barabhaitanda,gp_ward,1,GEN,1
+25,17,5,Barabhaitanda,gp_ward,2,GEN,0
+25,18,5,Barabhaitanda,gp_ward,2,GEN,1
+25,19,5,Barabhaitanda,gp_ward,3,BCC,1
+25,20,5,Barabhaitanda,gp_ward,3,GEN,1
+25,21,6,Rajegaon,gp_head,,GEN,1
+25,22,6,Rajegaon,gp_ward,1,GEN,0
+25,23,6,Rajegaon,gp_ward,1,GEN,1
+25,24,6,Rajegaon,gp_ward,1,GEN,1
+25,25,6,Rajegaon,gp_ward,2,GEN,0
+25,26,6,Rajegaon,gp_ward,2,BCC,1
+25,27,6,Rajegaon,gp_ward,3,GEN,0
+25,28,6,Rajegaon,gp_ward,3,BCC,1
+25,29,6,Rajegaon,gp_ward,3,GEN,1
+25,30,6,Rajegaon,gp_ward,4,SC,0
+25,31,6,Rajegaon,gp_ward,4,BCC,0
+25,32,6,Rajegaon,gp_ward,4,GEN,1
+25,33,7,Pimpri (Kh.),gp_head,,SC,1
+25,34,7,Pimpri (Kh.),gp_ward,1,BCC,1
+25,35,7,Pimpri (Kh.),gp_ward,1,GEN,0
+26,1,7,Pimpri (Kh.),gp_ward,1,GEN,1
+26,2,7,Pimpri (Kh.),gp_ward,2,BCC,0
+26,3,7,Pimpri (Kh.),gp_ward,2,GEN,1
+26,4,7,Pimpri (Kh.),gp_ward,3,SC,0
+26,5,7,Pimpri (Kh.),gp_ward,3,GEN,1
+26,6,8,Shindewadi (Patrud),gp_head,,BCC,1
+26,7,8,Shindewadi (Patrud),gp_ward,1,BCC,1
+26,8,8,Shindewadi (Patrud),gp_ward,1,GEN,0
+26,9,8,Shindewadi (Patrud),gp_ward,1,GEN,1
+26,10,8,Shindewadi (Patrud),gp_ward,2,GEN,0
+26,11,8,Shindewadi (Patrud),gp_ward,2,GEN,1
+26,12,8,Shindewadi (Patrud),gp_ward,3,BCC,0
+26,13,8,Shindewadi (Patrud),gp_ward,3,GEN,1
