@@ -1,12 +1,12 @@
 sha256,filename,pages,status,evidence
-030fc7ca858ece8dc0a33be0dd003b16ff9f920cb7cc4f445230a4c990ae665c,zp -ps mem. 2002.pdf,13,review,Hingoli 2002 member return. Remove names and addresses and check against the division schedule.
+030fc7ca858ece8dc0a33be0dd003b16ff9f920cb7cc4f445230a4c990ae665c,zp -ps mem. 2002.pdf,13,partial,Hingoli 2002 district seats extracted. Block returns pending.
 0ed400f9e23e315ec3b7aa14496b1dc30abf4d64d24cbe5f483d1dabb3528033,"Majalgaon, Beed (Grampanchayat).pdf",26,partial,Majalgaon pages 23–26 released. Earlier ward lists need separate dates and redaction.
 13f8b4f64807163aae4183c92ad78485a57a86701b5ab722e2780d0b13da41b5,Seat Reservations-GP Expiry Dates - Reservation Data.csv,,used,Reservation workbook CSV retained as the council register.
 189185b0c38cafdc3abade3382a7303e8ba734f8d81f2d07b987e31d64c5f844,Khatav-2.jpg,,alternate,Khatav photo. Check against the corresponding roster before adding any rows.
-268d17b4bd8809d756650afb587804023eb16f6b72e9ae0195126cece26bf4e9,zp-ps mem.2007.pdf,9,review,Hingoli 2007 member return. Reconcile with the reservation schedule before pooling.
+268d17b4bd8809d756650afb587804023eb16f6b72e9ae0195126cece26bf4e9,zp-ps mem.2007.pdf,9,partial,Hingoli 2007 district seats extracted. Block returns pending.
 377069ff0011375837ef8aeae8b1dc816db9ec285e2aae398bffb4dfe127d1ee,Khatav-1.jpg,,alternate,Khatav photo. Check against the corresponding roster before adding any rows.
 37f58bbec46ae78bdc68258da010dde5ad217dedcc1cacd9d87b0fabfcddd79b,"1Loha taluka, Nanded.pdf",66,draft,Loha June 9 draft. Keep separate from the August final notice.
-45df57cdc7b387271022fd7a1eebd0e761d4ed8205adc516b7f9f5cf61ddb805,reservation 2002.pdf,17,review,Hingoli 2002 division schedule. Match numbers to the elected return.
+45df57cdc7b387271022fd7a1eebd0e761d4ed8205adc516b7f9f5cf61ddb805,reservation 2002.pdf,17,used,Hingoli 2002 district schedule. Omitted blurred page 3. Page 8 flagged.
 4625caeb6f726d53a1a5bda69596408892f794b1d006a53de2fa3e28b6085cf5,"Panchayat Samiti Hinganghaat, Wardha.pdf",28,review,Hinganghat response includes ward tables. Verify office from each heading.
 4ad49abe1643b80ff8d7078bbd33f7f229ada4cb56ef4c8ef1dd39d698f9cfe5,District and Blockwise table.xlsx,,exclude,Block summary template without usable council records.
 4cde4042e99090425f229fcd8c7809482f5ac5030dfed5acdb12f1b70ddc15a4,SARPANCH INFORMATION YASHADA   13.03.2021 (4).xlsx,,used,Gondia March 13 workbook. Council and category columns only.
@@ -19,10 +19,10 @@ sha256,filename,pages,status,evidence
 8795cec60b66c35a900c6adbcbef3fa058fddb1cf5fb6a9b99216771666e0f45,Zp Gazzet year 1997 to 2017.pdf,21,review,Multiple Zilla Parishad gazettes. Separate rounds and remove private addresses.
 8e3908cde4091ab28e3e419d34637e013b14e8ee37f9420be20555f52b8d9afd,GPs_Buldhana_Maharashtra.pdf,14,review,Buldhana council and term fields. Check overlap with the expiry workbook.
 91ae2c63b7b5359366632e691440d56e477edf84c7a6cc988bd337bb98074bbf,"Dharmabad, Nanded (Grampanchayat).pdf",130,review,Dharmabad notices. Separate dates and remove personal fields.
-9d674ef50a4bbda813678969dbde272c8b6e841a3dc0bd506c32adfd756fb674,zp- ps mem. .pdf,7,review,Hingoli 2017 member return. Match divisions to the reservation schedule.
+9d674ef50a4bbda813678969dbde272c8b6e841a3dc0bd506c32adfd756fb674,zp- ps mem. .pdf,7,partial,Hingoli 2017 district seats extracted. Block returns pending.
 a5fb1ca01aa407cddb4400cd832416ba2ed47209be1ae2c164753976a88c0b60,Zilha Parishad Buldhana.pdf,39,review,Buldhana response. Check which pages document membership and which identify seats.
-abc149109c991f54690871c412a5598f3c2edf541b18ef5a24bde1b301f5ea13,resrvation 2007.pdf,21,review,Hingoli 2007 division schedule. Match numbers to the elected return.
-b4af4e9f581d3bcc50607346f23d0737f47fe3596531e7248103a930f81e6aae,reservation 2017.pdf,13,review,Hingoli 2017 division schedule. Check gaps against the member return.
+abc149109c991f54690871c412a5598f3c2edf541b18ef5a24bde1b301f5ea13,resrvation 2007.pdf,21,used,Hingoli 2007 district schedule. Division 5 absent.
+b4af4e9f581d3bcc50607346f23d0737f47fe3596531e7248103a930f81e6aae,reservation 2017.pdf,13,used,"Hingoli 2017 district schedule. Compare numbers 13, 14 and 34 before linking."
 bcc73932942ca03c978e5e5cc4df6c9590587695c7503646189fe5e4ec0af53d,GPs_Maharashtra.pdf,99,review,Multiple RTI replies including Sangameshwar. Filename does not establish statewide coverage.
 ca5ba272b5b0e67d412394ec70aeaf3d44f1bc72dc85da19411054dfd7c827e3,Khatav-3.jpg,,alternate,Khatav photo. Check against the corresponding roster before adding any rows.
 cf36ebadb8b285f4287bcc4f420365e1024669375efdd2fa16a14540db570be1,New Doc 2019-07-17.pdf,20,review,Gazette bundle including March 1997. Establish district and office by notice.

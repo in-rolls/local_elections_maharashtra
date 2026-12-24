@@ -11,8 +11,8 @@ and, where the SEC's counting report has it, its candidates, votes and winner. E
 to the committed file and row it was read from.
 
 The [Loha schedule](data/README.md#loha-2022) lists 256 ward seats across 32
-councils. The [Hingoli returns](data/README.md#hingoli-2012) identify 50 district
-and 100 block seats. The [Thane register](data/README.md#thane-member-register)
+councils. The [Hingoli returns](data/README.md#hingoli-district-divisions) identify 202
+district seats across four rounds and 100 block seats in 2012. The [Thane register](data/README.md#thane-member-register)
 accounts for all 159 seats, including three missing from the reservation gazette.
 The [Gondia workbooks](data/README.md#gondia-council-categories) supply undated
 category evidence. See the [source review](data/manual/rti_rosters/source_review.csv)

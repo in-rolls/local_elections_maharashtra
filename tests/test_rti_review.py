@@ -27,7 +27,9 @@ def test_thane_dates_and_missing_reservations():
             for r in seats
             if r["election_date_raw"] == "14/12/2017"
         }
-        gazette = records(2017, tier + "_reservations")
+        gazette = [
+            r for r in records(2017, tier + "_reservations") if r["district"] == "Thane"
+        ]
         assert early == {r["constituency_number"] for r in gazette}
         assert by_date == late
         assert len(seats) == len(early) + len(late)
@@ -101,3 +103,38 @@ def test_source_review():
         }
     with (directory / "source_review.csv").open() as f:
         assert Counter(r["sha256"] for r in csv.DictReader(f)) == Counter(expected)
+
+
+@pytest.mark.parametrize(
+    "year,total,missing,women",
+    [(2002, 50, {7, 8, 9}, 17), (2007, 50, {5}, 18), (2017, 52, set(), 26)],
+)
+def test_divisions(year, total, missing, women):
+    seats = records(year, "zp_member_seats")
+    labels = [
+        r for r in records(year, "zp_member_reservations") if r["district"] == "Hingoli"
+    ]
+    numbers = {r["constituency_number"] for r in seats}
+    assert numbers == set(range(1, total + 1))
+    assert numbers - {r["constituency_number"] for r in labels} == missing
+    assert sum(r["reserved_woman"] for r in labels) == women
+    for rows in (labels, seats):
+        assert len(rows) == len(
+            {(r["source_page"], r["source_table_row"]) for r in rows}
+        )
+    if year == 2002:
+        assert {
+            r["constituency_number"] for r in labels if r["review_note"] == "faint"
+        } == {22, 23, 24}
+    if year == 2007:
+        assert seats[4]["constituency_name_mr"] == "पेडगाव"
+        assert labels[4]["source_page"] == 15 and labels[4]["constituency_number"] == 6
+    if year == 2017:
+        assert [
+            (r["constituency_number"], r["reserved_woman"])
+            for r in labels
+            if r["review_note"] == "name_number_conflict"
+        ] == [(13, 0), (14, 1)]
+        assert seats[12]["constituency_name_mr"] == "येहळेगाव तु."
+        assert seats[13]["constituency_name_mr"] == "नांदापुर"
+        assert labels[33]["review_note"] == "different_heading"

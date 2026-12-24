@@ -786,3 +786,49 @@ Each schedule entry in [the fetch log](raw/fetch_log.csv) identifies the
 private original by SHA-256. Rebuild the three image-only receipts with
 `.venv/bin/python -m local_elections_maharashtra.collect.schedules JUNE_PDF AUGUST_PDF HINGOLI_PDF`
 using the original scans and an empty destination.
+
+## Hingoli district divisions
+
+Use the elected-member return to enumerate district seats in each round.
+Count categories separately in the reservation schedule. Both documents
+describe the same office. A gap says what is missing in these copies.
+
+| Round | Returned seats | Schedule rows read | Gaps |
+|---|---:|---:|---|
+| 2002 | [50](raw/rti/hingoli_2002_seats_redacted.pdf) | [47](raw/rti/hingoli_2002_reservations_tables.pdf) | Page 3 is blurred at divisions 7–9 |
+| 2007 | [50](raw/rti/hingoli_2007_seats_redacted.pdf) | [49](raw/rti/hingoli_2007_reservations_tables.pdf) | Division 5 is absent between PDF pages 3 and 15 |
+| 2012 | [50](raw/rti/hingoli_2012_seats_redacted.pdf) | [49](raw/rti/hingoli_2012_reservations_tables.pdf) | [Division 18](#hingoli-2012) |
+| 2017 | [52](raw/rti/hingoli_2017_seats_redacted.pdf) | [52](raw/rti/hingoli_2017_reservations_tables.pdf) | Numbers complete, three names need review |
+
+The year is the election round. The 2002 schedule was issued in 2001.
+Use `zp_member_seats.parquet` and `zp_member_reservations.parquet` under each
+year. Filter both on district. In 2017 the reservation table also includes
+Thane. Its catalog source is the common inventory. Each record identifies its
+own public PDF by path and checksum. Within a document use the printed number
+and one-based page and row. Count each newly numbered entry once. Ignore
+village continuations. Do not carry numbers across elections.
+
+### Before linking
+
+On page 11 of the 2017 schedule, division 13 is नांदापुर (ST) and 14 is
+येहळेगाव तु. (ST women). The return reverses those names on page 1.
+Exclude both from automatic links. Division 34 also needs review. The
+schedule on page 10 calls it असोला तर्फे लाख and lists जलालदाभा as village 8.
+The latter is the heading in the return on page 2. The records retain each
+source's numbers. A blank review note does not certify a geographic match.
+
+The 2002 schedule on page 8 is faint. Excluding the three rows marked
+`faint` leaves 44 readings. The [manual seat list](manual/hingoli_division_seats.csv)
+leaves unclear names blank. The [manual category readings](manual/hingoli_division_reservations.csv)
+use the [same codes as Thane](#thane-2017). GEN includes unreserved seats.
+The readings are single transcriptions. The seat list checks the numbering,
+but it does not independently verify the categories.
+
+For 2002, 2007 and 2017, return page 1 corresponds to original page 2.
+The public copy retains the division column. The schedule keeps every page
+in PDF order, including the unreadable one. Page 16 of 2002 is rotated for
+reading. Signature areas are omitted. Original hashes in the [fetch log](raw/fetch_log.csv)
+link each public PDF to the [private source inventory](manual/rti_rosters/source_inventory.csv).
+To reproduce these copies in a checkout without the outputs, run
+`.venv/bin/python -m local_elections_maharashtra.collect.hingoli_divisions ORIGINAL_PDF ...`.
+Run `make catalog` to build from the public receipts and transcriptions.

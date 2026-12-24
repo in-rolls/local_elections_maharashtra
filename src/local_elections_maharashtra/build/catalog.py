@@ -16,7 +16,14 @@ OFFICE = "municipal_corporation_ward"
 
 
 def tables():
-    yield from reservations()
+    # The 2017 district table has two independent sources. Preserve each row's PDF.
+    thane, block = reservations()
+    yield block
+    for source, year, stem, table in hingoli.divisions():
+        if (year, stem) == ("2017", "zp_member_reservations"):
+            source = hingoli.INVENTORY
+            table = pa.concat_tables([thane[3], table], promote_options="default")
+        yield source, year, stem, table
     yield from majalgaon.reservations()
     yield from loha.reservations()
     yield from hingoli.tables()
@@ -90,6 +97,17 @@ def build():
             raise ValueError(f"Changed cells in {path}")
         if source == GAZETTE:
             coverage = "Thane district, Gazette 62 only"
+        elif source == hingoli.INVENTORY:
+            coverage = (
+                "Thane Gazette 62 and Hingoli schedule. Check district and source_path."
+            )
+        elif source.name.startswith("hingoli_") and folder != "2012":
+            if stem.endswith("_seats"):
+                coverage = "Hingoli district, divisions in the elected member return"
+            elif folder == "2002":
+                coverage = "Hingoli district, divisions 7–9 unreadable"
+            else:
+                coverage = "Hingoli district, missing division 5"
         elif source == thane_register.PUBLIC:
             coverage = "Thane district, member register, party and dates only"
         elif source == hingoli.NOTICE:

@@ -76,3 +76,62 @@ def tables():
     ):
         raise ValueError("Check the gap in the reservation schedule")
     yield NOTICE, "2012", "zp_member_reservations", pa.Table.from_pylist(result)
+
+
+INVENTORY = MANUAL / "rti_rosters/source_inventory.csv"
+
+
+def divisions():
+    """Read the two series independently. Division numbers can change between them."""
+    hashes = {ROOT / r["path"]: r["sha256"] for r in read(FETCH_LOG)}
+    for kind in ("seats", "reservations"):
+        path = MANUAL / f"hingoli_division_{kind}.csv"
+        if hashlib.sha256(path.read_bytes()).hexdigest() != hashes[path]:
+            raise ValueError(path)
+        records = read(path)
+        for year, total, omitted in [
+            (2002, 50, {7, 8, 9}),
+            (2007, 50, {5}),
+            (2017, 52, set()),
+        ]:
+            suffix = "seats_redacted" if kind == "seats" else "reservations_tables"
+            pdf = RAW / f"rti/hingoli_{year}_{suffix}.pdf"
+            if hashlib.sha256(pdf.read_bytes()).hexdigest() != hashes[pdf]:
+                raise ValueError(pdf)
+            rows = []
+            for r in records:
+                if int(r["year"]) != year:
+                    continue
+                page = int(r["source_page"])
+                row = dict(
+                    year=year,
+                    district="Hingoli",
+                    constituency_number=int(r["constituency_number"]),
+                    source_page=page,
+                    source_table_row=int(r["source_table_row"]),
+                    source_path=pdf.relative_to(ROOT).as_posix(),
+                    source_sha256=hashes[pdf],
+                )
+                if kind == "seats":
+                    row.update(
+                        original_page=page + 1,
+                        constituency_name_mr=r["constituency_name_mr"] or None,
+                    )
+                else:
+                    if r["category"] not in {"GEN", "ST", "SC", "BCC"} or r[
+                        "women"
+                    ] not in {"0", "1"}:
+                        raise ValueError(r)
+                    row.update(
+                        block=r["block"],
+                        reserved_caste_local=r["category"],
+                        reserved_woman=int(r["women"]),
+                        review_note=r["review_note"] or None,
+                    )
+                rows.append(row)
+            expected = set(range(1, total + 1))
+            if kind == "reservations":
+                expected -= omitted
+            if [r["constituency_number"] for r in rows] != sorted(expected):
+                raise ValueError(f"Review {year} {kind}")
+            yield pdf, str(year), "zp_member_" + kind, pa.Table.from_pylist(rows)
