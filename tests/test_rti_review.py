@@ -39,7 +39,7 @@ def test_thane_dates_and_missing_reservations():
 
 
 def test_hingoli():
-    zp = records(2012, "zp_member_seats")
+    zp = [r for r in records(2012, "zp_member_seats") if r["district"] == "Hingoli"]
     ps = records(2012, "block_member_seats")
     assert Counter(r["block"] for r in ps) == Counter(r["block"] for r in zp + zp)
     assert [r["constituency_number"] for r in zp if not r["constituency_name_mr"]] == [
@@ -110,7 +110,7 @@ def test_source_review():
     [(2002, 50, {7, 8, 9}, 17), (2007, 50, {5}, 18), (2017, 52, set(), 26)],
 )
 def test_divisions(year, total, missing, women):
-    seats = records(year, "zp_member_seats")
+    seats = [r for r in records(year, "zp_member_seats") if r["district"] == "Hingoli"]
     labels = [
         r for r in records(year, "zp_member_reservations") if r["district"] == "Hingoli"
     ]
@@ -213,4 +213,84 @@ def test_kolhapur(tier, counts, women):
     assert rows[-1]["constituency_number"] == sum(counts.values())
     assert rows[-1]["reserved_caste_local"] == (
         "SC" if tier == "block_member" else "GEN"
+    )
+
+
+def test_district_rounds_and_scan_break():
+    for year, n in [(1997, 58), (2002, 57), (2007, 57), (2012, 57), (2017, 55)]:
+        seats = [
+            r for r in records(year, "zp_member_seats") if r["district"] == "Ratnagiri"
+        ]
+        assert [r["constituency_number"] for r in seats] == list(range(1, n + 1))
+        missing = {
+            r["constituency_number"] for r in seats if not r["constituency_name_mr"]
+        }
+        assert missing == {1997: {3, 41}, 2017: {43}}.get(year, set())
+    for tier, n, women in [("zp", 60, 30), ("block", 120, 51)]:
+        rows = [
+            r
+            for r in records(2017, tier + "_member_reservations")
+            if r["district"] == "Buldhana"
+        ]
+        assert [r["constituency_number"] for r in rows] == [
+            i for i in range(1, n + 1) if not 97 <= i <= 112
+        ]
+        assert sum(r["reserved_woman"] for r in rows) == women
+
+
+def test_wardha():
+    for year, n, women in [
+        (2015, 60, 35),
+        (2017, 88, 49),
+        (2018, 21, 12),
+        (2019, 424, 239),
+    ]:
+        rows = [
+            r
+            for r in records(year, "gp_ward_reservations")
+            if r["district"] == "Wardha"
+        ]
+        assert (
+            len({(r["source_page"], r["source_table_row"]) for r in rows})
+            == len(rows)
+            == n
+        )
+        assert sum(r["reserved_woman"] or 0 for r in rows) == women
+        assert sum(r["reserved_woman"] is None for r in rows) == int(year == 2017)
+        if year == 2015:
+            assert sum(r["vacancy_explicit"] for r in rows) == 4
+            assert sum(r["election_type"] == "by" for r in rows) == 8
+        if year == 2019:
+            assert {r["gp_number"] for r in rows} == set(range(1, 57)) - {44, 45, 46}
+            assert [r["gp_number"] for r in rows if r["ward_number"] is None] == [
+                32,
+                32,
+            ]
+
+
+def test_roster_and_register_totals():
+    from datetime import date
+
+    with (MANUAL / "buldhana_gp_roster.csv").open() as f:
+        roster = list(csv.DictReader(f))
+    assert [int(r["serial"]) for r in roster] == list(range(1, 870))
+    assert [r["serial"] for r in roster if not r["reservation_raw"]] == ["483", "641"]
+    for r in roster:
+        date(int(r["expiry_year"]), int(r["expiry_month"]), int(r["expiry_day"]))
+    with (MANUAL / "rti_rosters/reservation_data.csv").open() as f:
+        blocks = Counter(
+            r["SubDistrictname"]
+            for r in csv.DictReader(f)
+            if r["Districtname"] == "Buldana"
+        )
+    assert blocks == Counter(r["block"] for r in roster) + Counter(Lonar=1)
+    with (MANUAL / "dharur_serials.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    assert [int(r["short_original_page"]) for r in rows] == list(range(2, 57))
+    assert [
+        int(r["long_original_page"]) for r in rows if r["long_original_page"]
+    ] == list(range(110, 164))
+    assert (
+        sum(int(r["last_serial"]) for r in rows)
+        == 45 + 45 + 4 + 7 + 63 + 66 + 108 + 173
     )

@@ -1,7 +1,7 @@
 {
  "data/README.md": {
-  "sha256": "5bde63488a2eb510b4c0732abba9f780f2e81ee16c44b4b4481b9d3fa873ec46",
-  "bytes": 69657
+  "sha256": "7ae9cf89ccc099da0b407842ec823cfea15a1490ed7d64e57cc67d242743327f",
+  "bytes": 75265
  },
  "data/checks/alias_review.csv": {
   "sha256": "208e8ea216f5d462eb44bf239c46675ac9780e5884e716cee96b4d7a88b323a6",
@@ -952,10 +952,25 @@
   "bytes": 2861,
   "rows": 15
  },
+ "data/manual/buldhana_2017.csv": {
+  "sha256": "5b63f370c2065a612754d3025202c88a1c775ac21e675f475cfa7979c3e31308",
+  "bytes": 4341,
+  "rows": 164
+ },
+ "data/manual/buldhana_gp_roster.csv": {
+  "sha256": "bffa7d9d010e16c84316eb37f99216cae167960720eab7486c16108d0bd54237",
+  "bytes": 29085,
+  "rows": 869
+ },
  "data/manual/corrections.csv": {
   "sha256": "4c1036b1cff88fccc3693933c1b70e9d71d12a7f1a2c8c1da21a026c8b91e66c",
   "bytes": 113636,
   "rows": 279
+ },
+ "data/manual/dharur_serials.csv": {
+  "sha256": "153c52cec7e6fe0fbc5fcab30e94a29a1dd2593a488f8e0dbed7e501882e2690",
+  "bytes": 730,
+  "rows": 55
  },
  "data/manual/gondia_categories.csv": {
   "sha256": "4617c98b5d6b888488427da5caad2d139f96a92456937a68d4d6aab15e12958e",
@@ -1032,6 +1047,11 @@
   "bytes": 4393,
   "rows": 18
  },
+ "data/manual/ratnagiri_zp_seats.csv": {
+  "sha256": "fd7ad668d2d71cdea3e467c04a61e9143ff38a12d183302b24a1967bf3112cad",
+  "bytes": 11532,
+  "rows": 284
+ },
  "data/manual/rti_documents.csv": {
   "sha256": "e82a0849577801180a796439bb8d4944da530399b2d8482d08a72a8b9d6954e2",
   "bytes": 3297,
@@ -1073,8 +1093,8 @@
   "rows": 78
  },
  "data/manual/rti_rosters/source_review.csv": {
-  "sha256": "e3cf96f0b8df5b0e636a15fcad20a761316efd0a69521f7008c4a2653a25adaf",
-  "bytes": 6859,
+  "sha256": "8c3054d407c5acbbdbe95170db5b634ff34369449b5d9b3b4d34f5728aba895f",
+  "bytes": 7263,
   "rows": 39
  },
  "data/manual/rti_rosters/superseded_draws.csv": {
@@ -1102,10 +1122,15 @@
   "bytes": 26594,
   "rows": 159
  },
+ "data/manual/wardha_wards.csv": {
+  "sha256": "df7f121cfee2bfa2afc809ddc3e9c8a36c01b33afe084e7051572c4434a33d19",
+  "bytes": 46652,
+  "rows": 661
+ },
  "data/raw/fetch_log.csv": {
-  "sha256": "07b82ad5673719e0ec123917d6d342f131e757eb8418529173ad9e0aa06a2af6",
-  "bytes": 42116,
-  "rows": 188
+  "sha256": "3568518cfe916a55ba22ae58ccfdd5e809b545959d479df0b31281644bd2c441",
+  "bytes": 43869,
+  "rows": 198
  },
  "data/raw/legislation/act_2020_ii.pdf": {
   "sha256": "df917acad2a6a9796d3a84e6b634dbf11e44c2c2cca9fdbce2164fbfa01523b3",
@@ -1114,6 +1139,18 @@
  "data/raw/legislation/act_2022_xlii.pdf": {
   "sha256": "fde15cf99e8968a41e8bd1ff27433f64ad211e53cbcf8e54f0b966b4244a1886",
   "bytes": 135616
+ },
+ "data/raw/rti/buldhana_2017_reservations.pdf": {
+  "sha256": "827e63f4bc6a50b5b784bd03c5025e2dbf3abf19b672a038efbfe9898461a0a7",
+  "bytes": 2812678
+ },
+ "data/raw/rti/buldhana_gp_roster.pdf": {
+  "sha256": "68ac3806a72e220db761c2b3cbb57f2d9389f6cdff08edad318649de30538ecf",
+  "bytes": 6151219
+ },
+ "data/raw/rti/dharur_serials.pdf": {
+  "sha256": "eb5acfc2cbe9cb778e067e1e7066b132bb3d9d88df0d98724a4c97e16249f84c",
+  "bytes": 4018981
  },
  "data/raw/rti/hingoli_2002_blocks_redacted.pdf": {
   "sha256": "8707e888b96f7c0a8c291116d31e42d54ccad90c1cb1e78e5059c5507303f393",
@@ -1187,9 +1224,17 @@
   "sha256": "fd802dd03245fa0295cffa4d631d7d9a700f7a240251b79e13407c9562def330",
   "bytes": 2853850
  },
+ "data/raw/rti/ratnagiri_zp_seats.pdf": {
+  "sha256": "c33dfd18940bdc07375c03c6f7dead74b91a4d74154d99babc3a216d204d6bab",
+  "bytes": 4402304
+ },
  "data/raw/rti/thane_2017_gazette_62_redacted.pdf": {
   "sha256": "4da22e77a4d5033525fcf9129f0ee01d667c6023788c283c8404ad6a15e8c3d8",
   "bytes": 178213
+ },
+ "data/raw/rti/wardha_wards.pdf": {
+  "sha256": "2802ca920081a1401273cd19c32894e1cafe888e454549ca3a1b603583f77592",
+  "bytes": 7569581
  },
  "data/raw/sec/counting/2022-12-18_sarpanch_counting.xls": {
   "sha256": "8789168a9fe7f78bf57329b6bf323ad2e6fd674c5b4def69ce163d50d8c700bd",
@@ -1491,6 +1536,27 @@
    "record_type": "string"
   }
  },
+ "data/release/1997/zp_member_seats.parquet": {
+  "sha256": "0d36504edcaa1b66c370351c0e33cf93a694c8cb0ad72c4ab2018218bc708f7b",
+  "bytes": 6039,
+  "rows": 58,
+  "schema": {
+   "source_path": "string",
+   "source_sha256": "string",
+   "source_table_row": "int64",
+   "constituency_number": "int64",
+   "year": "int64",
+   "district": "string",
+   "block": "string",
+   "original_page": "int64",
+   "source_page": "int64",
+   "constituency_name_mr": "string",
+   "state": "string",
+   "body_type": "string",
+   "tier": "string",
+   "record_type": "string"
+  }
+ },
  "data/release/2002/block_member_seats.parquet": {
   "sha256": "63308b0ef90a4e634b82744da29a637c7cfd2e15aea1071c49bb89fcb0895f78",
   "bytes": 6805,
@@ -1555,9 +1621,9 @@
   }
  },
  "data/release/2002/zp_member_seats.parquet": {
-  "sha256": "0ca2606c2425143f8db7cccb8dadce4f06ecf88f624596c793cd9f17c0ee3f89",
-  "bytes": 5603,
-  "rows": 50,
+  "sha256": "3c80f4ac6210e79efba04854204d237e525a8fe64d6c47150ea72852e440ac88",
+  "bytes": 6930,
+  "rows": 107,
   "schema": {
    "year": "int64",
    "district": "string",
@@ -1568,6 +1634,7 @@
    "source_sha256": "string",
    "original_page": "int64",
    "constituency_name_mr": "string",
+   "block": "string",
    "state": "string",
    "body_type": "string",
    "tier": "string",
@@ -1644,9 +1711,9 @@
   }
  },
  "data/release/2007/zp_member_seats.parquet": {
-  "sha256": "35849cf3b759c1ae2de04c97d443f36e332d07931259ab847b84ce850f92aaa5",
-  "bytes": 5658,
-  "rows": 50,
+  "sha256": "bb213980a9e4e129040f52168f4364da9c9941f2e8fdc7627ad608e6d335afce",
+  "bytes": 7030,
+  "rows": 107,
   "schema": {
    "year": "int64",
    "district": "string",
@@ -1657,6 +1724,7 @@
    "source_sha256": "string",
    "original_page": "int64",
    "constituency_name_mr": "string",
+   "block": "string",
    "state": "string",
    "body_type": "string",
    "tier": "string",
@@ -1766,9 +1834,9 @@
   }
  },
  "data/release/2012/zp_member_seats.parquet": {
-  "sha256": "3801bb41fbe3e03f8322b3d289e5518246c1dc9f9dc17f919fc9b09afc52bed3",
-  "bytes": 5963,
-  "rows": 50,
+  "sha256": "d7974a26e3145536d92828f5ebf656a6fd6356da1b3ce103863bb7217487d655",
+  "bytes": 7158,
+  "rows": 107,
   "schema": {
    "year": "int64",
    "district": "string",
@@ -1780,6 +1848,32 @@
    "original_page": "int64",
    "block": "string",
    "constituency_name_mr": "string",
+   "state": "string",
+   "body_type": "string",
+   "tier": "string",
+   "record_type": "string"
+  }
+ },
+ "data/release/2015/gp_ward_reservations.parquet": {
+  "sha256": "7a35a3da463df7a9eddf744003edb7448630425468ff8d696ec23ee19259ef4b",
+  "bytes": 6682,
+  "rows": 60,
+  "schema": {
+   "source_path": "string",
+   "source_sha256": "string",
+   "source_table_row": "int64",
+   "year": "int64",
+   "district": "string",
+   "block": "string",
+   "gram_panchayat": "string",
+   "gp_number": "int64",
+   "ward_number": "int64",
+   "reserved_caste_local": "string",
+   "reserved_woman": "int64",
+   "election_type": "string",
+   "vacancy_explicit": "int64",
+   "original_page": "int64",
+   "source_page": "int64",
    "state": "string",
    "body_type": "string",
    "tier": "string",
@@ -1810,9 +1904,9 @@
   }
  },
  "data/release/2017/block_member_reservations.parquet": {
-  "sha256": "f110cdb1f424d50d6f4136df2b13abc187510ad94ab4cae9c97c1ce722811e47",
-  "bytes": 8421,
-  "rows": 238,
+  "sha256": "4b246730c4532083b4e4d4393e9e7c2a59bcf1fc5551a06ad501f1514555ce6c",
+  "bytes": 8661,
+  "rows": 342,
   "schema": {
    "year": "int64",
    "district": "string",
@@ -1975,9 +2069,9 @@
   }
  },
  "data/release/2017/gp_ward_reservations.parquet": {
-  "sha256": "d291c140a1ce661ff5df88b2428e12b64eee75041202cbae86b4f07b70b3a2d5",
-  "bytes": 9177,
-  "rows": 674,
+  "sha256": "4135eacc91b5c6d347f3991e4668b668150d11b2eaa5513e5e57b51ed306ba4a",
+  "bytes": 10297,
+  "rows": 762,
   "schema": {
    "year": "int64",
    "district": "string",
@@ -1993,6 +2087,8 @@
    "source_table_row": "int64",
    "source_path": "string",
    "source_sha256": "string",
+   "election_type": "string",
+   "vacancy_explicit": "int64",
    "state": "string",
    "body_type": "string",
    "tier": "string",
@@ -2080,9 +2176,9 @@
   }
  },
  "data/release/2017/zp_member_reservations.parquet": {
-  "sha256": "63092e535e1ab811932e42a2b5455cb764284964318de6d0866e28dc24465ccb",
-  "bytes": 8059,
-  "rows": 171,
+  "sha256": "69a16df3c07c8103c2ee9555c02fbebca72071568170b35ae08efc34b2e64838",
+  "bytes": 8326,
+  "rows": 231,
   "schema": {
    "year": "int64",
    "district": "string",
@@ -2104,9 +2200,9 @@
   }
  },
  "data/release/2017/zp_member_seats.parquet": {
-  "sha256": "7adcc245099ef7664dbe27de098efb599e3a9bc674335e090a3ff4ac57fc52ab",
-  "bytes": 5756,
-  "rows": 52,
+  "sha256": "8600b7f94c2c91221ada36b85fab369a3eb99496090e49ef95c9fc1c1aac6198",
+  "bytes": 6977,
+  "rows": 107,
   "schema": {
    "year": "int64",
    "district": "string",
@@ -2117,6 +2213,7 @@
    "source_sha256": "string",
    "original_page": "int64",
    "constituency_name_mr": "string",
+   "block": "string",
    "state": "string",
    "body_type": "string",
    "tier": "string",
@@ -2245,9 +2342,9 @@
   }
  },
  "data/release/2018/gp_ward_reservations.parquet": {
-  "sha256": "d9a4521dfa035d7612c84881813b3aa6a44920f3a883fd90df63f755b47799b9",
-  "bytes": 6481,
-  "rows": 80,
+  "sha256": "21c32afa7d85ef5bc35012cf8c6e435adb042932d60074fa9e699dfeeae7dd39",
+  "bytes": 7392,
+  "rows": 101,
   "schema": {
    "year": "int64",
    "district": "string",
@@ -2263,6 +2360,8 @@
    "source_table_row": "int64",
    "source_path": "string",
    "source_sha256": "string",
+   "election_type": "string",
+   "vacancy_explicit": "int64",
    "state": "string",
    "body_type": "string",
    "tier": "string",
@@ -2387,6 +2486,32 @@
    "result_source_path": "large_string",
    "result_source_row_number": "int64",
    "body_type": "string",
+   "record_type": "string"
+  }
+ },
+ "data/release/2019/gp_ward_reservations.parquet": {
+  "sha256": "8d32ecee6c03784289be328fdfa1ed6ef472e38a74786a2befbba0ba91052e8a",
+  "bytes": 8486,
+  "rows": 424,
+  "schema": {
+   "source_path": "string",
+   "source_sha256": "string",
+   "source_table_row": "int64",
+   "year": "int64",
+   "district": "string",
+   "block": "string",
+   "gram_panchayat": "string",
+   "gp_number": "int64",
+   "ward_number": "int64",
+   "reserved_caste_local": "string",
+   "reserved_woman": "int64",
+   "election_type": "string",
+   "vacancy_explicit": "int64",
+   "original_page": "int64",
+   "source_page": "int64",
+   "state": "string",
+   "body_type": "string",
+   "tier": "string",
    "record_type": "string"
   }
  },
@@ -2935,13 +3060,13 @@
   }
  },
  "data/release/CATALOG.md": {
-  "sha256": "6311dd2fa44c38955f2f162a0ed8a174afc94921f7c3863030995617e8c2d69c",
-  "bytes": 9566
+  "sha256": "b669f8af69a8018a8942513a393fc91186fd648e23a7509523d35e6eea7efe3a",
+  "bytes": 10124
  },
  "data/release/catalog.csv": {
-  "sha256": "017fe80b14e71d1691ae4a40739c69aa70266612ddd00154eb4680e9921e992a",
-  "bytes": 10050,
-  "rows": 42
+  "sha256": "c672c9a1a47cafb74a71d35b04cb32cb3eed5af9834f3dccad317d64ebb71ea4",
+  "bytes": 10709,
+  "rows": 45
  },
  "data/release/gp_link_candidates.parquet": {
   "sha256": "e3de51fac82a4fd247865fa3e98daa1ab2b2af297cb4adf0f3ff342ad8579631",

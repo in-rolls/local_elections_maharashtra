@@ -951,3 +951,68 @@ To recreate the separate receipts from the same three private returns used
 for the district tables, run
 `.venv/bin/python -m local_elections_maharashtra.collect.hingoli_blocks ORIGINAL_PDF ...`
 in a checkout without those outputs. Then run `make catalog`.
+
+## Ratnagiri, Buldhana and Wardha
+
+These are manual readings. Each row points to a public PDF page and a
+one-based data row on that page. Count rows even when the name is masked.
+Use district, year, office and source when matching numbers. Spelling in
+faint scans is less reliable than serial order. No independent second
+transcription has been made.
+
+| District | Table | Year and rows | Reading and receipt |
+|---|---|---|---|
+| Ratnagiri | zp_member_seats | 1997 (58), 2002 (57), 2007 (57), 2012 (57), 2017 (55) | [CSV](manual/ratnagiri_zp_seats.csv) · [PDF](raw/rti/ratnagiri_zp_seats.pdf) |
+| Buldhana | zp_member_reservations, block_member_reservations | 2017 (60 district, 104 block) | [CSV](manual/buldhana_2017.csv) · [PDF](raw/rti/buldhana_2017_reservations.pdf) |
+| Wardha | gp_ward_reservations | 2015 (60), 2017 (88), 2018 (21), 2019 (424) | [CSV](manual/wardha_wards.csv) · [PDF](raw/rti/wardha_wards.pdf) |
+
+Ratnagiri's elected-member notices establish which divisions appear in each
+round. Division 1 changes from Rajapur block in 2002 to Mandangad in 2007.
+Three division names remain blank (1997 numbers 3 and 41, 2017 number 43).
+The public and original page numbers agree.
+
+Buldhana's PDF starts on original page 29. Public page 5 switches from
+district to block after row 4. Pages 10–11 jump from block 96 to 113.
+The missing 16 numbers tell us about this copy only. Earlier notices
+in the same file have yet to be transcribed.
+
+Wardha's public PDF starts on original page 2. Its 68 head rows appear
+only in the CSV so readers can count down to a ward entry. The 2015
+notice includes Samudrapur as well as Hinganghat. Eight entries are
+by-elections (`election_type=by`). Four rows explicitly say vacant
+(`vacancy_explicit=1`). Zero means no such indication. Both fields
+are null for Majalgaon. A row here represents a seat entry, so the
+women's marker cannot measure elected women. Original page 6 row 3
+has an unreadable category and women's marker. The March 2019 notice
+skips council numbers 44–46. For येणोरा (32), original page 20 rows
+20–21 have a blank ward cell between 1 and 3. Both entries remain,
+with null ward number.
+
+## Roster and register checks
+
+The [Buldhana roster](manual/buldhana_gp_roster.csv) has 869 council serials
+on [13 pages](raw/rti/buldhana_gp_roster.pdf) following the cover. Use
+serial and page to look up the printed council name. The reservation
+column is blank for 483 and 641. The suffix /W marks a women's seat.
+The [workbook](manual/rti_rosters/reservation_data.csv) has 870 Buldana
+rows with all four reservation periods blank. Block counts agree except
+for Lonar (59 scan, 60 workbook). This does not identify the extra council.
+Do not join on row order or use term expiry as an election date.
+
+The [Dharur page comparison](manual/dharur_serials.csv) links 54 of 55
+register pages to likely repeats in a longer scan using visual features
+and page order. Short page 18 has no confident match. The [receipt](raw/rti/dharur_serials.pdf)
+shows the serial strips from short pages 2–56, the summary on public
+page 56 and a second view of short page 5 from long page 113 on public
+page 57. The last serials sum to 511, matching the handwritten pairs
+45+45, 4+7, 63+66 and 108+173. Agreement checks the aggregate only.
+Neither companion CSV contributes rows to annual tables.
+
+Run `make catalog` from a full checkout to rebuild the annual tables.
+To recreate a receipt in a separate checkout with that output absent,
+run `.venv/bin/python -m local_elections_maharashtra.collect.MODULE ORIGINAL_PDF`.
+Use `ratnagiri`, `buldhana`, `hinganghat` or `buldhana_gp` respectively.
+For `dharur` supply both PDFs, shorter first. The scripts check the
+[original hashes](manual/rti_rosters/source_inventory.csv) and remove
+personal columns. The [review](manual/rti_rosters/source_review.csv)
+lists pages still requiring extraction. Originals remain private.
