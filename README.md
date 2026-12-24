@@ -13,7 +13,7 @@ to the committed file and row it was read from.
 The [Loha schedule](data/README.md#loha-2022) lists 256 ward seats across 32
 councils. [Kaudgaon](data/README.md#loha-carry-forward-check) loses one SC seat between notices.
 The [Hingoli returns](data/README.md#hingoli-district-divisions) identify 202
-district seats across four rounds and 100 block seats in 2012. The [Thane register](data/README.md#thane-member-register)
+district seats and [404 block seats](data/README.md#hingoli-block-seats) across four rounds. The [Thane register](data/README.md#thane-member-register)
 accounts for all 159 seats, including three missing from the reservation gazette.
 The [Gondia workbooks](data/README.md#gondia-council-categories) supply undated
 category evidence. See the [source review](data/manual/rti_rosters/source_review.csv)

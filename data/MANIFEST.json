@@ -1,7 +1,7 @@
 {
  "data/README.md": {
-  "sha256": "6a3846deb7b66fa96eb7b4d3e4c0811e3003f792b4f1eb5ca37dad04c90fa15a",
-  "bytes": 66319
+  "sha256": "481def77182489d3737bbc84620311032f5b0207cec39896626ab39f4ae4481d",
+  "bytes": 67904
  },
  "data/checks/alias_review.csv": {
   "sha256": "208e8ea216f5d462eb44bf239c46675ac9780e5884e716cee96b4d7a88b323a6",
@@ -982,6 +982,11 @@
   "bytes": 7805,
   "rows": 150
  },
+ "data/manual/hingoli_block_seats.csv": {
+  "sha256": "8ec7cf8a057d9fcbc37586576741c5f3f298b8d1f2e4cd96f82f8fdc6f002830",
+  "bytes": 13314,
+  "rows": 304
+ },
  "data/manual/hingoli_division_reservations.csv": {
   "sha256": "2cb394e733c5f793262c951fc6a64cd8c891c46fcc67e00d38e7b439a83491b9",
   "bytes": 4421,
@@ -1058,8 +1063,8 @@
   "rows": 78
  },
  "data/manual/rti_rosters/source_review.csv": {
-  "sha256": "21fd3bffa0365b0c82e0e3c77f0dd21981b8f9a667ccd2a833ee644d55720b1d",
-  "bytes": 6726,
+  "sha256": "23e27e84bab173544d54a6ea8976787ade208cf1cb58698ea751efe525b7ee4b",
+  "bytes": 6773,
   "rows": 39
  },
  "data/manual/rti_rosters/superseded_draws.csv": {
@@ -1088,9 +1093,9 @@
   "rows": 159
  },
  "data/raw/fetch_log.csv": {
-  "sha256": "150ddb089559edec3a00e2acb6f646296bd0be778fc70572c857a224c97141d2",
-  "bytes": 40234,
-  "rows": 179
+  "sha256": "20b1df11f2c11b0bef66cb2dde171c8609554efc1eb8a723aaa8ee78e935a948",
+  "bytes": 41132,
+  "rows": 183
  },
  "data/raw/legislation/act_2020_ii.pdf": {
   "sha256": "df917acad2a6a9796d3a84e6b634dbf11e44c2c2cca9fdbce2164fbfa01523b3",
@@ -1100,6 +1105,10 @@
   "sha256": "fde15cf99e8968a41e8bd1ff27433f64ad211e53cbcf8e54f0b966b4244a1886",
   "bytes": 135616
  },
+ "data/raw/rti/hingoli_2002_blocks_redacted.pdf": {
+  "sha256": "8707e888b96f7c0a8c291116d31e42d54ccad90c1cb1e78e5059c5507303f393",
+  "bytes": 1576191
+ },
  "data/raw/rti/hingoli_2002_reservations_tables.pdf": {
   "sha256": "89f1561f606d240b27aa3755966dafe9899e22f856a5b4132c1b143b8bd369a5",
   "bytes": 7687795
@@ -1107,6 +1116,10 @@
  "data/raw/rti/hingoli_2002_seats_redacted.pdf": {
   "sha256": "4f628201ee4de3264ecd15756e46590d1434522d350e6f88f57058b5827cedef",
   "bytes": 222144
+ },
+ "data/raw/rti/hingoli_2007_blocks_redacted.pdf": {
+  "sha256": "234145895b5072f0f174590962e537d267f3a12b6a8dc0b33e4093724462b059",
+  "bytes": 1563050
  },
  "data/raw/rti/hingoli_2007_reservations_tables.pdf": {
   "sha256": "c0e8e2cda870219c24358ce0a5a6bc6ed61fc1985f2e22ec94d91853805bf333",
@@ -1123,6 +1136,10 @@
  "data/raw/rti/hingoli_2012_seats_redacted.pdf": {
   "sha256": "75a0d31106ae9e237d38845536d6359ba5ff87ec1f6078b90f9e66fa0bc15382",
   "bytes": 3035484
+ },
+ "data/raw/rti/hingoli_2017_blocks_redacted.pdf": {
+  "sha256": "4f7c0c2d3c912eba14af59807a514c5c84099155aeb330c7842816cb32a83693",
+  "bytes": 1089384
  },
  "data/raw/rti/hingoli_2017_reservations_tables.pdf": {
   "sha256": "63369606c7048b9bb4d4ed5fea4bb755c3a8c2fafc3853f012ccf96998e5c8bc",
@@ -1452,6 +1469,27 @@
    "record_type": "string"
   }
  },
+ "data/release/2002/block_member_seats.parquet": {
+  "sha256": "63308b0ef90a4e634b82744da29a637c7cfd2e15aea1071c49bb89fcb0895f78",
+  "bytes": 6805,
+  "rows": 100,
+  "schema": {
+   "year": "int64",
+   "district": "string",
+   "block": "string",
+   "constituency_number": "int64",
+   "constituency_name_mr": "string",
+   "original_page": "int64",
+   "source_page": "int64",
+   "source_table_row": "int64",
+   "source_path": "string",
+   "source_sha256": "string",
+   "state": "string",
+   "body_type": "string",
+   "tier": "string",
+   "record_type": "string"
+  }
+ },
  "data/release/2002/municipal_corporation_ward_candidates.parquet": {
   "sha256": "d74328d38b065f25d60ccdf018fbac1560bd876d814f9b08c3031f6f4627b4ef",
   "bytes": 55455,
@@ -1508,6 +1546,27 @@
    "source_sha256": "string",
    "original_page": "int64",
    "constituency_name_mr": "string",
+   "state": "string",
+   "body_type": "string",
+   "tier": "string",
+   "record_type": "string"
+  }
+ },
+ "data/release/2007/block_member_seats.parquet": {
+  "sha256": "4699fa314bb172ab8131f281567627eac5ed9ffd28f500409bc28c3112608685",
+  "bytes": 6952,
+  "rows": 100,
+  "schema": {
+   "year": "int64",
+   "district": "string",
+   "block": "string",
+   "constituency_number": "int64",
+   "constituency_name_mr": "string",
+   "original_page": "int64",
+   "source_page": "int64",
+   "source_table_row": "int64",
+   "source_path": "string",
+   "source_sha256": "string",
    "state": "string",
    "body_type": "string",
    "tier": "string",
@@ -1745,6 +1804,27 @@
    "source_sha256": "string",
    "source_page": "int64",
    "source_table_row": "int64",
+   "state": "string",
+   "body_type": "string",
+   "tier": "string",
+   "record_type": "string"
+  }
+ },
+ "data/release/2017/block_member_seats.parquet": {
+  "sha256": "648f2d4d65dce58e9840bf4337d3f5706c25b99c9125cd83bb759bd883676a72",
+  "bytes": 7110,
+  "rows": 104,
+  "schema": {
+   "year": "int64",
+   "district": "string",
+   "block": "string",
+   "constituency_number": "int64",
+   "constituency_name_mr": "string",
+   "original_page": "int64",
+   "source_page": "int64",
+   "source_table_row": "int64",
+   "source_path": "string",
+   "source_sha256": "string",
    "state": "string",
    "body_type": "string",
    "tier": "string",
@@ -2808,13 +2888,13 @@
   }
  },
  "data/release/CATALOG.md": {
-  "sha256": "f6eed05156ca1c0476acdd406846ffe5f775d8a85414c22d9ae2ba53b057c73b",
-  "bytes": 8595
+  "sha256": "95e2b3ae5e34890bd4bc89b59004833caa2cccd2a17d6703fbcd96c7e1f9a09a",
+  "bytes": 9312
  },
  "data/release/catalog.csv": {
-  "sha256": "1458938c1ff12b367e234533cb1b2ce6658c49ad42bc9844434b89ed363b71c7",
-  "bytes": 9005,
-  "rows": 38
+  "sha256": "0141530aeda1d9ed157ec6eaa9e27803a8ccb6f18d9006deba7c26992d778c16",
+  "bytes": 9779,
+  "rows": 41
  },
  "data/release/gp_link_candidates.parquet": {
   "sha256": "e3de51fac82a4fd247865fa3e98daa1ab2b2af297cb4adf0f3ff342ad8579631",

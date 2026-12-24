@@ -27,6 +27,7 @@ def tables():
     yield from majalgaon.reservations()
     yield from loha.reservations()
     yield from hingoli.tables()
+    yield from hingoli.block_seats()
     yield from thane_register.tables()
     for kind in ("results", "candidates"):
         source = RELEASE / f"sarpanch_{kind}.parquet"

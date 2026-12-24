@@ -164,3 +164,32 @@ def test_loha_carry_forward_and_rounding():
         (13, 7): 2,
     }
     assert all(r["august_women_reserved"] == r["half_rounded_up"] for r in shared)
+
+
+@pytest.mark.parametrize(
+    "year,page_counts",
+    [
+        (2002, [13, 11, 14, 14, 12, 12, 12, 12]),
+        (2007, [15, 26, 25, 23, 11]),
+        (2017, [20, 40, 35, 9]),
+    ],
+)
+def test_hingoli_block_returns(year, page_counts):
+    rows = records(year, "block_member_seats")
+    assert [(r["source_page"], r["source_table_row"]) for r in rows] == [
+        (page, row)
+        for page, count in enumerate(page_counts, 1)
+        for row in range(1, count + 1)
+    ]
+    assert [
+        r["constituency_number"] for r in rows if not r["constituency_name_mr"]
+    ] == ([6, 38, 59, 62, 66, 74, 91] if year == 2002 else [])
+    if year == 2017:
+        assert rows[67]["constituency_name_mr"] == "जलालदाभा"
+        assert rows[103]["block"] == "Basmath"
+    if year in (2007, 2017):
+        labels = records(year, "zp_member_reservations")
+        counts = Counter(r["block"] for r in labels if r["district"] == "Hingoli")
+        if year == 2007:
+            counts["Hingoli"] += 1
+        assert Counter(r["block"] for r in rows) == counts + counts
