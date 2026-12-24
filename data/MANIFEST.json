@@ -1306,8 +1306,8 @@
   "bytes": 2076
  },
  "data/release/1997/municipal_corporation_ward_candidates.parquet": {
-  "sha256": "813551fecc5c654641bd085feb5f11451698122f6c77875bc5b3b188a57bcd7e",
-  "bytes": 67926,
+  "sha256": "cf04d3334358e38f2c8c3285447f197daf976cb3cdbbaf263938c6a02ea857e4",
+  "bytes": 69077,
   "rows": 2725,
   "schema": {
    "year": "string",
@@ -1318,12 +1318,16 @@
    "votes": "string",
    "won": "string",
    "incumbent": "string",
-   "source_path": "string"
+   "source_path": "string",
+   "state": "string",
+   "body_type": "string",
+   "tier": "string",
+   "record_type": "string"
   }
  },
  "data/release/2002/municipal_corporation_ward_candidates.parquet": {
-  "sha256": "da9f9447d639f8cea60120e3e4f4b9827c9a93c12e93ee48934f3d4438a61f7c",
-  "bytes": 54304,
+  "sha256": "d74328d38b065f25d60ccdf018fbac1560bd876d814f9b08c3031f6f4627b4ef",
+  "bytes": 55455,
   "rows": 2065,
   "schema": {
    "year": "string",
@@ -1334,12 +1338,16 @@
    "votes": "string",
    "won": "string",
    "incumbent": "string",
-   "source_path": "string"
+   "source_path": "string",
+   "state": "string",
+   "body_type": "string",
+   "tier": "string",
+   "record_type": "string"
   }
  },
  "data/release/2007/municipal_corporation_ward_seats.parquet": {
-  "sha256": "f9cbfb5e9337f77df077fcfca28f26a4c9920f506da973c85ede681310656449",
-  "bytes": 19529,
+  "sha256": "ccd5f4096f0cf963bd9400d92f9a969a16df933095ae95cbf1a2cd9217902ecd",
+  "bytes": 20120,
   "rows": 227,
   "schema": {
    "state": "string",
@@ -1358,12 +1366,14 @@
    "votes": "string",
    "votes_polled": "string",
    "reservation_source_path": "string",
-   "source_path": "string"
+   "source_path": "string",
+   "body_type": "string",
+   "record_type": "string"
   }
  },
  "data/release/2012/municipal_corporation_ward_candidates.parquet": {
-  "sha256": "71b44f7190e4244e93e4d004b7a67afa70a56ef53a41f36af14501f26d5b7342",
-  "bytes": 59200,
+  "sha256": "f5f32a7ab6611a19c7fa993cc06add7eef8200246f1b760dd17f9acb62e9edef",
+  "bytes": 60348,
   "rows": 2115,
   "schema": {
    "year": "string",
@@ -1375,12 +1385,16 @@
    "votes": "string",
    "electorate": "string",
    "valid_votes": "string",
-   "source_path": "string"
+   "source_path": "string",
+   "state": "string",
+   "body_type": "string",
+   "tier": "string",
+   "record_type": "string"
   }
  },
  "data/release/2012/municipal_corporation_ward_results.parquet": {
-  "sha256": "f5abad138b309f5612485afb4d2d2e77de0b89332771188feceaadcaf8952cae",
-  "bytes": 24820,
+  "sha256": "0806d39f04b83b62ed28e334896847dcce99d1b30dcf31417f43fccae6956371",
+  "bytes": 25421,
   "rows": 227,
   "schema": {
    "state": "string",
@@ -1411,12 +1425,14 @@
    "source_page": "string",
    "source_pdf": "string",
    "source_url": "string",
-   "source_capture": "string"
+   "source_capture": "string",
+   "body_type": "string",
+   "record_type": "string"
   }
  },
  "data/release/2017/gp_head_candidates.parquet": {
-  "sha256": "4a00cad4e3f28c2415b4911b1f47650d1a8f75ff3718038562719aaa02235098",
-  "bytes": 423575,
+  "sha256": "f64494b56b6436c52fb17380b64df19111c6aa5d0e62a5b9a0336a8ceb2d22ea",
+  "bytes": 424168,
   "rows": 15872,
   "schema": {
    "state": "large_string",
@@ -1463,12 +1479,14 @@
    "source_sha256": "large_string",
    "original_filename": "large_string",
    "original_sha256": "large_string",
-   "original_row_number": "int64"
+   "original_row_number": "int64",
+   "body_type": "string",
+   "record_type": "string"
   }
  },
  "data/release/2017/gp_head_results.parquet": {
-  "sha256": "c7e8a067184dbc837486588a3d5d804ad71ad226ea9b9154a765ab21ead2dfc2",
-  "bytes": 377061,
+  "sha256": "ac57cdab1fba7222d55fea7073828e90c5a9e3f00223de66c4cb7cd64dd9829a",
+  "bytes": 377629,
   "rows": 5337,
   "schema": {
    "state": "large_string",
@@ -1528,12 +1546,14 @@
    "original_sha256": "large_string",
    "original_row_number": "int64",
    "result_source_path": "large_string",
-   "result_source_row_number": "int64"
+   "result_source_row_number": "int64",
+   "body_type": "string",
+   "record_type": "string"
   }
  },
  "data/release/2017/municipal_corporation_ward_candidates.parquet": {
-  "sha256": "3194f54520ca3046a371f62c3649d96b758ceed609bfcbefe5f6c2dc5f0a1a94",
-  "bytes": 64592,
+  "sha256": "8a18b39ed71f6269d60291ce806f40ccb542c24ab439e5da0d8a20674de53a81",
+  "bytes": 65739,
   "rows": 2502,
   "schema": {
    "year": "string",
@@ -1543,12 +1563,16 @@
    "party_local": "string",
    "votes": "string",
    "rank": "string",
-   "source_path": "string"
+   "source_path": "string",
+   "state": "string",
+   "body_type": "string",
+   "tier": "string",
+   "record_type": "string"
   }
  },
  "data/release/2017/municipal_corporation_ward_results.parquet": {
-  "sha256": "716c3c0182c0abb834e44bd545e61c543b80bc1bdcdbb5fd0c632a6c7d29b8fd",
-  "bytes": 17201,
+  "sha256": "79c0a0f632a4f505b049bc79df1ce648559684cde4b1c9db86ae339cca2243a8",
+  "bytes": 17802,
   "rows": 227,
   "schema": {
    "state": "string",
@@ -1579,12 +1603,14 @@
    "source_page": "string",
    "source_pdf": "string",
    "source_url": "string",
-   "source_capture": "string"
+   "source_capture": "string",
+   "body_type": "string",
+   "record_type": "string"
   }
  },
  "data/release/2018/gp_head_candidates.parquet": {
-  "sha256": "fbcbac06f11e8f17af2c58344a6c8aedf277425e840b14de8a9bf1008449445f",
-  "bytes": 284911,
+  "sha256": "1167a8627a70d3fcfad334d8a0704da6711d2bca93b2fc4c06ec4e77ae851ef0",
+  "bytes": 285494,
   "rows": 4697,
   "schema": {
    "state": "large_string",
@@ -1631,12 +1657,14 @@
    "source_sha256": "large_string",
    "original_filename": "large_string",
    "original_sha256": "large_string",
-   "original_row_number": "int64"
+   "original_row_number": "int64",
+   "body_type": "string",
+   "record_type": "string"
   }
  },
  "data/release/2018/gp_head_results.parquet": {
-  "sha256": "86d518ddb24f07f1cd82a58fd6726bddb189639715fcad0bfbe2b67dec74b33a",
-  "bytes": 242963,
+  "sha256": "c942f8becc055536f7cee139c56dd499859c32ef376e7aedabbcbb0dedbcf4ca",
+  "bytes": 243531,
   "rows": 2174,
   "schema": {
    "state": "large_string",
@@ -1696,12 +1724,14 @@
    "original_sha256": "large_string",
    "original_row_number": "int64",
    "result_source_path": "large_string",
-   "result_source_row_number": "int64"
+   "result_source_row_number": "int64",
+   "body_type": "string",
+   "record_type": "string"
   }
  },
  "data/release/2019/gp_head_candidates.parquet": {
-  "sha256": "3f0b1bc22246a76d1de603006f5c7ab938e8a759cb6bf19ddc9507a7e60c9df2",
-  "bytes": 175501,
+  "sha256": "cf172edfed8c668adbc6984771d0f0720120391fbddc5bc7560891bbf6acd4e6",
+  "bytes": 176084,
   "rows": 2598,
   "schema": {
    "state": "large_string",
@@ -1748,12 +1778,14 @@
    "source_sha256": "large_string",
    "original_filename": "large_string",
    "original_sha256": "large_string",
-   "original_row_number": "int64"
+   "original_row_number": "int64",
+   "body_type": "string",
+   "record_type": "string"
   }
  },
  "data/release/2019/gp_head_results.parquet": {
-  "sha256": "fc512038437e2f74f724ffc4c044651b0a9b506cfc18cdb225a28d11579d22d0",
-  "bytes": 165728,
+  "sha256": "c9c5d8a6b57f80e047bde98a4fa984a84a9f3cd7768d4f6115931fb998e45dee",
+  "bytes": 166295,
   "rows": 1359,
   "schema": {
    "state": "large_string",
@@ -1813,12 +1845,14 @@
    "original_sha256": "large_string",
    "original_row_number": "int64",
    "result_source_path": "large_string",
-   "result_source_row_number": "int64"
+   "result_source_row_number": "int64",
+   "body_type": "string",
+   "record_type": "string"
   }
  },
  "data/release/2020/gp_head_candidates.parquet": {
-  "sha256": "d24120d59105a3b6d244bb34e2924b2acde82536a8735cded35c94d410baadb5",
-  "bytes": 38626,
+  "sha256": "4c52cf013a465d5f62022791adf0673f37714bc79ae896f3cfd50fa25005595b",
+  "bytes": 39207,
   "rows": 144,
   "schema": {
    "state": "large_string",
@@ -1865,12 +1899,14 @@
    "source_sha256": "large_string",
    "original_filename": "large_string",
    "original_sha256": "large_string",
-   "original_row_number": "int64"
+   "original_row_number": "int64",
+   "body_type": "string",
+   "record_type": "string"
   }
  },
  "data/release/2020/gp_head_results.parquet": {
-  "sha256": "73e17fdc835a8dffafe886b0b3e66e628ab2a72a08c11521e43c22f19dc9eaf6",
-  "bytes": 43420,
+  "sha256": "75a468fdb023da58622afe9c6aa495885a42457044d0365c6e51623f8d5b5ec2",
+  "bytes": 43976,
   "rows": 48,
   "schema": {
    "state": "large_string",
@@ -1930,12 +1966,14 @@
    "original_sha256": "large_string",
    "original_row_number": "int64",
    "result_source_path": "large_string",
-   "result_source_row_number": "int64"
+   "result_source_row_number": "int64",
+   "body_type": "string",
+   "record_type": "string"
   }
  },
  "data/release/2022/gp_head_candidates.parquet": {
-  "sha256": "ec83426e726098e40aaf1c2a47768fd9a3cd2db4e2184902107942ae589419bb",
-  "bytes": 1964857,
+  "sha256": "d44cf414e041d5851c83e1c1bd3324f2cc1ce726817f7390d430008d35b0d13e",
+  "bytes": 1965588,
   "rows": 35433,
   "schema": {
    "state": "large_string",
@@ -1982,12 +2020,14 @@
    "source_sha256": "large_string",
    "original_filename": "large_string",
    "original_sha256": "large_string",
-   "original_row_number": "int64"
+   "original_row_number": "int64",
+   "body_type": "string",
+   "record_type": "string"
   }
  },
  "data/release/2022/gp_head_results.parquet": {
-  "sha256": "f435c47f6957228ee088fd8b0efac8b2dc483ba63f999358e3104fa3abcf3825",
-  "bytes": 1102714,
+  "sha256": "5f20aa44f5eff36970a1bb19292029082236b93e519ce461343109d0ebb2dd51",
+  "bytes": 1103296,
   "rows": 9505,
   "schema": {
    "state": "large_string",
@@ -2047,12 +2087,14 @@
    "original_sha256": "large_string",
    "original_row_number": "int64",
    "result_source_path": "large_string",
-   "result_source_row_number": "int64"
+   "result_source_row_number": "int64",
+   "body_type": "string",
+   "record_type": "string"
   }
  },
  "data/release/2023/gp_head_candidates.parquet": {
-  "sha256": "603cefa1c8f007c9e263b74042fc79c807043f5ca321f74acc272706498cb455",
-  "bytes": 466344,
+  "sha256": "6e855ff8c79051630922a9fce3c00995c89116181b01874022cf7bb1ebec824e",
+  "bytes": 466927,
   "rows": 7659,
   "schema": {
    "state": "large_string",
@@ -2099,12 +2141,14 @@
    "source_sha256": "large_string",
    "original_filename": "large_string",
    "original_sha256": "large_string",
-   "original_row_number": "int64"
+   "original_row_number": "int64",
+   "body_type": "string",
+   "record_type": "string"
   }
  },
  "data/release/2023/gp_head_results.parquet": {
-  "sha256": "950a742dc1b658f7489a47793d708b4c11f0a87bb4c576803f1c708cccca2e8a",
-  "bytes": 307760,
+  "sha256": "05983ccd8ae1172add68f3a243871ffe2ad5330c69c594af869ff1a963c3de5c",
+  "bytes": 308328,
   "rows": 2352,
   "schema": {
    "state": "large_string",
@@ -2164,12 +2208,14 @@
    "original_sha256": "large_string",
    "original_row_number": "int64",
    "result_source_path": "large_string",
-   "result_source_row_number": "int64"
+   "result_source_row_number": "int64",
+   "body_type": "string",
+   "record_type": "string"
   }
  },
  "data/release/2024/gp_head_candidates.parquet": {
-  "sha256": "c4887b02fa9b012c16c5e9cd1ae29127bea28b3d9955730408a4d38e66e02558",
-  "bytes": 27957,
+  "sha256": "d070e42a83352b206b3c26c03a88553da3bb22dd6f90f6ed5ab2f97348f3d483",
+  "bytes": 28523,
   "rows": 5,
   "schema": {
    "state": "large_string",
@@ -2216,12 +2262,14 @@
    "source_sha256": "large_string",
    "original_filename": "large_string",
    "original_sha256": "large_string",
-   "original_row_number": "int64"
+   "original_row_number": "int64",
+   "body_type": "string",
+   "record_type": "string"
   }
  },
  "data/release/2024/gp_head_results.parquet": {
-  "sha256": "068aa8bed3608afad997382f5863e38a0879cdc9bdbe2495f41ad707186396ad",
-  "bytes": 35934,
+  "sha256": "210b1d3a813bb040fa126f4d236047aabc36adc4f915846e8992f4c268247e17",
+  "bytes": 36484,
   "rows": 1,
   "schema": {
    "state": "large_string",
@@ -2281,12 +2329,14 @@
    "original_sha256": "large_string",
    "original_row_number": "int64",
    "result_source_path": "large_string",
-   "result_source_row_number": "int64"
+   "result_source_row_number": "int64",
+   "body_type": "string",
+   "record_type": "string"
   }
  },
  "data/release/2026/municipal_corporation_ward_winners.parquet": {
-  "sha256": "a26e8c0270c7fe4a4ed4091a06e88a43fdb3c3f25fbf1f611cfdf9492259c93c",
-  "bytes": 18745,
+  "sha256": "7b0ac614e969e98485c634292a41d998319950606c893e9c991f9420b9494fbd",
+  "bytes": 19607,
   "rows": 227,
   "schema": {
    "state": "string",
@@ -2312,7 +2362,10 @@
    "review_source_file": "string",
    "review_pdf_page": "string",
    "review_evidence": "string",
-   "verification": "string"
+   "verification": "string",
+   "body_type": "string",
+   "tier": "string",
+   "record_type": "string"
   }
  },
  "data/release/CATALOG.md": {
@@ -2320,7 +2373,7 @@
   "bytes": 5307
  },
  "data/release/catalog.csv": {
-  "sha256": "12d0e85c5641a3525746666eb899a2730de2a4a7f63dfa9eb8ad31c3dea099b2",
+  "sha256": "7cdf7885ed9b4b9d8f7c84000b5b27b17bb13cb11e3d87dc55c30c7aad431e6f",
   "bytes": 5455,
   "rows": 24
  },
@@ -2343,8 +2396,8 @@
   }
  },
  "data/release/historical/gp_head_reservations.parquet": {
-  "sha256": "4937aaa86a0a57e18a680ce81f01287aa423466fa4bd78a36b2a225b3622b393",
-  "bytes": 504034,
+  "sha256": "7583e83665577da8712e8be23e331ba63a9ddfa61977ba77751187f73bead5ef",
+  "bytes": 504769,
   "rows": 20102,
   "schema": {
    "state": "large_string",
@@ -2385,12 +2438,14 @@
    "provenance_level": "large_string",
    "sec_check": "large_string",
    "sec_event_id": "large_string",
-   "lbid": "large_string"
+   "lbid": "large_string",
+   "body_type": "string",
+   "record_type": "string"
   }
  },
  "data/release/linkage/gp_head_link_candidates.parquet": {
-  "sha256": "e3de51fac82a4fd247865fa3e98daa1ab2b2af297cb4adf0f3ff342ad8579631",
-  "bytes": 215424,
+  "sha256": "b0259a601cc80045b2b04942ae037046285a96641d762da575d8a3e780b6adef",
+  "bytes": 216559,
   "rows": 5285,
   "schema": {
    "district": "large_string",
@@ -2403,7 +2458,11 @@
    "disposition": "large_string",
    "intervening_general_ids": "large_string",
    "intervening_by_election_ids": "large_string",
-   "uncertain_order_ids": "large_string"
+   "uncertain_order_ids": "large_string",
+   "state": "string",
+   "body_type": "string",
+   "tier": "string",
+   "record_type": "string"
   }
  },
  "data/release/sarpanch_candidates.parquet": {

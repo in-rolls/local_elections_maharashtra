@@ -56,17 +56,25 @@ def build():
     for source, folder, stem, table in tables():
         path = RELEASE / folder / f"{stem}.parquet"
         path.parent.mkdir(exist_ok=True)
+        rural = stem.startswith("gp_head_")
+        prefix = "gp_head" if rural else OFFICE
+        metadata = dict(
+            state="Maharashtra",
+            body_type="gram_panchayat" if rural else "municipal_corporation",
+            tier="gp_head" if rural else "ulb_ward",
+            record_type=stem.removeprefix(prefix + "_").removesuffix("s"),
+        )
+        for name, value in metadata.items():
+            if name not in table.column_names:
+                table = table.append_column(name, pa.repeat(value, len(table)))
+            elif table[name].unique().to_pylist() != [value]:
+                raise ValueError(f"Unexpected {name} in {source}")
         pq.write_table(table, path)
         if not pq.read_table(path).equals(table):
             raise ValueError(f"Changed cells in {path}")
-        rural = stem.startswith("gp_head_")
-        prefix = "gp_head" if rural else OFFICE
         rows.append(
             dict(
-                state="Maharashtra",
-                body_type="gram_panchayat" if rural else "municipal_corporation",
-                tier="gp_head" if rural else "ulb_ward",
-                record_type=stem.removeprefix(prefix + "_").removesuffix("s"),
+                **metadata,
                 year=folder if folder.isdigit() else "",
                 coverage=(
                     "Selected GP rounds from RTI documents and the reservation workbook"
@@ -92,7 +100,8 @@ def build():
     lines = [
         "# Election tables",
         "",
-        "Annual results omit nine undated events retained in [the source](sarpanch_results.parquet)."
+        "Annual results omit nine undated events retained "
+        "in [the source](sarpanch_results.parquet)."
         " See [definitions](../README.md) before pooling.",
         "",
         "| Table | Rows | Coverage | Built from |",
@@ -101,7 +110,8 @@ def build():
     for row in rows:
         path, count, coverage, source = [row[key] for key in columns]
         lines.append(
-            f"| [{path}]({path}) | {count:,} | {coverage} | [{source}](../../{source}) |"
+            f"| [{path}]({path}) | {count:,} | {coverage} "
+            f"| [{source}](../../{source}) |"
         )
     (RELEASE / "CATALOG.md").write_text("\n".join(lines) + "\n")
 

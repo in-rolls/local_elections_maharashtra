@@ -27,7 +27,16 @@ def test_round_trip():
             assert set(part["year"].cast(pa.string()).to_pylist()) == {
                 row["year"] or None
             }
-        groups[ROOT / row["source_table"]].append(part)
+        for field in ("state", "body_type", "tier", "record_type"):
+            assert part[field].unique().to_pylist() == [row[field]]
+        source = ROOT / row["source_table"]
+        if source.suffix == ".csv":
+            with source.open(newline="", encoding="utf-8-sig") as stream:
+                columns = next(csv.reader(stream))
+        else:
+            columns = pq.read_schema(source).names
+        assert part.column_names[: len(columns)] == columns
+        groups[source].append(part.select(columns))
     assert set(RELEASE.glob("*.parquet")) == {
         p for p in groups if p.suffix == ".parquet"
     }
