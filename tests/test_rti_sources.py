@@ -1,0 +1,114 @@
+"""Reconcile projected workbook dates and check published gazette entries."""
+
+import hashlib
+from datetime import date
+
+import pandas as pd
+import pdfplumber
+import pytest
+
+from local_elections_maharashtra.build.history import add_terms
+from local_elections_maharashtra.collect.thane import ORIGINAL, PUBLIC
+from local_elections_maharashtra.paths import CHECKS, MANUAL, RELEASE, ROOT
+
+
+def test_receipts():
+    folder = MANUAL / "rti_rosters"
+    files = pd.read_csv(folder / "source_inventory.csv")
+    assert len(files) == files.sha256.nunique() == 78
+    assert files.copies.sum() == 102
+    documents = pd.read_csv(folder / "documents.csv")
+    assert set(files.loc[files.in_roster_manifest, "sha256"]) == set(documents.sha256)
+    assert files.loc[~files.in_roster_manifest, "pages"].sum() == 1482
+
+
+def test_terms():
+    history = pd.read_parquet(CHECKS / "gp_history.parquet")
+    terms = pd.read_csv(
+        MANUAL / "rti_rosters/workbook_terms.csv", dtype=str, keep_default_na=False
+    )
+    assert len(terms) == 27933
+    indexed = terms[terms.LBID.ne("")].set_index("LBID")
+    assert indexed.index.is_unique
+    assert len(indexed) == len(history) == 27813
+    for r in history.itertuples():
+        source = indexed.loc[r.lbid]
+        assert r.original_row_number == int(source.original_row_number)
+        for prefix, value in (
+            ("", r.workbook_expiry_date),
+            ("Due", r.workbook_due_expiry_date),
+        ):
+            day = source[prefix + "ExpiryDate"]
+            if not day:
+                assert pd.isna(value)
+            else:
+                assert value.day == int(day)
+                assert value.strftime("%B") == source[prefix + "ExpiryMonth"]
+                assert value.year == int(source[prefix + "ExpiryYear"])
+    assert history.workbook_expiry_date.count() == 27561
+    assert history.workbook_due_expiry_date.count() == 27813
+    assert history.workbook_expiry_date.eq(history.sec_expiry_date).sum() == 21810
+    sample = history.set_index("lbid").loc["25276"]
+    assert sample.workbook_expiry_date == date(2021, 7, 15)
+    assert sample.sec_expiry_date == date(2027, 10, 9)
+    broken = terms.head(2).copy()
+    broken.loc[0, "LBID"] = "bad"
+    with pytest.raises(ValueError, match="differs"):
+        add_terms(
+            history.head(2)[["original_row_number", "lbid", "workbook_expiry_year"]],
+            broken.to_dict("records"),
+        )
+
+
+def test_printed_sequences():
+    for office, last, missing, counts in [
+        ("zp_member", 53, {38}, [1, 13, 12, 14, 12]),
+        ("block_member", 106, {75, 76}, [9, 14, 14, 15, 14, 14, 15, 9]),
+    ]:
+        path = RELEASE / "2017" / f"{office}_reservations.parquet"
+        df = pd.read_parquet(path)
+        assert df.constituency_number.tolist() == sorted(
+            set(range(1, last + 1)) - missing
+        )
+        assert df.groupby("source_page").size().tolist() == counts
+        assert not df.duplicated(["source_page", "source_table_row"]).any()
+        assert df.tier.eq(office).all() and df.record_type.eq("reservation").all()
+        source = ROOT / df.source_path.unique().item()
+        digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        assert df.source_sha256.unique().item() == digest
+        register = pd.read_csv(MANUAL / "rti_rosters/source_inventory.csv")
+        assert (
+            register.loc[register.sha256 == ORIGINAL, "filename"].item()
+            == "GazetteSearch.pdf"
+        )
+        seats = df.set_index("constituency_number")
+        # Printed column 5, pages 2, 4, 6 and 11. No inference from winner names.
+        examples = (
+            [(2, 2, "ST", 1), (5, 2, "ST", 0), (37, 4, "BCC", 0), (39, 4, "BCC", 1)]
+            if office == "zp_member"
+            else [
+                (1, 6, "ST", 0),
+                (74, 11, "ST", 1),
+                (77, 11, "BCC", 0),
+                (78, 11, "GEN", 0),
+            ]
+        )
+        for number, page, label, woman in examples:
+            r = seats.loc[number]
+            assert (r.source_page, r.reserved_caste_local, r.reserved_woman) == (
+                page,
+                label,
+                woman,
+            )
+
+
+def test_public_copy():
+    with pdfplumber.open(PUBLIC) as pdf:
+        assert len(pdf.pages) == 13
+        for page in pdf.pages:
+            (table,) = page.find_tables()
+            assert all(len(row) == 7 and not any(row[5:]) for row in table.extract())
+            left = table.rows[-1].cells[5][0]
+            assert not page.within_bbox(
+                (left, table.bbox[1], page.width, table.bbox[3])
+            ).chars

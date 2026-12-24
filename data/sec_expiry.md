@@ -82,6 +82,22 @@ The coverage table retains the evidence from reservation and election reports.
 | `name_occurrences_2021`, `unique_name_both` | Frequency of the English label in the [workbook list](manual/names_2021.csv) and whether the label occurs once each in the workbook geography and SEC expiry register. Repetitions do not count elections. |
 | `candidate_2021`, `direct_2021_24` | Screening rule below and an independent flag for a uniquely linked direct contest in the coverage table's 2020 round. False means no qualifying match. |
 
+### Workbook dates
+
+[Workbook terms](manual/rti_rosters/workbook_terms.csv) preserves the original
+date components and annotations for 27,933 rows. The history table joins the
+27,813 identified councils using workbook row, LBID and expiry year together.
+`workbook_expiry_date` combines the three printed expiry fields. It stays
+missing for 252 incomplete dates. `workbook_due_expiry_date` uses the separate
+due fields and is complete. The strings `workbook_remark_raw`,
+`workbook_remarks_raw` and `workbook_reference_raw` preserve the distinct
+Remark, Remarks and Reference columns without applying proposed corrections.
+
+Of 27,561 complete expiry dates, 21,810 match the SEC date, 5,465 differ
+and 286 lack a linked SEC date. The two snapshots can refer to different terms.
+For example, LBID 25276 has July 15, 2021 in the workbook and October 9, 2027
+in the SEC register. Neither date establishes when an election took place.
+
 ### Linkage checks
 
 The SEC check requires the same ID and English council name, ignoring case

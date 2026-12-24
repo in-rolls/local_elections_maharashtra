@@ -153,3 +153,6 @@ data/raw/sec/programmes/year_chart.pdf.fetch.json,https://mahasec.maharashtra.go
 data/manual/names_2021.csv,,d4ee6426fed31971feb5ce4d2577e413aa12482959868c6d7f7aad7decd8b1bd,140958,,projection,,gp_history,
 data/manual/gp_lifecycle.csv,https://github.com/in-rolls/lgd/blob/e1042d9261256ed8d217b8c12dc76b4a35d1b6ed/data/release/lgd_gp_lifecycle.parquet,a360676b27dd2e63c8a87c0846c01d7819ee275128d58587c176066d42ba74ff,1051578,,projection,,gp_history,
 data/manual/gp_feb2022.csv,https://github.com/in-rolls/village_gp_panel/blob/13b5464910a76ba7ecd083081b0e3582de93ca44/scripts/build_lgd_panel.py,564869bf5e05300d5eace1fa52808dff01530b348db1b2f27cbdc547629f6249,1217579,,projection,,gp_history,
+data/manual/rti_rosters/source_inventory.csv,,a2b601138121b097010836a99d7225ddccdfb2c90b22afc2f9af316c7835291e,8894,,distinct files by SHA-256,,rti_sources,
+data/manual/rti_rosters/workbook_terms.csv,,c33aa4fba1a79cd1e19f84f9256eb58a679709712b86ffe6a9ce9505b79243d3,1294260,,column projection,,rti_sources,
+data/raw/rti/thane_2017_gazette_62_redacted.pdf,,4da22e77a4d5033525fcf9129f0ee01d667c6023788c283c8404ad6a15e8c3d8,178213,,Gazette 62 columns 6 and 7 removed,,rti_sources,

@@ -10,6 +10,12 @@ reports, October 2017 to September 2024: one row per sarpanch seat event with it
 and, where the SEC's counting report has it, its candidates, votes and winner. Every row points
 to the committed file and row it was read from.
 
+The [Thane 2017 reservation tables](data/README.md#thane-2017) cover 52 Zilla
+Parishad and 104 Panchayat Samiti constituencies. Each record points to a
+page and row in the [gazette with names and addresses removed](data/raw/rti/thane_2017_gazette_62_redacted.pdf).
+The [RTI inventory](data/manual/rti_rosters/source_inventory.csv) lists 78 distinct files.
+Only the sources identified in the catalog or source guide support published tables.
+
 This is a sister repository of [in-rolls/local_elections](https://github.com/in-rolls/local_elections).
 Column names follow that repository's pooled schema.
 

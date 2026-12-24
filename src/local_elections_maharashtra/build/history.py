@@ -7,6 +7,7 @@ from datetime import date
 import pandas as pd
 
 from local_elections_maharashtra.build.rti_inventory import key, read, workbook_key
+from local_elections_maharashtra.collect.rti_sources import TERMS
 from local_elections_maharashtra.collect.workbook import SOURCE
 from local_elections_maharashtra.paths import CHECKS, FETCH_LOG, MANUAL, ROOT
 from local_elections_maharashtra.readers import aliases, gp_key, nk
@@ -107,10 +108,48 @@ def history(workbook, expiry, snapshot, lifecycle, labels, direct):
         )
 
 
+def add_terms(frame, terms):
+    terms = pd.DataFrame(terms)
+    terms = terms.loc[terms.LBID.ne("")].copy()
+    terms["original_row_number"] = terms.original_row_number.astype(int)
+    for prefix, name in (
+        ("", "workbook_expiry_date"),
+        ("Due", "workbook_due_expiry_date"),
+    ):
+        fields = terms[[prefix + "Expiry" + part for part in ("Date", "Month", "Year")]]
+        complete = fields.ne("").all(axis=1)
+        dates = fields.agg(" ".join, axis=1).where(complete)
+        terms[name] = pd.to_datetime(dates, format="%d %B %Y").dt.date
+    labels = {
+        "LBID": "lbid",
+        "ExpiryYear": "workbook_expiry_year",
+        "Remark": "workbook_remark_raw",
+        "Remarks": "workbook_remarks_raw",
+        "Reference": "workbook_reference_raw",
+    }
+    keys = ["lbid", "original_row_number", "workbook_expiry_year"]
+    keep = list(labels.values()) + [
+        "original_row_number",
+        "workbook_expiry_date",
+        "workbook_due_expiry_date",
+    ]
+    joined = frame.merge(
+        terms.rename(columns=labels)[keep],
+        how="outer",
+        on=keys,
+        validate="1:1",
+        indicator=True,
+    )
+    if not joined["_merge"].eq("both").all():
+        raise ValueError("Workbook row, council ID or year differs")
+    return joined.drop(columns="_merge").sort_values("original_row_number")
+
+
 def main():
     logged = {row["path"]: row["sha256"] for row in read(FETCH_LOG)}
     inputs = [
         SOURCE,
+        TERMS,
         MANUAL / "gp_feb2022.csv",
         MANUAL / "gp_lifecycle.csv",
         MANUAL / "names_2021.csv",
@@ -121,7 +160,7 @@ def main():
             != logged[path.relative_to(ROOT).as_posix()]
         ):
             raise ValueError(f"Changed council input: {path}")
-    workbook, snapshot, life, names = map(read, inputs)
+    workbook, terms, snapshot, life, names = map(read, inputs)
     expiry = pd.read_parquet(CHECKS / "gp_expiry.parquet").to_dict("records")
     coverage = pd.read_parquet(CHECKS / "sarpanch_coverage.parquet")
     direct = set(
@@ -137,6 +176,7 @@ def main():
     frame["sec_source_row"] = frame.sec_source_row.astype("Int64")
     for col in ["lgd_snapshot_date", "lgd_first_event", "lgd_creation"]:
         frame[col] = pd.to_datetime(frame[col]).dt.date
+    frame = add_terms(frame, terms)
     frame.to_parquet(CHECKS / "gp_history.parquet", index=False)
     print(frame.sec_expiry_match.value_counts())
     print(frame[["lgd_gp_code", "lgd_first_event", "lgd_creation"]].count())

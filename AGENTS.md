@@ -28,3 +28,11 @@ Final exports use `YYYY/<office>_<plural_record_type>.parquet`. Preserve
 the source filenames. Include state, body_type, tier and record_type on
 each row and year for dated tables. Review national drift warnings before
 updating the validator and the definitions link together.
+
+## RTI election sources
+
+For new RTI reservation series, keep the original and ship the notification with the table
+and record its checksum, page and printed identifier on each row. Keep personal
+contact details out of public copies and extracted tables. Verify each redaction against the original and retain both checksums. The original rural SEC portal admission
+rule continues to apply to its own member reports. Keep proposals distinct from
+final draws and distinguish reservation categories from winner characteristics.
