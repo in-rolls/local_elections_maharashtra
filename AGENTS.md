@@ -31,8 +31,9 @@ updating the validator and the definitions link together.
 
 ## RTI election sources
 
-For new RTI reservation series, keep the original and ship the notification with the table
-and record its checksum, page and printed identifier on each row. Keep personal
-contact details out of public copies and extracted tables. Verify each redaction against the original and retain both checksums. The original rural SEC portal admission
-rule continues to apply to its own member reports. Keep proposals distinct from
-final draws and distinguish reservation categories from winner characteristics.
+Ship the original election notification with each new RTI table. Cite its checksum,
+page and printed identifier on each row. Preserve elected members’ names and
+other printed election fields. Do not create redacted copies by default.
+
+The rural SEC portal rule applies only to its own reports. Keep proposals distinct
+from final draws and distinguish reservation categories from winner characteristics.
