@@ -644,6 +644,15 @@ manifest. The remaining files include other offices, workbook versions and
 alternate scans. Manifest membership alone cannot establish new observations.
 The Thane PDF has the original filename `GazetteSearch.pdf`.
 
+For a deduplicated archive, point the command below at the 78 retained
+files and add `--paths /path/to/maharashtra_paths.csv`. The private path
+map links every original path to a retained file by SHA-256. The `copies`
+column counts paths at intake. Keep the map outside the source folder.
+For example, two paths for the expiry CSV point to one retained file.
+The 24 PDFs in [raw/rti](raw/rti/) are earlier public extracts. Their
+hashes identify the published copies. Compare the originals to the
+inventory when restoring them.
+
 With the original private folder, Poppler and a staging checkout without
 the two projections or their log entries, run
 `.venv/bin/python -m local_elections_maharashtra.collect.rti_sources "/path/to/maharashtra rti"`.
