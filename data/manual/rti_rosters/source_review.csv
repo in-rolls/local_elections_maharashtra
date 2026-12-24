@@ -16,7 +16,7 @@ sha256,filename,pages,status,evidence
 56995e6a411d4783a1b6cde767ee152f0490e635c575f99d2c0b42127aea7674,"Panchayat Samiti Dharur , Beed.pdf",163,review,Dharur scans. Check orientation and handwritten terms before assigning years.
 74310a5dc838446e78bcca36ca41969986fac11ab775294bbe5dc66f51adb3d9,Seat Reservations-GP Expiry Dates.xlsx,,used,Workbook term fields checked against published reservation rows.
 75fbf6b00868131b6a51419d4c3a89a8e4ebff5e4df9c965a134a931af7bde61,"3Loha taluka, Nanded district.pdf",63,draft,August 1 draft. Page 22 checks Kaudgaon only. Exclude from final seats.
-8795cec60b66c35a900c6adbcbef3fa058fddb1cf5fb6a9b99216771666e0f45,Zp Gazzet year 1997 to 2017.pdf,21,review,Multiple Zilla Parishad gazettes. Separate rounds and remove private addresses.
+8795cec60b66c35a900c6adbcbef3fa058fddb1cf5fb6a9b99216771666e0f45,Zp Gazzet year 1997 to 2017.pdf,21,partial,Kolhapur Zilla Parishad 2017 pp. 17–21 released. Earlier notices start at pages 1/6/9/14 with a letter at 13.
 8e3908cde4091ab28e3e419d34637e013b14e8ee37f9420be20555f52b8d9afd,GPs_Buldhana_Maharashtra.pdf,14,review,Buldhana council and term fields. Check overlap with the expiry workbook.
 91ae2c63b7b5359366632e691440d56e477edf84c7a6cc988bd337bb98074bbf,"Dharmabad, Nanded (Grampanchayat).pdf",130,review,Dharmabad notices. Separate dates and remove personal fields.
 9d674ef50a4bbda813678969dbde272c8b6e841a3dc0bd506c32adfd756fb674,zp- ps mem. .pdf,7,used,Hingoli 2017 district and block constituencies. Personal fields withheld.
@@ -25,7 +25,7 @@ abc149109c991f54690871c412a5598f3c2edf541b18ef5a24bde1b301f5ea13,resrvation 2007
 b4af4e9f581d3bcc50607346f23d0737f47fe3596531e7248103a930f81e6aae,reservation 2017.pdf,13,used,"Hingoli 2017 district schedule. Compare numbers 13, 14 and 34 before linking."
 bcc73932942ca03c978e5e5cc4df6c9590587695c7503646189fe5e4ec0af53d,GPs_Maharashtra.pdf,99,review,Multiple RTI replies including Sangameshwar. Filename does not establish statewide coverage.
 ca5ba272b5b0e67d412394ec70aeaf3d44f1bc72dc85da19411054dfd7c827e3,Khatav-3.jpg,,alternate,Khatav photo. Check against the corresponding roster before adding any rows.
-cf36ebadb8b285f4287bcc4f420365e1024669375efdd2fa16a14540db570be1,New Doc 2019-07-17.pdf,20,review,Gazette bundle including March 1997. Establish district and office by notice.
+cf36ebadb8b285f4287bcc4f420365e1024669375efdd2fa16a14540db570be1,New Doc 2019-07-17.pdf,20,review,Ratnagiri district returns. Notices for 1997/2002/2007/2012/2017 start at pages 1/4/10/14/17. Withhold addresses.
 d093b9c7449c4997ddf53ed07762fa52230322c517e169da52fa27a0a8303d96,Khatav-4.jpg,,alternate,Khatav photo. Check against the corresponding roster before adding any rows.
 d4bdee963aa785ce027b3ae0e990f2ffed5d4d2a9f8c3b17c12530bf77b9c9ff,GazetteSearch.pdf,13,used,Thane Gazette 62. Redacted district and block reservation receipt.
 da0b39b2c7215b9c375eaccb77d53a3270db1485b7b6243e61046c9f92ebc7dd,"2Loha taluka, Nanded district.pdf",33,draft,Loha February 25 draft. Exclude from the final notice.
@@ -36,5 +36,5 @@ e23b93fac6ce1e69fb2692ee3f7da184cffaa2e09fe88def6c9621da41028a25,"5Loha taluka, 
 ee69aa579d8259d957a9bb6a9ed43a4da9f174c19dd104536264b07931eab973,SARPANCH INFORMATION YASHADA  12.03.2021 (1) copy.xlsx,,used,Gondia March 12 workbook. Council and category columns only.
 f0825f7e087650e323aff87366b27158ac989f010cb71c81ff6085e3f9e346cb,रजिस्टर.docx,,used,Thane party register. Columns 4–8 from three tables.
 f2aac36669f08ba3ddf92253f8939ed98b34afc289c1b1c9dca26003c9fc22e9,documents beed (Grampanchayat).pdf,471,review,Beed mixed gram panchayat notices. Split by election and redact before release.
-f7abff988d98856c4c3dd3bf1aa39f98f203932c2cdb59945f5ebcf0ad163da8,Ps Gazzet year 1997 to 2017.pdf,29,review,Multiple Panchayat Samiti gazettes. Separate rounds and remove private addresses.
+f7abff988d98856c4c3dd3bf1aa39f98f203932c2cdb59945f5ebcf0ad163da8,Ps Gazzet year 1997 to 2017.pdf,29,partial,Kolhapur Panchayat Samiti 2017 pp. 21–29 released. Earlier notices start at pages 1/7/12/18.
 f8c4deca5540e7fd12246f520a1ab299996bd960756e72492e9140b5a5610237,"Dharur, Beed (Grampanchayat).pdf",57,review,Dharur GP scans. Verify handwritten terms and office.
