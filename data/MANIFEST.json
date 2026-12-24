@@ -1,7 +1,7 @@
 {
  "data/README.md": {
-  "sha256": "481def77182489d3737bbc84620311032f5b0207cec39896626ab39f4ae4481d",
-  "bytes": 67904
+  "sha256": "5bde63488a2eb510b4c0732abba9f780f2e81ee16c44b4b4481b9d3fa873ec46",
+  "bytes": 69657
  },
  "data/checks/alias_review.csv": {
   "sha256": "208e8ea216f5d462eb44bf239c46675ac9780e5884e716cee96b4d7a88b323a6",
@@ -997,6 +997,11 @@
   "bytes": 5470,
   "rows": 152
  },
+ "data/manual/kolhapur_2017.csv": {
+  "sha256": "f6953b56bd252511d25906ad8acba690cdcc89100ab7199a6a5c7a5d727ad8ff",
+  "bytes": 5360,
+  "rows": 201
+ },
  "data/manual/loha_2022_august.csv": {
   "sha256": "b46df5e97f59e53895bb2406ca7996dafcc24e900730c66d5bb679264139b249",
   "bytes": 5241,
@@ -1068,8 +1073,8 @@
   "rows": 78
  },
  "data/manual/rti_rosters/source_review.csv": {
-  "sha256": "e4a09c4632dd3c8a0cd0a9af5df7e66dbdb5397f17a6561581cee3555d86aeec",
-  "bytes": 6776,
+  "sha256": "e3cf96f0b8df5b0e636a15fcad20a761316efd0a69521f7008c4a2653a25adaf",
+  "bytes": 6859,
   "rows": 39
  },
  "data/manual/rti_rosters/superseded_draws.csv": {
@@ -1098,9 +1103,9 @@
   "rows": 159
  },
  "data/raw/fetch_log.csv": {
-  "sha256": "8b41938252602458f15b5a38e281762c22ad5c97f7da89fe9802bc7112d1dcd5",
-  "bytes": 41532,
-  "rows": 185
+  "sha256": "07b82ad5673719e0ec123917d6d342f131e757eb8418529173ad9e0aa06a2af6",
+  "bytes": 42116,
+  "rows": 188
  },
  "data/raw/legislation/act_2020_ii.pdf": {
   "sha256": "df917acad2a6a9796d3a84e6b634dbf11e44c2c2cca9fdbce2164fbfa01523b3",
@@ -1157,6 +1162,14 @@
  "data/raw/rti/kaudgaon_2022_tables.pdf": {
   "sha256": "2bbb62d9f0f7ab8d96b541bb267de9c04e43baab29b4e62d5f201db518997aee",
   "bytes": 1474939
+ },
+ "data/raw/rti/kolhapur_2017_block_member.pdf": {
+  "sha256": "ceacf7ac2553323a116adc9f1929bc84fa09fa3fa6f73f4f7db7ff28fb5925f6",
+  "bytes": 2088360
+ },
+ "data/raw/rti/kolhapur_2017_zp_member.pdf": {
+  "sha256": "6b99122bfe7537374c772fa5f539bb6e3036ca3a12c1c0025c7538cc1d93a9e8",
+  "bytes": 1247782
  },
  "data/raw/rti/loha_2022_06_tables.pdf": {
   "sha256": "061a621657b78add21c4e8e7026e74cd1a855302dfaf814ac524a1e727643693",
@@ -1797,9 +1810,9 @@
   }
  },
  "data/release/2017/block_member_reservations.parquet": {
-  "sha256": "fa256a0918173133d99fcfd69d6243522b40198147247e32f1ffb23fbab7dfaa",
-  "bytes": 7923,
-  "rows": 104,
+  "sha256": "f110cdb1f424d50d6f4136df2b13abc187510ad94ab4cae9c97c1ce722811e47",
+  "bytes": 8421,
+  "rows": 238,
   "schema": {
    "year": "int64",
    "district": "string",
@@ -2067,9 +2080,9 @@
   }
  },
  "data/release/2017/zp_member_reservations.parquet": {
-  "sha256": "de9759398f3729d81882d7531826398ef9d1037cc179ab71b4efe406fedf8b48",
-  "bytes": 7725,
-  "rows": 104,
+  "sha256": "63092e535e1ab811932e42a2b5455cb764284964318de6d0866e28dc24465ccb",
+  "bytes": 8059,
+  "rows": 171,
   "schema": {
    "year": "int64",
    "district": "string",
@@ -2922,12 +2935,12 @@
   }
  },
  "data/release/CATALOG.md": {
-  "sha256": "76af075c035b570e531e91960dbc535e2dc4692218f36230f458a63a5e8e2ade",
-  "bytes": 9559
+  "sha256": "6311dd2fa44c38955f2f162a0ed8a174afc94921f7c3863030995617e8c2d69c",
+  "bytes": 9566
  },
  "data/release/catalog.csv": {
-  "sha256": "96a24cbb5de7656a036e6c42531356e7a628df0dcae5a3c90e43c512c088526d",
-  "bytes": 10042,
+  "sha256": "017fe80b14e71d1691ae4a40739c69aa70266612ddd00154eb4680e9921e992a",
+  "bytes": 10050,
   "rows": 42
  },
  "data/release/gp_link_candidates.parquet": {

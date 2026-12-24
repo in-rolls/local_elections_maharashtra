@@ -8,7 +8,8 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
 from local_elections_maharashtra.build import hingoli, loha, majalgaon, thane_register
-from local_elections_maharashtra.build.thane import GAZETTE, reservations
+from local_elections_maharashtra.build.kolhapur import append_kolhapur
+from local_elections_maharashtra.build.thane import reservations
 from local_elections_maharashtra.paths import DATA, RELEASE
 
 MUMBAI = DATA / "maharashtra/release"
@@ -16,13 +17,14 @@ OFFICE = "municipal_corporation_ward"
 
 
 def tables():
-    # The 2017 district table has two independent sources. Preserve each row's PDF.
+    # Shared year files retain district and PDF identifiers on each row.
     thane, block = reservations()
-    yield block
+    yield hingoli.INVENTORY, "2017", block[2], append_kolhapur(block[3], "block_member")
     for source, year, stem, table in hingoli.divisions():
         if (year, stem) == ("2017", "zp_member_reservations"):
             source = hingoli.INVENTORY
             table = pa.concat_tables([thane[3], table], promote_options="default")
+            table = append_kolhapur(table, "zp_member")
         yield source, year, stem, table
     yield from majalgaon.reservations()
     yield from loha.reservations()
@@ -96,11 +98,10 @@ def build():
         pq.write_table(table, path)
         if not pq.read_table(path).equals(table):
             raise ValueError(f"Changed cells in {path}")
-        if source == GAZETTE:
-            coverage = "Thane district, Gazette 62 only"
-        elif source == hingoli.INVENTORY:
+        if source == hingoli.INVENTORY:
             coverage = (
-                "Thane Gazette 62 and Hingoli schedule. Check district and source_path."
+                " and ".join(sorted(set(table["district"].to_pylist())))
+                + ". Check district and source_path."
             )
         elif source.name.startswith("hingoli_") and folder != "2012":
             if stem.endswith("_seats"):

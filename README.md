@@ -23,6 +23,10 @@ The [Majalgaon ward tables](data/README.md#majalgaon-2017) record 674 member
 entries in 2017 and 80 in 2018. Several members can share a ward. In 2017,
 the council numbers restart in December, so include the schedule date in joins.
 
+[Kolhapur](data/README.md#kolhapur-2017) contributes 67 district and 134
+block constituencies to the 2017 reservation tables. Filter by district
+before matching constituency numbers.
+
 The [Thane 2017 reservation tables](data/README.md#thane-2017) cover 52 Zilla
 Parishad and 104 Panchayat Samiti constituencies. Each record points to a
 page and row in the [gazette with names and addresses removed](data/raw/rti/thane_2017_gazette_62_redacted.pdf).

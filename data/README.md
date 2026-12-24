@@ -652,6 +652,34 @@ after checking the workbook CSV hash and comparing every previously published fi
 See [date interpretation](sec_expiry.md#workbook-dates). Ordinary builds use the
 committed inputs. The source folder and working copies remain private.
 
+## Kolhapur 2017
+
+The February 28 gazettes list reservations alongside elected members.
+Filter the [district](release/2017/zp_member_reservations.parquet) and
+[block](release/2017/block_member_reservations.parquet) files on
+`district == "Kolhapur"`. Constituency numbers restart for each office.
+The block notice repeats the district title, but column 5 explicitly
+identifies Panchayat Samiti constituencies.
+
+| Office and source | Original pages | GEN | BCC | SC | Total | Of which marked for women |
+|---|---:|---:|---:|---:|---:|---:|
+| [Zilla Parishad](raw/rti/kolhapur_2017_zp_member.pdf) | 17–21 | 39 | 18 | 10 | 67 | 34 |
+| [Panchayat Samiti](raw/rti/kolhapur_2017_block_member.pdf) | 21–29 | 78 | 37 | 19 | 134 | 68 |
+
+The [manual readings](manual/kolhapur_2017.csv) use column 5 for the number
+and column 6 for category and women's marker, following the [Thane codes](#thane-2017).
+For example, district 67 reads सर्वसाधारण स्त्री (GEN, 1) and block 134
+reads अनु. जाती (SC, 0). Count only data rows from one per public page.
+Names remain in the constituency column of the scans. Block assignments and
+raw text fields are unfilled. Serial continuity checks for skipped rows.
+It cannot establish the accuracy of every category.
+
+With the two original files in inventory order (district first) and the
+public copies absent, run
+`.venv/bin/python -m local_elections_maharashtra.collect.kolhapur "Zp Gazzet year 1997 to 2017.pdf" "Ps Gazzet year 1997 to 2017.pdf"`.
+Run `make catalog` from the committed readings and PDFs. The earlier
+rounds are indexed in the [source review](manual/rti_rosters/source_review.csv).
+
 ## Majalgaon 2017
 
 The [ward table](release/2017/gp_ward_reservations.parquet) records categories
@@ -865,7 +893,7 @@ describe the same office. A gap says what is missing in these copies.
 The year is the election round. The 2002 schedule was issued in 2001.
 Use `zp_member_seats.parquet` and `zp_member_reservations.parquet` under each
 year. Filter both on district. In 2017 the reservation table also includes
-Thane. Its catalog source is the common inventory. Each record identifies its
+Thane and Kolhapur. Its catalog source is the common inventory. Each record identifies its
 own public PDF by path and checksum. Within a document use the printed number
 and one-based page and row. Count each newly numbered entry once. Ignore
 village continuations. Do not carry numbers across elections.

@@ -193,3 +193,24 @@ def test_hingoli_block_returns(year, page_counts):
         if year == 2007:
             counts["Hingoli"] += 1
         assert Counter(r["block"] for r in rows) == counts + counts
+
+
+@pytest.mark.parametrize(
+    "tier,counts,women",
+    [
+        ("zp_member", dict(SC=10, BCC=18, GEN=39), 34),
+        ("block_member", dict(SC=19, BCC=37, GEN=78), 68),
+    ],
+)
+def test_kolhapur(tier, counts, women):
+    rows = [
+        r for r in records(2017, tier + "_reservations") if r["district"] == "Kolhapur"
+    ]
+    assert Counter(r["reserved_caste_local"] for r in rows) == counts
+    assert sum(r["reserved_woman"] for r in rows) == women
+    assert len({(r["source_page"], r["source_table_row"]) for r in rows}) == len(rows)
+    assert rows[0]["constituency_number"] == 1
+    assert rows[-1]["constituency_number"] == sum(counts.values())
+    assert rows[-1]["reserved_caste_local"] == (
+        "SC" if tier == "block_member" else "GEN"
+    )

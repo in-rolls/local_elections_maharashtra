@@ -31,11 +31,16 @@ def test_round_trip():
             assert part[field].unique().to_pylist() == [row[field]]
         source = ROOT / row["source_table"]
         if source.name == "source_inventory.csv":
-            assert row["path"] == "2017/zp_member_reservations.parquet"
-            assert set(part["source_path"].to_pylist()) == {
+            tier = row["tier"]
+            assert tier in {"zp_member", "block_member"}
+            assert row["path"] == f"2017/{tier}_reservations.parquet"
+            expected = {
                 "data/raw/rti/thane_2017_gazette_62_redacted.pdf",
-                "data/raw/rti/hingoli_2017_reservations_tables.pdf",
+                f"data/raw/rti/kolhapur_2017_{tier}.pdf",
             }
+            if tier == "zp_member":
+                expected.add("data/raw/rti/hingoli_2017_reservations_tables.pdf")
+            assert set(part["source_path"].to_pylist()) == expected
             for record in part.select(["source_path", "source_sha256"]).to_pylist():
                 assert (
                     hashlib.sha256(
