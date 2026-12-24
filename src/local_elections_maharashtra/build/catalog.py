@@ -7,6 +7,7 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
+from local_elections_maharashtra.build import majalgaon
 from local_elections_maharashtra.build.thane import GAZETTE, reservations
 from local_elections_maharashtra.paths import DATA, RELEASE
 
@@ -16,6 +17,7 @@ OFFICE = "municipal_corporation_ward"
 
 def tables():
     yield from reservations()
+    yield from majalgaon.reservations()
     for kind in ("results", "candidates"):
         source = RELEASE / f"sarpanch_{kind}.parquet"
         table = pq.read_table(source)
@@ -62,6 +64,7 @@ def build():
             item
             for item in [
                 ("gp_head", "gram_panchayat", "gp_head"),
+                ("gp_ward", "gram_panchayat", "gp_ward"),
                 (OFFICE, "municipal_corporation", "ulb_ward"),
                 ("block_member", "panchayat_samiti", "block_member"),
                 ("zp_member", "zilla_parishad", "zp_member"),
@@ -84,6 +87,8 @@ def build():
             raise ValueError(f"Changed cells in {path}")
         if source == GAZETTE:
             coverage = "Thane district, Gazette 62 only"
+        elif source == majalgaon.PDF:
+            coverage = "Beed, Majalgaon block, February 2018 schedule only"
         elif folder == "historical":
             coverage = (
                 "Selected GP rounds from RTI documents and the reservation workbook"

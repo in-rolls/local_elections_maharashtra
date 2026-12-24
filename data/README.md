@@ -651,3 +651,33 @@ This rebuilds the inventory and [term fields](manual/rti_rosters/workbook_terms.
 after checking the workbook CSV hash and comparing every previously published field.
 See [date interpretation](sec_expiry.md#workbook-dates). Ordinary builds use the
 committed inputs. The source folder and working copies remain private.
+
+## Majalgaon 2018
+
+The [ward table](release/2018/gp_ward_reservations.parquet) records the seat
+category for each listed elected member in the [February 2018 schedule](raw/rti/majalgaon_2018_wards_redacted.pdf)
+from Majalgaon, Beed. It covers 80 entries across 30 wards in eight councils.
+It cannot establish the number of vacancies or the coverage of earlier rounds.
+The [manual transcription](manual/majalgaon_2018.csv) records the printed order.
+The categories were read from the scans without an independent second
+transcription. GEN, SC and BCC describe the listed category. A women's marker
+sets `reserved_woman` to 1 regardless of the person's name.
+
+Use `source_sha256`, `source_page` and `source_table_row` to locate an entry.
+Count data rows from one on each page, including the head rows. Begin at
+the February heading on page 1. The seven seats of Pimpri (Kh.) span
+pages 3 and 4. `gp_number` is the printed serial and `ward_number` repeats
+for multiple members. Council spellings use the corresponding SEC English names.
+The public copy omits names and unrelated material. Its four pages correspond
+to `original_page` 23–26 in the privately retained 26-page RTI response.
+The inventory records its original hash under `Majalgaon, Beed (Grampanchayat).pdf`.
+
+The scan heading reads 27/02/2018. The SEC program date is February 25.
+Both fall in 2018. The distinction between these dates is unresolved.
+All eight council head categories and women's markers agree with the SEC
+general election returns. The head rows serve as a cross-check and do not
+enter the ward release. This comparison cannot verify the member categories.
+
+To reproduce the public excerpt with the original in a staging checkout without
+the output, run `.venv/bin/python -m local_elections_maharashtra.collect.majalgaon "/path/to/Majalgaon, Beed (Grampanchayat).pdf"`.
+Use `make catalog` to build the table from the reviewed readings.

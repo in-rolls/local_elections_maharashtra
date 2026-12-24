@@ -156,3 +156,5 @@ data/manual/gp_feb2022.csv,https://github.com/in-rolls/village_gp_panel/blob/13b
 data/manual/rti_rosters/source_inventory.csv,,a2b601138121b097010836a99d7225ddccdfb2c90b22afc2f9af316c7835291e,8894,,distinct files by SHA-256,,rti_sources,
 data/manual/rti_rosters/workbook_terms.csv,,c33aa4fba1a79cd1e19f84f9256eb58a679709712b86ffe6a9ce9505b79243d3,1294260,,column projection,,rti_sources,
 data/raw/rti/thane_2017_gazette_62_redacted.pdf,,4da22e77a4d5033525fcf9129f0ee01d667c6023788c283c8404ad6a15e8c3d8,178213,,Gazette 62 columns 6 and 7 removed,,rti_sources,
+data/manual/majalgaon_2018.csv,,9c3aa9b5e98dbe3f6dd88be3f987f253efb5cd02e50349814dfc9dbd7db0659a,3048,,manual reading of ward rows and head cross-checks,,rti_sources,
+data/raw/rti/majalgaon_2018_wards_redacted.pdf,,fd802dd03245fa0295cffa4d631d7d9a700f7a240251b79e13407c9562def330,2853850,,"Majalgaon February 2018 schedule only, names removed",,rti_sources,

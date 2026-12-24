@@ -112,3 +112,51 @@ def test_public_copy():
             assert not page.within_bbox(
                 (left, table.bbox[1], page.width, table.bbox[3])
             ).chars
+
+
+def test_majalgaon():
+    from local_elections_maharashtra.collect.majalgaon import ORIGINAL as source_hash
+
+    original = pd.read_csv(MANUAL / "rti_rosters/source_inventory.csv")
+    assert original.loc[original.sha256.eq(source_hash), "pages"].item() == 26
+    schedule = pd.read_csv(MANUAL / "majalgaon_2018.csv")
+    heads = schedule[schedule.office.eq("gp_head")].set_index("gram_panchayat")
+    sec = pd.read_parquet(RELEASE / "sarpanch_results.parquet")
+    other = sec[
+        (sec.block == "Majalgaon")
+        & (sec.district == "Beed")
+        & (sec.year == 2018)
+        & sec.election_type.eq("General Election")
+    ].set_index("gram_panchayat")
+    assert len(heads) == len(other) == 8
+    for gp, r in heads.iterrows():
+        assert other.loc[gp, "reserved_caste_local"].replace(".", "") == r.category
+        assert other.loc[gp, "reserved_woman"] == r.women
+        assert str(other.loc[gp, "programme_date"]) == "2018-02-25"
+    df = pd.read_parquet(RELEASE / "2018/gp_ward_reservations.parquet")
+    assert df.tier.eq("gp_ward").all() and df.body_type.eq("gram_panchayat").all()
+    assert df.schedule_date_raw.eq("27/02/2018").all()
+    assert len(df) == 80 and df.reserved_woman.sum() == 44
+    assert df.groupby("gp_number").size().tolist() == [9, 17, 11, 11, 7, 11, 7, 7]
+    assert df.groupby(["gp_number", "ward_number"]).size().value_counts().to_dict() == {
+        3: 20,
+        2: 10,
+    }
+    assert df.source_page.eq(df.original_page - 22).all()
+    assert not df.duplicated(["source_page", "source_table_row"]).any()
+    # The third member of Pimpri ward 1 appears after the page break.
+    cross = df[(df.gp_number == 7) & (df.ward_number == 1)]
+    assert cross.source_page.tolist() == [3, 3, 4]
+    assert cross.reserved_caste_local.tolist() == ["BCC", "GEN", "GEN"]
+    assert cross.reserved_woman.tolist() == [1, 0, 1]
+    for r in df.itertuples():
+        row = schedule.loc[
+            (schedule.original_page == r.original_page)
+            & (schedule.row_on_page == r.source_table_row)
+        ].squeeze()
+        assert (row.gram_panchayat, row.ward, row.category, row.women) == (
+            r.gram_panchayat,
+            r.ward_number,
+            r.reserved_caste_local,
+            r.reserved_woman,
+        )

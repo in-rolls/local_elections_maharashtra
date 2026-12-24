@@ -10,6 +10,10 @@ reports, October 2017 to September 2024: one row per sarpanch seat event with it
 and, where the SEC's counting report has it, its candidates, votes and winner. Every row points
 to the committed file and row it was read from.
 
+The [Majalgaon ward table](data/README.md#majalgaon-2018) records 80 member
+entries across 30 wards in eight councils. The [scanned schedule](data/raw/rti/majalgaon_2018_wards_redacted.pdf)
+shows why several entries can share a ward number.
+
 The [Thane 2017 reservation tables](data/README.md#thane-2017) cover 52 Zilla
 Parishad and 104 Panchayat Samiti constituencies. Each record points to a
 page and row in the [gazette with names and addresses removed](data/raw/rti/thane_2017_gazette_62_redacted.pdf).
@@ -50,7 +54,7 @@ Column names follow that repository's pooled schema.
 
 <!-- status:end -->
 
-- **Sarpanch seats only.** Ward-member seats are not in this repository.
+- **Sarpanch seats only.** The SEC portal collection excludes ward-member seats.
 - **2017 has no candidate names.** Every 2017 counting row prints `NOTA` in the name column; the
   names are released as missing and no 2017 winner is named. Votes and ranks are kept.
 - **No sarpanch rows for January 2021 or 4 August 2022.** The SEC reports hold none for those
