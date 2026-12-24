@@ -1,7 +1,7 @@
 {
  "data/README.md": {
-  "sha256": "5c9529d52b6b7335ae802ac4059ccc40a7439a55d71f7a446460648cf3bb5815",
-  "bytes": 50066
+  "sha256": "20fa2ab4f62a10417b7a1e6fe19810f52d2b7a5e5cc152fddb4c32550a4d6652",
+  "bytes": 53096
  },
  "data/checks/alias_review.csv": {
   "sha256": "208e8ea216f5d462eb44bf239c46675ac9780e5884e716cee96b4d7a88b323a6",
@@ -70,8 +70,8 @@
   }
  },
  "data/checks/gp_history.parquet": {
-  "sha256": "9af57887c05ad8fc3cf33c9d2612e2aa82113c9e53598f9abdca90bc7e72378b",
-  "bytes": 946278,
+  "sha256": "e1f997612ee41a160193b81967ad42f5abd462f444f140ebf5f6b850941a463e",
+  "bytes": 1012093,
   "rows": 27813,
   "schema": {
    "lbid": "large_string",
@@ -91,7 +91,12 @@
    "name_occurrences_2021": "int64",
    "unique_name_both": "bool",
    "candidate_2021": "bool",
-   "direct_2021_24": "bool"
+   "direct_2021_24": "bool",
+   "workbook_remark_raw": "large_string",
+   "workbook_remarks_raw": "large_string",
+   "workbook_reference_raw": "large_string",
+   "workbook_expiry_date": "date32[day]",
+   "workbook_due_expiry_date": "date32[day]"
   }
  },
  "data/checks/hand_check.csv": {
@@ -997,6 +1002,11 @@
   "bytes": 2471214,
   "rows": 13228
  },
+ "data/manual/rti_rosters/source_inventory.csv": {
+  "sha256": "a2b601138121b097010836a99d7225ddccdfb2c90b22afc2f9af316c7835291e",
+  "bytes": 8894,
+  "rows": 78
+ },
  "data/manual/rti_rosters/superseded_draws.csv": {
   "sha256": "351be46d2bd56555e15a9ef7b3f755bd39e15f6ec4fbe4131c49a8ee0b55264f",
   "bytes": 1702,
@@ -1012,10 +1022,15 @@
   "bytes": 234251,
   "rows": 3014
  },
+ "data/manual/rti_rosters/workbook_terms.csv": {
+  "sha256": "c33aa4fba1a79cd1e19f84f9256eb58a679709712b86ffe6a9ce9505b79243d3",
+  "bytes": 1294260,
+  "rows": 27933
+ },
  "data/raw/fetch_log.csv": {
-  "sha256": "fe20142e0fecf5dc2dc4feae5eee4c3fadd457b028d60dc65eeaf51b12c5c90f",
-  "bytes": 35264,
-  "rows": 154
+  "sha256": "b048c1cb28ed06550e691f79fd99d17a9332d52bf6c20d49a5a71c69613a6b3a",
+  "bytes": 35742,
+  "rows": 157
  },
  "data/raw/legislation/act_2020_ii.pdf": {
   "sha256": "df917acad2a6a9796d3a84e6b634dbf11e44c2c2cca9fdbce2164fbfa01523b3",
@@ -1024,6 +1039,10 @@
  "data/raw/legislation/act_2022_xlii.pdf": {
   "sha256": "fde15cf99e8968a41e8bd1ff27433f64ad211e53cbcf8e54f0b966b4244a1886",
   "bytes": 135616
+ },
+ "data/raw/rti/thane_2017_gazette_62_redacted.pdf": {
+  "sha256": "4da22e77a4d5033525fcf9129f0ee01d667c6023788c283c8404ad6a15e8c3d8",
+  "bytes": 178213
  },
  "data/raw/sec/counting/2022-12-18_sarpanch_counting.xls": {
   "sha256": "8789168a9fe7f78bf57329b6bf323ad2e6fd674c5b4def69ce163d50d8c700bd",
@@ -1430,6 +1449,29 @@
    "record_type": "string"
   }
  },
+ "data/release/2017/block_member_reservations.parquet": {
+  "sha256": "fa256a0918173133d99fcfd69d6243522b40198147247e32f1ffb23fbab7dfaa",
+  "bytes": 7923,
+  "rows": 104,
+  "schema": {
+   "year": "int64",
+   "district": "string",
+   "block": "string",
+   "constituency_number": "int64",
+   "constituency_text_raw": "string",
+   "reservation_text_raw": "string",
+   "reserved_caste_local": "string",
+   "reserved_woman": "int64",
+   "source_path": "string",
+   "source_sha256": "string",
+   "source_page": "int64",
+   "source_table_row": "int64",
+   "state": "string",
+   "body_type": "string",
+   "tier": "string",
+   "record_type": "string"
+  }
+ },
  "data/release/2017/gp_head_candidates.parquet": {
   "sha256": "f64494b56b6436c52fb17380b64df19111c6aa5d0e62a5b9a0336a8ceb2d22ea",
   "bytes": 424168,
@@ -1605,6 +1647,29 @@
    "source_url": "string",
    "source_capture": "string",
    "body_type": "string",
+   "record_type": "string"
+  }
+ },
+ "data/release/2017/zp_member_reservations.parquet": {
+  "sha256": "3c2d8b88310641f58f75aacc3c6ede59b7ca76f0bc55c23dee533e842ef66f59",
+  "bytes": 6966,
+  "rows": 52,
+  "schema": {
+   "year": "int64",
+   "district": "string",
+   "block": "string",
+   "constituency_number": "int64",
+   "constituency_text_raw": "string",
+   "reservation_text_raw": "string",
+   "reserved_caste_local": "string",
+   "reserved_woman": "int64",
+   "source_path": "string",
+   "source_sha256": "string",
+   "source_page": "int64",
+   "source_table_row": "int64",
+   "state": "string",
+   "body_type": "string",
+   "tier": "string",
    "record_type": "string"
   }
  },
@@ -2369,13 +2434,13 @@
   }
  },
  "data/release/CATALOG.md": {
-  "sha256": "090c64d9e3eac64e071645c3191c69a2f854dfdf61b0ec1f090158d9df166349",
-  "bytes": 5307
+  "sha256": "dc4a9155023745558fce26a0953e4f45e61b86d7e1a681f95d150a98651d6d06",
+  "bytes": 5764
  },
  "data/release/catalog.csv": {
-  "sha256": "7cdf7885ed9b4b9d8f7c84000b5b27b17bb13cb11e3d87dc55c30c7aad431e6f",
-  "bytes": 5455,
-  "rows": 24
+  "sha256": "bae47c9188e603535cd0ffca5a67278525625419779aa2f115fb51f07293f4a1",
+  "bytes": 5944,
+  "rows": 26
  },
  "data/release/gp_link_candidates.parquet": {
   "sha256": "e3de51fac82a4fd247865fa3e98daa1ab2b2af297cb4adf0f3ff342ad8579631",
@@ -2644,7 +2709,7 @@
   "rows": 18
  },
  "data/sec_expiry.md": {
-  "sha256": "784d045707bc7ecd193cb63cead271bb0132c1e4402c920d31a3264c597873c9",
-  "bytes": 8921
+  "sha256": "97f603be02227e92b500bb68ee8c4a49ab06dea61e7f40746e44461c888d010d",
+  "bytes": 9850
  }
 }

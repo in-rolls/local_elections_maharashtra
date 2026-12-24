@@ -7,3 +7,6 @@ data/** -text
 
 # The final reservation column retains spaces from the typed source.
 data/manual/rti_rosters/reservation_data.csv whitespace=-blank-at-eol
+
+# Preserve whitespace in multiline workbook remarks.
+data/manual/rti_rosters/workbook_terms.csv whitespace=-blank-at-eol

@@ -7,6 +7,7 @@ import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
+from local_elections_maharashtra.build.thane import GAZETTE, reservations
 from local_elections_maharashtra.paths import DATA, RELEASE
 
 MUMBAI = DATA / "maharashtra/release"
@@ -14,6 +15,7 @@ OFFICE = "municipal_corporation_ward"
 
 
 def tables():
+    yield from reservations()
     for kind in ("results", "candidates"):
         source = RELEASE / f"sarpanch_{kind}.parquet"
         table = pq.read_table(source)
@@ -56,12 +58,20 @@ def build():
     for source, folder, stem, table in tables():
         path = RELEASE / folder / f"{stem}.parquet"
         path.parent.mkdir(exist_ok=True)
-        rural = stem.startswith("gp_head_")
-        prefix = "gp_head" if rural else OFFICE
+        prefix, body, tier = next(
+            item
+            for item in [
+                ("gp_head", "gram_panchayat", "gp_head"),
+                (OFFICE, "municipal_corporation", "ulb_ward"),
+                ("block_member", "panchayat_samiti", "block_member"),
+                ("zp_member", "zilla_parishad", "zp_member"),
+            ]
+            if stem.startswith(item[0] + "_")
+        )
         metadata = dict(
             state="Maharashtra",
-            body_type="gram_panchayat" if rural else "municipal_corporation",
-            tier="gp_head" if rural else "ulb_ward",
+            body_type=body,
+            tier=tier,
             record_type=stem.removeprefix(prefix + "_").removesuffix("s"),
         )
         for name, value in metadata.items():
@@ -72,19 +82,21 @@ def build():
         pq.write_table(table, path)
         if not pq.read_table(path).equals(table):
             raise ValueError(f"Changed cells in {path}")
+        if source == GAZETTE:
+            coverage = "Thane district, Gazette 62 only"
+        elif folder == "historical":
+            coverage = (
+                "Selected GP rounds from RTI documents and the reservation workbook"
+            )
+        elif folder == "linkage":
+            coverage = "Selected election pairs"
+        else:
+            coverage = "Maharashtra SEC reports" if tier == "gp_head" else "Mumbai only"
         rows.append(
             dict(
                 **metadata,
                 year=folder if folder.isdigit() else "",
-                coverage=(
-                    "Selected GP rounds from RTI documents and the reservation workbook"
-                    if stem.endswith("reservations")
-                    else (
-                        "Selected election pairs"
-                        if folder == "linkage"
-                        else "Maharashtra SEC reports" if rural else "Mumbai only"
-                    )
-                ),
+                coverage=coverage,
                 n_rows=table.num_rows,
                 path=path.relative_to(RELEASE).as_posix(),
                 sha256=hashlib.sha256(path.read_bytes()).hexdigest(),

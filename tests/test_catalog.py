@@ -30,6 +30,12 @@ def test_round_trip():
         for field in ("state", "body_type", "tier", "record_type"):
             assert part[field].unique().to_pylist() == [row[field]]
         source = ROOT / row["source_table"]
+        if source.suffix == ".pdf":
+            assert source.name == "thane_2017_gazette_62_redacted.pdf"
+            assert part["source_sha256"].unique().to_pylist() == [
+                hashlib.sha256(source.read_bytes()).hexdigest()
+            ]
+            continue
         if source.suffix == ".csv":
             with source.open(newline="", encoding="utf-8-sig") as stream:
                 columns = next(csv.reader(stream))

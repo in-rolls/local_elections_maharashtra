@@ -601,3 +601,53 @@ Neither is an inventory of all candidates.
 Run `make catalog` to derive the views from the released tables and `make manifest`
 to update the full inventory after a deliberate change. `make data` does both.
 `make check` compares every included cell to the originals and checks the exclusion count.
+
+## Thane 2017
+
+The [December 18, 2017 Gazette 62](raw/rti/thane_2017_gazette_62_redacted.pdf)
+reports elected members for the December 13 poll. The tables extract the
+reservation printed in column 5. The original includes names and addresses.
+The public PDF removes those two columns. The remaining five columns and
+page numbering are preserved. The private original is registered by its
+SHA-256 under `GazetteSearch.pdf`. To reproduce the public copy from that
+original in a checkout without the output, run
+`.venv/bin/python -m local_elections_maharashtra.collect.thane /path/to/GazetteSearch.pdf`.
+The script compares all five retained cells in every row with the original
+and rejects any remaining text in the last two columns.
+
+| Office | PDF pages | Constituencies printed | Missing numbers within the sequence |
+|---|---:|---:|---|
+| [Zilla Parishad member](release/2017/zp_member_reservations.parquet) | 1–5 | 52 | 38 |
+| [Panchayat Samiti member](release/2017/block_member_reservations.parquet) | 6–13 | 104 | 75, 76 |
+
+Pages 4 and 11 skip these numbers. The publication gives no reason in the
+tables. The unit is a constituency within the office and district for this poll.
+Use `source_page` and `source_table_row` (both one-based, counting all three
+header rows on pages 1 and 6) together with `constituency_number` in column 3.
+`source_path` is repository-relative and `source_sha256` identifies the PDF.
+Block names follow the merged labels in column 2. The legacy font distorts
+some Marathi text. `constituency_text_raw` and `reservation_text_raw` are the
+PDF text layer, unsuitable for exact geographic linkage. The parser matches
+the reviewed label variants and stops on unknown labels.
+
+`reserved_caste_local` distinguishes general (GEN), Scheduled Castes (SC),
+Scheduled Tribes (ST) and the backward class of citizens (BCC). A value of 1
+in `reserved_woman` means the category includes the women's reservation
+marker. Zero means no such marker. Neither field codes the elected person.
+
+## RTI source inventory
+
+[Source inventory](manual/rti_rosters/source_inventory.csv) records each distinct
+SHA-256, one original filename, bytes, PDF pages and copy count. The 102 files
+include 78 distinct contents. Of those, 39 occur in the sarpanch roster document
+manifest. The remaining files include other offices, workbook versions and
+alternate scans. Manifest membership alone cannot establish new observations.
+The Thane PDF has the original filename `GazetteSearch.pdf`.
+
+With the original private folder, Poppler and a staging checkout without
+the two projections or their log entries, run
+`.venv/bin/python -m local_elections_maharashtra.collect.rti_sources "/path/to/maharashtra rti"`.
+This rebuilds the inventory and [term fields](manual/rti_rosters/workbook_terms.csv)
+after checking the workbook CSV hash and comparing every previously published field.
+See [date interpretation](sec_expiry.md#workbook-dates). Ordinary builds use the
+committed inputs. The source folder and working copies remain private.

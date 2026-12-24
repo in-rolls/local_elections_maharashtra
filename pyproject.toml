@@ -12,6 +12,7 @@ dependencies = [
     "lxml>=5.0",
     "openpyxl>=3.1.5",
     "pandas>=2.3",
+    "pdfplumber==0.11.9",
     "pyarrow>=21",
     "rapidfuzz>=3.14.7",
     "xlrd>=2.0",
@@ -22,7 +23,11 @@ Repository = "https://github.com/in-rolls/local_elections_maharashtra"
 Issues = "https://github.com/in-rolls/local_elections_maharashtra/issues"
 
 [dependency-groups]
-dev = ["ruff>=0.14", "pytest>=8"]
+dev = [
+    "ruff>=0.14",
+    "pytest>=8",
+    "pymupdf>=2.3",
+]
 
 [tool.ruff]
 extend-exclude = ["data/maharashtra/raw"]
