@@ -191,3 +191,18 @@ def test_majalgaon_2017():
     gaps = both[both.women != both.reserved_woman]
     assert gaps.gram_panchayat.tolist() == ["Talewadi"]
     assert (gaps.women.item(), gaps.reserved_woman.item()) == (0, 1)
+
+
+def test_original_counts(tmp_path):
+    from local_elections_maharashtra.collect.rti_sources import original_counts
+
+    files = [{"path": "a", "sha256": "x"}, {"path": "b", "sha256": "y"}]
+    manifest = tmp_path / "paths.csv"
+    header = "original_path,retained_path,sha256\n"
+    rows = "a,a,x\nb,b,y\nold/a,a,x\n"
+    manifest.write_text(header + rows)
+    assert original_counts(files, manifest) == {"x": 2, "y": 1}
+    for bad in [rows + "a,a,x\n", rows + "c,b,x\n", rows.replace("b,b,y\n", "")]:
+        manifest.write_text(header + bad)
+        with pytest.raises(ValueError):
+            original_counts(files, manifest)

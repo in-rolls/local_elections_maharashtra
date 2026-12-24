@@ -1,9 +1,10 @@
 """Register RTI originals and project dated fields from the verified workbook CSV."""
 
+import argparse
 import csv
 import hashlib
+from collections import Counter
 from pathlib import Path
-from sys import argv
 
 from local_elections_maharashtra.build.rti_inventory import inventory, read
 from local_elections_maharashtra.collect.workbook import ORIGINAL, SOURCE
@@ -47,8 +48,24 @@ def write_source(path, rows, method):
         )
 
 
-def project(folder):
+def original_counts(files, manifest):
+    # Only the retained copies have bytes on disk. Count original paths once.
+    retained = {item["path"]: item["sha256"] for item in files}
+    originals = {}
+    for row in read(manifest):
+        path, target = row["original_path"], row["retained_path"]
+        digest = row["sha256"]
+        if not path or path in originals or retained.get(target) != digest:
+            raise ValueError(f"Invalid RTI path mapping: {path}")
+        originals[path] = digest
+    if not retained.items() <= originals.items():
+        raise ValueError("Missing retained RTI path")
+    return Counter(originals.values())
+
+
+def project(folder, paths=None):
     files = list(inventory(folder))
+    counts = original_counts(files, paths) if paths else None
     unique = {}
     for item in files:
         unique.setdefault(item["sha256"], item)
@@ -68,7 +85,7 @@ def project(folder):
             filename=Path(r["path"]).name,
             bytes=(folder / r["path"]).stat().st_size,
             pages=r["pages"],
-            copies=r["copies"],
+            copies=counts[digest] if counts is not None else r["copies"],
             in_roster_manifest=r["in_document_manifest"],
         )
         for digest, r in sorted(unique.items())
@@ -80,4 +97,8 @@ def project(folder):
 
 
 if __name__ == "__main__":
-    project(Path(argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--paths", type=Path, help="Original-to-retained path CSV")
+    args = parser.parse_args()
+    project(args.folder, args.paths)
