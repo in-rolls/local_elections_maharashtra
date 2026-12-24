@@ -133,7 +133,9 @@ def test_majalgaon():
         assert other.loc[gp, "reserved_caste_local"].replace(".", "") == r.category
         assert other.loc[gp, "reserved_woman"] == r.women
         assert str(other.loc[gp, "programme_date"]) == "2018-02-25"
-    df = pd.read_parquet(RELEASE / "2018/gp_ward_reservations.parquet")
+    df = pd.read_parquet(RELEASE / "2018/gp_ward_reservations.parquet").query(
+        "district == 'Beed'"
+    )
     assert df.tier.eq("gp_ward").all() and df.body_type.eq("gram_panchayat").all()
     assert df.schedule_date_raw.eq("27/02/2018").all()
     assert len(df) == 80 and df.reserved_woman.sum() == 44
@@ -163,7 +165,9 @@ def test_majalgaon():
 
 
 def test_majalgaon_2017():
-    df = pd.read_parquet(RELEASE / "2017/gp_ward_reservations.parquet")
+    df = pd.read_parquet(RELEASE / "2017/gp_ward_reservations.parquet").query(
+        "district == 'Beed'"
+    )
     assert len(df) == 674
     assert not df.duplicated(["source_page", "source_table_row"]).any()
     assert (df.original_page == df.source_page + 1).all()

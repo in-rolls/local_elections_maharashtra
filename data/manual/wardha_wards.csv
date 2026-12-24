@@ -1,0 +1,662 @@
+year,block,election_type,original_page,source_table_row,gp_number,gram_panchayat,office,ward,category,women,vacancy_explicit
+2015,Hinganghat,general,2,1,1,आजंती,gp_ward,1,ST,1,0
+2015,Hinganghat,general,2,2,1,आजंती,gp_ward,1,BCC,0,0
+2015,Hinganghat,general,2,3,1,आजंती,gp_ward,1,ST,0,0
+2015,Hinganghat,general,2,4,1,आजंती,gp_ward,2,GEN,0,0
+2015,Hinganghat,general,2,5,1,आजंती,gp_ward,2,BCC,1,0
+2015,Hinganghat,general,2,6,1,आजंती,gp_ward,3,SC,1,0
+2015,Hinganghat,general,2,7,1,आजंती,gp_ward,3,BCC,1,0
+2015,Hinganghat,general,2,8,1,आजंती,gp_ward,3,GEN,1,0
+2015,Hinganghat,general,2,9,1,आजंती,gp_ward,4,SC,0,0
+2015,Hinganghat,general,2,10,1,आजंती,gp_ward,4,GEN,0,0
+2015,Hinganghat,general,2,11,1,आजंती,gp_ward,4,ST,1,0
+2015,Hinganghat,general,2,12,2,वणी,gp_ward,1,BCC,0,0
+2015,Hinganghat,general,2,13,2,वणी,gp_ward,1,GEN,0,0
+2015,Hinganghat,general,2,14,2,वणी,gp_ward,1,GEN,1,0
+2015,Hinganghat,general,2,15,2,वणी,gp_ward,2,GEN,0,0
+2015,Hinganghat,general,2,16,2,वणी,gp_ward,2,SC,1,0
+2015,Hinganghat,general,2,17,2,वणी,gp_ward,2,BCC,1,0
+2015,Hinganghat,general,2,18,2,वणी,gp_ward,3,GEN,0,0
+2015,Hinganghat,general,2,19,2,वणी,gp_ward,3,ST,1,0
+2015,Hinganghat,general,2,20,2,वणी,gp_ward,3,GEN,1,0
+2015,Hinganghat,general,2,21,3,सिरुड,gp_ward,1,GEN,0,0
+2015,Hinganghat,general,2,22,3,सिरुड,gp_ward,1,ST,1,0
+2015,Hinganghat,general,2,23,3,सिरुड,gp_ward,1,BCC,1,0
+2015,Hinganghat,general,2,24,3,सिरुड,gp_ward,2,BCC,0,0
+2015,Hinganghat,general,2,25,3,सिरुड,gp_ward,2,GEN,0,0
+2015,Hinganghat,general,2,26,3,सिरुड,gp_ward,2,SC,1,0
+2015,Hinganghat,general,2,27,3,सिरुड,gp_ward,3,GEN,0,0
+2015,Hinganghat,general,2,28,3,सिरुड,gp_ward,3,GEN,1,0
+2015,Hinganghat,general,2,29,3,सिरुड,gp_ward,3,GEN,1,0
+2015,Hinganghat,general,3,1,4,गोजरी (शे.),gp_ward,1,GEN,0,0
+2015,Hinganghat,general,3,2,4,गोजरी (शे.),gp_ward,1,BCC,1,0
+2015,Hinganghat,general,3,3,4,गोजरी (शे.),gp_ward,1,GEN,1,0
+2015,Hinganghat,general,3,4,4,गोजरी (शे.),gp_ward,2,SC,1,0
+2015,Hinganghat,general,3,5,4,गोजरी (शे.),gp_ward,2,ST,1,0
+2015,Hinganghat,general,3,6,4,गोजरी (शे.),gp_ward,2,GEN,0,0
+2015,Hinganghat,general,3,7,4,गोजरी (शे.),gp_ward,3,SC,0,0
+2015,Hinganghat,general,3,8,4,गोजरी (शे.),gp_ward,3,BCC,0,0
+2015,Hinganghat,general,3,9,4,गोजरी (शे.),gp_ward,3,GEN,1,0
+2015,Hinganghat,general,3,10,5,कापसी,gp_ward,1,BCC,1,1
+2015,Hinganghat,general,3,11,5,कापसी,gp_ward,1,GEN,0,0
+2015,Hinganghat,general,3,12,5,कापसी,gp_ward,2,BCC,0,0
+2015,Hinganghat,general,3,13,5,कापसी,gp_ward,2,GEN,1,0
+2015,Hinganghat,general,3,14,5,कापसी,gp_ward,3,SC,0,1
+2015,Hinganghat,general,3,15,5,कापसी,gp_ward,3,SC,1,1
+2015,Hinganghat,general,3,16,5,कापसी,gp_ward,3,GEN,1,0
+2015,Hinganghat,by,3,17,6,सेलू (मुरपाड),gp_ward,2,GEN,0,0
+2015,Hinganghat,by,3,18,7,कानगांव,gp_ward,2,ST,1,0
+2015,Hinganghat,by,3,19,8,दोंदुडा,gp_ward,1,ST,1,0
+2015,Hinganghat,by,3,20,9,पोटी,gp_ward,2,GEN,0,0
+2015,Hinganghat,by,3,21,9,पोटी,gp_ward,2,GEN,1,0
+2015,Hinganghat,by,3,22,9,पोटी,gp_ward,2,BCC,1,0
+2015,Hinganghat,by,3,23,10,हिवरा,gp_ward,2,ST,1,1
+2015,Hinganghat,by,3,24,11,सावंगी (हेटी),gp_ward,3,GEN,1,0
+2015,Samudrapur,general,3,25,12,गिरड,gp_ward,1,SC,0,0
+2015,Samudrapur,general,3,26,12,गिरड,gp_ward,1,BCC,1,0
+2015,Samudrapur,general,3,27,12,गिरड,gp_ward,1,GEN,1,0
+2015,Samudrapur,general,3,28,12,गिरड,gp_ward,2,GEN,0,0
+2015,Samudrapur,general,3,29,12,गिरड,gp_ward,2,ST,1,0
+2015,Samudrapur,general,3,30,12,गिरड,gp_ward,2,GEN,1,0
+2015,Samudrapur,general,3,31,12,गिरड,gp_ward,3,ST,0,0
+2017,Hinganghat,general,4,1,1,आर्वी (छोटी),gp_head,,SC,1,0
+2017,Hinganghat,general,4,2,1,आर्वी (छोटी),gp_ward,1,BCC,0,0
+2017,Hinganghat,general,4,3,1,आर्वी (छोटी),gp_ward,1,GEN,1,0
+2017,Hinganghat,general,4,4,1,आर्वी (छोटी),gp_ward,1,GEN,0,0
+2017,Hinganghat,general,4,5,1,आर्वी (छोटी),gp_ward,2,ST,0,0
+2017,Hinganghat,general,4,6,1,आर्वी (छोटी),gp_ward,2,BCC,1,0
+2017,Hinganghat,general,4,7,1,आर्वी (छोटी),gp_ward,2,GEN,1,0
+2017,Hinganghat,general,4,8,1,आर्वी (छोटी),gp_ward,3,SC,1,0
+2017,Hinganghat,general,4,9,1,आर्वी (छोटी),gp_ward,3,GEN,1,0
+2017,Hinganghat,general,4,10,1,आर्वी (छोटी),gp_ward,3,GEN,0,0
+2017,Hinganghat,general,4,11,2,आजनगांव,gp_head,,BCC,0,0
+2017,Hinganghat,general,4,12,2,आजनगांव,gp_ward,1,BCC,0,0
+2017,Hinganghat,general,4,13,2,आजनगांव,gp_ward,1,SC,1,0
+2017,Hinganghat,general,4,14,2,आजनगांव,gp_ward,1,GEN,0,0
+2017,Hinganghat,general,4,15,2,आजनगांव,gp_ward,2,ST,1,0
+2017,Hinganghat,general,4,16,2,आजनगांव,gp_ward,2,GEN,1,0
+2017,Hinganghat,general,4,17,2,आजनगांव,gp_ward,3,BCC,1,0
+2017,Hinganghat,general,4,18,2,आजनगांव,gp_ward,3,GEN,0,0
+2017,Hinganghat,general,5,1,3,दाभा,gp_head,,GEN,0,0
+2017,Hinganghat,general,5,2,3,दाभा,gp_ward,1,BCC,1,0
+2017,Hinganghat,general,5,3,3,दाभा,gp_ward,1,GEN,1,0
+2017,Hinganghat,general,5,4,3,दाभा,gp_ward,1,GEN,0,0
+2017,Hinganghat,general,5,5,3,दाभा,gp_ward,2,BCC,0,0
+2017,Hinganghat,general,5,6,3,दाभा,gp_ward,2,GEN,1,0
+2017,Hinganghat,general,5,7,3,दाभा,gp_ward,3,ST,0,0
+2017,Hinganghat,general,5,8,3,दाभा,gp_ward,3,GEN,1,0
+2017,Hinganghat,general,5,9,4,धानोरा,gp_head,,SC,1,0
+2017,Hinganghat,general,5,10,4,धानोरा,gp_ward,1,BCC,0,0
+2017,Hinganghat,general,5,11,4,धानोरा,gp_ward,1,GEN,1,0
+2017,Hinganghat,general,5,12,4,धानोरा,gp_ward,1,GEN,1,0
+2017,Hinganghat,general,5,13,4,धानोरा,gp_ward,2,BCC,1,0
+2017,Hinganghat,general,5,14,4,धानोरा,gp_ward,2,GEN,0,0
+2017,Hinganghat,general,5,15,4,धानोरा,gp_ward,3,ST,0,0
+2017,Hinganghat,general,5,16,4,धानोरा,gp_ward,3,SC,1,0
+2017,Hinganghat,general,5,17,5,कानगांव,gp_head,,GEN,0,0
+2017,Hinganghat,general,5,18,5,कानगांव,gp_ward,1,ST,0,0
+2017,Hinganghat,general,5,19,5,कानगांव,gp_ward,1,GEN,1,0
+2017,Hinganghat,general,5,20,5,कानगांव,gp_ward,1,GEN,0,0
+2017,Hinganghat,general,5,21,5,कानगांव,gp_ward,2,BCC,0,0
+2017,Hinganghat,general,5,22,5,कानगांव,gp_ward,2,SC,1,0
+2017,Hinganghat,general,5,23,5,कानगांव,gp_ward,2,GEN,1,0
+2017,Hinganghat,general,5,24,5,कानगांव,gp_ward,3,BCC,1,0
+2017,Hinganghat,general,5,25,5,कानगांव,gp_ward,3,GEN,1,0
+2017,Hinganghat,general,5,26,5,कानगांव,gp_ward,3,GEN,0,0
+2017,Hinganghat,general,5,27,6,मनसावळी,gp_head,,BCC,0,0
+2017,Hinganghat,general,5,28,6,मनसावळी,gp_ward,1,SC,0,0
+2017,Hinganghat,general,5,29,6,मनसावळी,gp_ward,1,GEN,1,0
+2017,Hinganghat,general,5,30,6,मनसावळी,gp_ward,1,GEN,1,0
+2017,Hinganghat,general,5,31,6,मनसावळी,gp_ward,2,BCC,0,0
+2017,Hinganghat,general,5,32,6,मनसावळी,gp_ward,2,SC,1,0
+2017,Hinganghat,general,5,33,6,मनसावळी,gp_ward,3,BCC,1,0
+2017,Hinganghat,general,5,34,6,मनसावळी,gp_ward,3,GEN,0,0
+2017,Hinganghat,general,6,1,7,नांदगाव (का),gp_head,,GEN,0,0
+2017,Hinganghat,general,6,2,7,नांदगाव (का),gp_ward,1,BCC,1,0
+2017,Hinganghat,general,6,3,7,नांदगाव (का),gp_ward,1,,,0
+2017,Hinganghat,general,6,4,7,नांदगाव (का),gp_ward,1,GEN,0,0
+2017,Hinganghat,general,6,5,7,नांदगाव (का),gp_ward,2,BCC,0,0
+2017,Hinganghat,general,6,6,7,नांदगाव (का),gp_ward,2,ST,1,0
+2017,Hinganghat,general,6,7,7,नांदगाव (का),gp_ward,3,ST,0,0
+2017,Hinganghat,general,6,8,7,नांदगाव (का),gp_ward,3,SC,1,0
+2017,Hinganghat,general,6,9,8,पारडी,gp_head,,BCC,0,0
+2017,Hinganghat,general,6,10,8,पारडी,gp_ward,1,SC,1,0
+2017,Hinganghat,general,6,11,8,पारडी,gp_ward,1,ST,1,0
+2017,Hinganghat,general,6,12,8,पारडी,gp_ward,1,GEN,0,0
+2017,Hinganghat,general,6,13,8,पारडी,gp_ward,2,SC,0,0
+2017,Hinganghat,general,6,14,8,पारडी,gp_ward,2,BCC,1,0
+2017,Hinganghat,general,6,15,8,पारडी,gp_ward,3,BCC,0,0
+2017,Hinganghat,general,6,16,8,पारडी,gp_ward,3,GEN,1,0
+2017,Hinganghat,general,6,17,9,पोटी,gp_head,,GEN,1,0
+2017,Hinganghat,general,6,18,9,पोटी,gp_ward,1,BCC,1,0
+2017,Hinganghat,general,6,19,9,पोटी,gp_ward,1,GEN,1,0
+2017,Hinganghat,general,6,20,9,पोटी,gp_ward,1,GEN,0,0
+2017,Hinganghat,general,6,21,9,पोटी,gp_ward,2,BCC,0,0
+2017,Hinganghat,general,6,22,9,पोटी,gp_ward,2,GEN,1,0
+2017,Hinganghat,general,6,23,9,पोटी,gp_ward,3,GEN,1,0
+2017,Hinganghat,general,6,24,9,पोटी,gp_ward,3,GEN,0,0
+2017,Hinganghat,general,6,25,10,सावंगी हेटी,gp_head,,BCC,1,0
+2017,Hinganghat,general,6,26,10,सावंगी हेटी,gp_ward,1,BCC,0,0
+2017,Hinganghat,general,6,27,10,सावंगी हेटी,gp_ward,1,ST,1,0
+2017,Hinganghat,general,6,28,10,सावंगी हेटी,gp_ward,1,GEN,1,0
+2017,Hinganghat,general,6,29,10,सावंगी हेटी,gp_ward,2,SC,0,0
+2017,Hinganghat,general,6,30,10,सावंगी हेटी,gp_ward,2,BCC,1,0
+2017,Hinganghat,general,6,31,10,सावंगी हेटी,gp_ward,3,GEN,1,0
+2017,Hinganghat,general,6,32,10,सावंगी हेटी,gp_ward,3,GEN,0,0
+2017,Hinganghat,general,7,1,11,सेलू (मु.),gp_head,,GEN,0,0
+2017,Hinganghat,general,7,2,11,सेलू (मु.),gp_ward,1,ST,0,0
+2017,Hinganghat,general,7,3,11,सेलू (मु.),gp_ward,1,SC,1,0
+2017,Hinganghat,general,7,4,11,सेलू (मु.),gp_ward,1,BCC,1,0
+2017,Hinganghat,general,7,5,11,सेलू (मु.),gp_ward,2,SC,0,0
+2017,Hinganghat,general,7,6,11,सेलू (मु.),gp_ward,2,GEN,1,0
+2017,Hinganghat,general,7,7,11,सेलू (मु.),gp_ward,3,BCC,0,0
+2017,Hinganghat,general,7,8,11,सेलू (मु.),gp_ward,3,GEN,1,0
+2017,Hinganghat,general,7,9,12,येरणगांव,gp_head,,SC,1,0
+2017,Hinganghat,general,7,10,12,येरणगांव,gp_ward,1,BCC,1,0
+2017,Hinganghat,general,7,11,12,येरणगांव,gp_ward,1,GEN,1,0
+2017,Hinganghat,general,7,12,12,येरणगांव,gp_ward,1,GEN,0,0
+2017,Hinganghat,general,7,13,12,येरणगांव,gp_ward,2,BCC,0,0
+2017,Hinganghat,general,7,14,12,येरणगांव,gp_ward,2,SC,1,0
+2017,Hinganghat,general,7,15,12,येरणगांव,gp_ward,3,ST,0,0
+2017,Hinganghat,general,7,16,12,येरणगांव,gp_ward,3,GEN,1,0
+2018,Hinganghat,general,8,1,1,धामणगांव,gp_head,,GEN,1,0
+2018,Hinganghat,general,8,2,1,धामणगांव,gp_ward,1,ST,0,0
+2018,Hinganghat,general,8,3,1,धामणगांव,gp_ward,1,BCC,1,0
+2018,Hinganghat,general,8,4,1,धामणगांव,gp_ward,2,BCC,0,0
+2018,Hinganghat,general,8,5,1,धामणगांव,gp_ward,2,GEN,1,0
+2018,Hinganghat,general,8,6,1,धामणगांव,gp_ward,3,GEN,1,0
+2018,Hinganghat,general,8,7,1,धामणगांव,gp_ward,3,GEN,1,0
+2018,Hinganghat,general,8,8,1,धामणगांव,gp_ward,3,GEN,0,0
+2018,Hinganghat,general,8,9,2,शेगांव (कुंड),gp_head,,SC,0,0
+2018,Hinganghat,general,8,10,2,शेगांव (कुंड),gp_ward,1,BCC,0,0
+2018,Hinganghat,general,8,11,2,शेगांव (कुंड),gp_ward,1,GEN,1,0
+2018,Hinganghat,general,8,12,2,शेगांव (कुंड),gp_ward,2,SC,0,0
+2018,Hinganghat,general,8,13,2,शेगांव (कुंड),gp_ward,2,GEN,1,0
+2018,Hinganghat,general,8,14,2,शेगांव (कुंड),gp_ward,3,ST,0,0
+2018,Hinganghat,general,8,15,2,शेगांव (कुंड),gp_ward,3,BCC,1,0
+2018,Hinganghat,general,8,16,2,शेगांव (कुंड),gp_ward,3,GEN,1,0
+2018,Hinganghat,general,9,1,3,उमरी,gp_head,,BCC,1,0
+2018,Hinganghat,general,9,2,3,उमरी,gp_ward,1,BCC,0,0
+2018,Hinganghat,general,9,3,3,उमरी,gp_ward,1,BCC,1,0
+2018,Hinganghat,general,9,4,3,उमरी,gp_ward,2,ST,0,0
+2018,Hinganghat,general,9,5,3,उमरी,gp_ward,2,GEN,1,0
+2018,Hinganghat,general,9,6,3,उमरी,gp_ward,3,SC,1,0
+2018,Hinganghat,general,9,7,3,उमरी,gp_ward,3,GEN,1,0
+2018,Hinganghat,general,9,8,3,उमरी,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,10,1,1,कोसुली मो.,gp_head,,GEN,0,0
+2019,Hinganghat,general,10,2,1,कोसुली मो.,gp_ward,1,BCC,1,0
+2019,Hinganghat,general,10,3,1,कोसुली मो.,gp_ward,1,GEN,0,0
+2019,Hinganghat,general,10,4,1,कोसुली मो.,gp_ward,2,ST,0,0
+2019,Hinganghat,general,10,5,1,कोसुली मो.,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,10,6,1,कोसुली मो.,gp_ward,3,BCC,0,0
+2019,Hinganghat,general,10,7,1,कोसुली मो.,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,10,8,1,कोसुली मो.,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,10,9,2,वरुड,gp_head,,GEN,1,0
+2019,Hinganghat,general,10,10,2,वरुड,gp_ward,1,GEN,0,0
+2019,Hinganghat,general,10,11,2,वरुड,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,10,12,2,वरुड,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,10,13,2,वरुड,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,10,14,2,वरुड,gp_ward,3,ST,0,0
+2019,Hinganghat,general,10,15,2,वरुड,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,10,16,2,वरुड,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,11,1,3,कुटकी,gp_head,,BCC,1,0
+2019,Hinganghat,general,11,2,3,कुटकी,gp_ward,1,SC,0,0
+2019,Hinganghat,general,11,3,3,कुटकी,gp_ward,1,ST,0,0
+2019,Hinganghat,general,11,4,3,कुटकी,gp_ward,1,BCC,1,0
+2019,Hinganghat,general,11,5,3,कुटकी,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,11,6,3,कुटकी,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,11,7,3,कुटकी,gp_ward,2,ST,1,0
+2019,Hinganghat,general,11,8,3,कुटकी,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,11,9,3,कुटकी,gp_ward,3,ST,1,0
+2019,Hinganghat,general,11,10,3,कुटकी,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,11,11,4,वेणी,gp_head,,GEN,0,0
+2019,Hinganghat,general,11,12,4,वेणी,gp_ward,1,GEN,0,0
+2019,Hinganghat,general,11,13,4,वेणी,gp_ward,1,BCC,1,0
+2019,Hinganghat,general,11,14,4,वेणी,gp_ward,2,ST,0,0
+2019,Hinganghat,general,11,15,4,वेणी,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,11,16,4,वेणी,gp_ward,3,BCC,0,0
+2019,Hinganghat,general,11,17,4,वेणी,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,11,18,4,वेणी,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,11,19,5,जांगोणा,gp_head,,BCC,0,0
+2019,Hinganghat,general,11,20,5,जांगोणा,gp_ward,1,SC,0,0
+2019,Hinganghat,general,11,21,5,जांगोणा,gp_ward,1,ST,0,0
+2019,Hinganghat,general,11,22,5,जांगोणा,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,11,23,5,जांगोणा,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,11,24,5,जांगोणा,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,11,25,5,जांगोणा,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,11,26,5,जांगोणा,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,11,27,5,जांगोणा,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,11,28,5,जांगोणा,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,12,1,6,सावली (वाघ),gp_head,,GEN,1,0
+2019,Hinganghat,general,12,2,6,सावली (वाघ),gp_ward,1,BCC,1,0
+2019,Hinganghat,general,12,3,6,सावली (वाघ),gp_ward,1,GEN,1,0
+2019,Hinganghat,general,12,4,6,सावली (वाघ),gp_ward,1,GEN,0,0
+2019,Hinganghat,general,12,5,6,सावली (वाघ),gp_ward,2,ST,0,0
+2019,Hinganghat,general,12,6,6,सावली (वाघ),gp_ward,2,GEN,1,0
+2019,Hinganghat,general,12,7,6,सावली (वाघ),gp_ward,3,BCC,0,0
+2019,Hinganghat,general,12,8,6,सावली (वाघ),gp_ward,3,SC,1,0
+2019,Hinganghat,general,12,9,6,सावली (वाघ),gp_ward,3,GEN,0,0
+2019,Hinganghat,general,12,10,6,सावली (वाघ),gp_ward,4,BCC,0,0
+2019,Hinganghat,general,12,11,6,सावली (वाघ),gp_ward,4,GEN,1,0
+2019,Hinganghat,general,12,12,6,सावली (वाघ),gp_ward,4,GEN,1,0
+2019,Hinganghat,general,12,13,7,कोल्ही,gp_head,,GEN,0,0
+2019,Hinganghat,general,12,14,7,कोल्ही,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,12,15,7,कोल्ही,gp_ward,1,GEN,0,0
+2019,Hinganghat,general,12,16,7,कोल्ही,gp_ward,2,BCC,1,0
+2019,Hinganghat,general,12,17,7,कोल्ही,gp_ward,2,GEN,0,0
+2019,Hinganghat,general,12,18,7,कोल्ही,gp_ward,3,BCC,0,0
+2019,Hinganghat,general,12,19,7,कोल्ही,gp_ward,3,ST,1,0
+2019,Hinganghat,general,12,20,7,कोल्ही,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,12,21,8,चिंचोली,gp_head,,GEN,0,0
+2019,Hinganghat,general,12,22,8,चिंचोली,gp_ward,1,BCC,0,0
+2019,Hinganghat,general,12,23,8,चिंचोली,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,12,24,8,चिंचोली,gp_ward,2,SC,0,0
+2019,Hinganghat,general,12,25,8,चिंचोली,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,12,26,8,चिंचोली,gp_ward,3,ST,1,0
+2019,Hinganghat,general,12,27,8,चिंचोली,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,12,28,8,चिंचोली,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,13,1,9,डवलापूर,gp_head,,BCC,0,0
+2019,Hinganghat,general,13,2,9,डवलापूर,gp_ward,1,ST,1,0
+2019,Hinganghat,general,13,3,9,डवलापूर,gp_ward,1,GEN,0,0
+2019,Hinganghat,general,13,4,9,डवलापूर,gp_ward,2,ST,0,0
+2019,Hinganghat,general,13,5,9,डवलापूर,gp_ward,2,BCC,1,0
+2019,Hinganghat,general,13,6,9,डवलापूर,gp_ward,3,BCC,0,0
+2019,Hinganghat,general,13,7,9,डवलापूर,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,13,8,9,डवलापूर,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,13,9,10,बुरकोनी,gp_head,,GEN,0,0
+2019,Hinganghat,general,13,10,10,बुरकोनी,gp_ward,1,ST,0,0
+2019,Hinganghat,general,13,11,10,बुरकोनी,gp_ward,1,SC,1,0
+2019,Hinganghat,general,13,12,10,बुरकोनी,gp_ward,2,BCC,1,0
+2019,Hinganghat,general,13,13,10,बुरकोनी,gp_ward,2,GEN,0,0
+2019,Hinganghat,general,13,14,10,बुरकोनी,gp_ward,3,BCC,0,0
+2019,Hinganghat,general,13,15,10,बुरकोनी,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,13,16,10,बुरकोनी,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,13,17,11,सातेफळ,gp_head,,ST,0,0
+2019,Hinganghat,general,13,18,11,सातेफळ,gp_ward,1,GEN,0,0
+2019,Hinganghat,general,13,19,11,सातेफळ,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,13,20,11,सातेफळ,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,13,21,11,सातेफळ,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,13,22,11,सातेफळ,gp_ward,2,ST,1,0
+2019,Hinganghat,general,13,23,11,सातेफळ,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,13,24,11,सातेफळ,gp_ward,3,SC,0,0
+2019,Hinganghat,general,13,25,11,सातेफळ,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,13,26,11,सातेफळ,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,14,1,12,इंझाळा,gp_head,,GEN,1,0
+2019,Hinganghat,general,14,2,12,इंझाळा,gp_ward,1,BCC,0,0
+2019,Hinganghat,general,14,3,12,इंझाळा,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,14,4,12,इंझाळा,gp_ward,2,BCC,1,0
+2019,Hinganghat,general,14,5,12,इंझाळा,gp_ward,2,GEN,0,0
+2019,Hinganghat,general,14,6,12,इंझाळा,gp_ward,3,ST,0,0
+2019,Hinganghat,general,14,7,12,इंझाळा,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,14,8,12,इंझाळा,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,14,9,13,जामणी,gp_head,,BCC,0,0
+2019,Hinganghat,general,14,10,13,जामणी,gp_ward,1,ST,0,0
+2019,Hinganghat,general,14,11,13,जामणी,gp_ward,1,SC,1,0
+2019,Hinganghat,general,14,12,13,जामणी,gp_ward,2,BCC,1,0
+2019,Hinganghat,general,14,13,13,जामणी,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,14,14,13,जामणी,gp_ward,3,SC,0,0
+2019,Hinganghat,general,14,15,13,जामणी,gp_ward,3,BCC,0,0
+2019,Hinganghat,general,14,16,13,जामणी,gp_ward,3,ST,1,0
+2019,Hinganghat,general,14,17,14,आजंसरा,gp_head,,GEN,0,0
+2019,Hinganghat,general,14,18,14,आजंसरा,gp_ward,1,BCC,0,0
+2019,Hinganghat,general,14,19,14,आजंसरा,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,14,20,14,आजंसरा,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,14,21,14,आजंसरा,gp_ward,2,BCC,1,0
+2019,Hinganghat,general,14,22,14,आजंसरा,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,14,23,14,आजंसरा,gp_ward,2,GEN,0,0
+2019,Hinganghat,general,14,24,14,आजंसरा,gp_ward,3,SC,0,0
+2019,Hinganghat,general,14,25,14,आजंसरा,gp_ward,3,ST,0,0
+2019,Hinganghat,general,14,26,14,आजंसरा,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,15,1,15,वेळा,gp_head,,BCC,1,0
+2019,Hinganghat,general,15,2,15,वेळा,gp_ward,1,ST,0,0
+2019,Hinganghat,general,15,3,15,वेळा,gp_ward,1,BCC,1,0
+2019,Hinganghat,general,15,4,15,वेळा,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,15,5,15,वेळा,gp_ward,2,SC,0,0
+2019,Hinganghat,general,15,6,15,वेळा,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,15,7,15,वेळा,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,15,8,15,वेळा,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,15,9,15,वेळा,gp_ward,3,SC,1,0
+2019,Hinganghat,general,15,10,15,वेळा,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,15,11,16,सास्ताबाद,gp_head,,SC,1,0
+2019,Hinganghat,general,15,12,16,सास्ताबाद,gp_ward,1,BCC,0,0
+2019,Hinganghat,general,15,13,16,सास्ताबाद,gp_ward,1,SC,1,0
+2019,Hinganghat,general,15,14,16,सास्ताबाद,gp_ward,2,ST,1,0
+2019,Hinganghat,general,15,15,16,सास्ताबाद,gp_ward,2,SC,0,0
+2019,Hinganghat,general,15,16,16,सास्ताबाद,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,15,17,16,सास्ताबाद,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,15,18,16,सास्ताबाद,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,15,19,17,भिवापूर,gp_head,,GEN,1,0
+2019,Hinganghat,general,15,20,17,भिवापूर,gp_ward,1,BCC,0,0
+2019,Hinganghat,general,15,21,17,भिवापूर,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,15,22,17,भिवापूर,gp_ward,2,ST,0,0
+2019,Hinganghat,general,15,23,17,भिवापूर,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,15,24,17,भिवापूर,gp_ward,3,ST,1,0
+2019,Hinganghat,general,15,25,17,भिवापूर,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,15,26,17,भिवापूर,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,16,1,18,लाडकी,gp_head,,GEN,0,0
+2019,Hinganghat,general,16,2,18,लाडकी,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,16,3,18,लाडकी,gp_ward,1,GEN,0,0
+2019,Hinganghat,general,16,4,18,लाडकी,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,16,5,18,लाडकी,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,16,6,18,लाडकी,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,16,7,18,लाडकी,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,16,8,18,लाडकी,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,16,9,19,वाघोली,gp_head,,GEN,0,0
+2019,Hinganghat,general,16,10,19,वाघोली,gp_ward,1,SC,0,0
+2019,Hinganghat,general,16,11,19,वाघोली,gp_ward,1,BCC,1,0
+2019,Hinganghat,general,16,12,19,वाघोली,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,16,13,19,वाघोली,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,16,14,19,वाघोली,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,16,15,19,वाघोली,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,16,16,19,वाघोली,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,16,17,19,वाघोली,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,16,18,19,वाघोली,gp_ward,4,BCC,1,0
+2019,Hinganghat,general,16,19,19,वाघोली,gp_ward,4,GEN,1,0
+2019,Hinganghat,general,16,20,19,वाघोली,gp_ward,4,GEN,0,0
+2019,Hinganghat,general,16,21,20,कान्होली,gp_head,,SC,0,0
+2019,Hinganghat,general,16,22,20,कान्होली,gp_ward,1,BCC,0,0
+2019,Hinganghat,general,16,23,20,कान्होली,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,16,24,20,कान्होली,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,16,25,20,कान्होली,gp_ward,2,GEN,0,0
+2019,Hinganghat,general,16,26,20,कान्होली,gp_ward,3,SC,0,0
+2019,Hinganghat,general,16,27,20,कान्होली,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,16,28,20,कान्होली,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,17,1,21,टाकळी,gp_head,,BCC,0,0
+2019,Hinganghat,general,17,2,21,टाकळी,gp_ward,1,ST,0,0
+2019,Hinganghat,general,17,3,21,टाकळी,gp_ward,1,BCC,1,0
+2019,Hinganghat,general,17,4,21,टाकळी,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,17,5,21,टाकळी,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,17,6,21,टाकळी,gp_ward,3,SC,1,0
+2019,Hinganghat,general,17,7,21,टाकळी,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,17,8,21,टाकळी,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,17,9,22,खानगांव,gp_head,,GEN,1,0
+2019,Hinganghat,general,17,10,22,खानगांव,gp_ward,1,ST,0,0
+2019,Hinganghat,general,17,11,22,खानगांव,gp_ward,1,SC,1,0
+2019,Hinganghat,general,17,12,22,खानगांव,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,17,13,22,खानगांव,gp_ward,2,BCC,1,0
+2019,Hinganghat,general,17,14,22,खानगांव,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,17,15,22,खानगांव,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,17,16,22,खानगांव,gp_ward,3,BCC,0,0
+2019,Hinganghat,general,17,17,22,खानगांव,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,17,18,23,पिंपळगांव (मा),gp_head,,GEN,0,0
+2019,Hinganghat,general,17,19,23,पिंपळगांव (मा),gp_ward,1,BCC,0,0
+2019,Hinganghat,general,17,20,23,पिंपळगांव (मा),gp_ward,1,ST,1,0
+2019,Hinganghat,general,17,21,23,पिंपळगांव (मा),gp_ward,1,GEN,1,0
+2019,Hinganghat,general,17,22,23,पिंपळगांव (मा),gp_ward,2,SC,0,0
+2019,Hinganghat,general,17,23,23,पिंपळगांव (मा),gp_ward,2,ST,0,0
+2019,Hinganghat,general,17,24,23,पिंपळगांव (मा),gp_ward,2,BCC,1,0
+2019,Hinganghat,general,17,25,23,पिंपळगांव (मा),gp_ward,3,SC,1,0
+2019,Hinganghat,general,17,26,23,पिंपळगांव (मा),gp_ward,3,GEN,1,0
+2019,Hinganghat,general,17,27,23,पिंपळगांव (मा),gp_ward,3,GEN,0,0
+2019,Hinganghat,general,18,1,24,सिरसगांव,gp_head,,GEN,0,0
+2019,Hinganghat,general,18,2,24,सिरसगांव,gp_ward,1,SC,0,0
+2019,Hinganghat,general,18,3,24,सिरसगांव,gp_ward,1,ST,1,0
+2019,Hinganghat,general,18,4,24,सिरसगांव,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,18,5,24,सिरसगांव,gp_ward,2,BCC,1,0
+2019,Hinganghat,general,18,6,24,सिरसगांव,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,18,7,24,सिरसगांव,gp_ward,2,GEN,0,0
+2019,Hinganghat,general,18,8,24,सिरसगांव,gp_ward,3,ST,0,0
+2019,Hinganghat,general,18,9,24,सिरसगांव,gp_ward,3,BCC,0,0
+2019,Hinganghat,general,18,10,24,सिरसगांव,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,18,11,25,गाडेगांव,gp_head,,BCC,1,0
+2019,Hinganghat,general,18,12,25,गाडेगांव,gp_ward,1,ST,0,0
+2019,Hinganghat,general,18,13,25,गाडेगांव,gp_ward,1,SC,1,0
+2019,Hinganghat,general,18,14,25,गाडेगांव,gp_ward,2,SC,0,0
+2019,Hinganghat,general,18,15,25,गाडेगांव,gp_ward,2,BCC,1,0
+2019,Hinganghat,general,18,16,25,गाडेगांव,gp_ward,3,BCC,0,0
+2019,Hinganghat,general,18,17,25,गाडेगांव,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,18,18,25,गाडेगांव,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,18,19,26,रोहणखेडा,gp_head,,BCC,0,0
+2019,Hinganghat,general,18,20,26,रोहणखेडा,gp_ward,1,SC,0,0
+2019,Hinganghat,general,18,21,26,रोहणखेडा,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,18,22,26,रोहणखेडा,gp_ward,2,ST,0,0
+2019,Hinganghat,general,18,23,26,रोहणखेडा,gp_ward,2,BCC,1,0
+2019,Hinganghat,general,18,24,26,रोहणखेडा,gp_ward,3,BCC,0,0
+2019,Hinganghat,general,18,25,26,रोहणखेडा,gp_ward,3,SC,1,0
+2019,Hinganghat,general,18,26,26,रोहणखेडा,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,19,1,27,मुरपाड,gp_head,,GEN,0,0
+2019,Hinganghat,general,19,2,27,मुरपाड,gp_ward,1,BCC,1,0
+2019,Hinganghat,general,19,3,27,मुरपाड,gp_ward,1,GEN,0,0
+2019,Hinganghat,general,19,4,27,मुरपाड,gp_ward,2,ST,1,0
+2019,Hinganghat,general,19,5,27,मुरपाड,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,19,6,27,मुरपाड,gp_ward,3,SC,0,0
+2019,Hinganghat,general,19,7,27,मुरपाड,gp_ward,3,BCC,0,0
+2019,Hinganghat,general,19,8,27,मुरपाड,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,19,9,28,काजळसरा,gp_head,,GEN,1,0
+2019,Hinganghat,general,19,10,28,काजळसरा,gp_ward,1,ST,0,0
+2019,Hinganghat,general,19,11,28,काजळसरा,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,19,12,28,काजळसरा,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,19,13,28,काजळसरा,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,19,14,28,काजळसरा,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,19,15,28,काजळसरा,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,19,16,28,काजळसरा,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,19,17,29,पोहणा,gp_head,,BCC,0,0
+2019,Hinganghat,general,19,18,29,पोहणा,gp_ward,1,GEN,0,0
+2019,Hinganghat,general,19,19,29,पोहणा,gp_ward,1,BCC,1,0
+2019,Hinganghat,general,19,20,29,पोहणा,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,19,21,29,पोहणा,gp_ward,2,SC,0,0
+2019,Hinganghat,general,19,22,29,पोहणा,gp_ward,2,ST,0,0
+2019,Hinganghat,general,19,23,29,पोहणा,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,19,24,29,पोहणा,gp_ward,3,BCC,0,0
+2019,Hinganghat,general,19,25,29,पोहणा,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,19,26,29,पोहणा,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,20,1,30,कडाजना,gp_head,,ST,1,0
+2019,Hinganghat,general,20,2,30,कडाजना,gp_ward,1,ST,1,0
+2019,Hinganghat,general,20,3,30,कडाजना,gp_ward,1,GEN,0,0
+2019,Hinganghat,general,20,4,30,कडाजना,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,20,5,30,कडाजना,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,20,6,30,कडाजना,gp_ward,3,SC,0,0
+2019,Hinganghat,general,20,7,30,कडाजना,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,20,8,30,कडाजना,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,20,9,31,चिकमोह,gp_head,,SC,0,0
+2019,Hinganghat,general,20,10,31,चिकमोह,gp_ward,1,BCC,0,0
+2019,Hinganghat,general,20,11,31,चिकमोह,gp_ward,1,ST,1,0
+2019,Hinganghat,general,20,12,31,चिकमोह,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,20,13,31,चिकमोह,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,20,14,31,चिकमोह,gp_ward,3,SC,0,0
+2019,Hinganghat,general,20,15,31,चिकमोह,gp_ward,3,ST,0,0
+2019,Hinganghat,general,20,16,31,चिकमोह,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,20,17,32,येणोरा,gp_head,,GEN,0,0
+2019,Hinganghat,general,20,18,32,येणोरा,gp_ward,1,ST,0,0
+2019,Hinganghat,general,20,19,32,येणोरा,gp_ward,1,BCC,1,0
+2019,Hinganghat,general,20,20,32,येणोरा,gp_ward,,GEN,0,0
+2019,Hinganghat,general,20,21,32,येणोरा,gp_ward,,GEN,1,0
+2019,Hinganghat,general,20,22,32,येणोरा,gp_ward,3,BCC,0,0
+2019,Hinganghat,general,20,23,32,येणोरा,gp_ward,3,SC,1,0
+2019,Hinganghat,general,20,24,32,येणोरा,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,21,1,33,वडनेर,gp_head,,GEN,1,0
+2019,Hinganghat,general,21,2,33,वडनेर,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,21,3,33,वडनेर,gp_ward,1,GEN,0,0
+2019,Hinganghat,general,21,4,33,वडनेर,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,21,5,33,वडनेर,gp_ward,2,SC,1,0
+2019,Hinganghat,general,21,6,33,वडनेर,gp_ward,3,SC,1,0
+2019,Hinganghat,general,21,7,33,वडनेर,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,21,8,33,वडनेर,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,21,9,33,वडनेर,gp_ward,4,SC,0,0
+2019,Hinganghat,general,21,10,33,वडनेर,gp_ward,4,BCC,1,0
+2019,Hinganghat,general,21,11,33,वडनेर,gp_ward,4,GEN,1,0
+2019,Hinganghat,general,21,12,33,वडनेर,gp_ward,5,BCC,0,0
+2019,Hinganghat,general,21,13,33,वडनेर,gp_ward,5,ST,1,0
+2019,Hinganghat,general,21,14,33,वडनेर,gp_ward,5,GEN,0,0
+2019,Hinganghat,general,21,15,34,पिपरी,gp_head,,ST,1,0
+2019,Hinganghat,general,21,16,34,पिपरी,gp_ward,1,ST,0,0
+2019,Hinganghat,general,21,17,34,पिपरी,gp_ward,1,BCC,1,0
+2019,Hinganghat,general,21,18,34,पिपरी,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,21,19,34,पिपरी,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,21,20,34,पिपरी,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,21,21,34,पिपरी,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,21,22,34,पिपरी,gp_ward,3,SC,0,0
+2019,Hinganghat,general,21,23,34,पिपरी,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,21,24,34,पिपरी,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,22,1,35,कानगांव,gp_head,,SC,1,0
+2019,Hinganghat,general,22,2,35,कानगांव,gp_ward,1,SC,0,0
+2019,Hinganghat,general,22,3,35,कानगांव,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,22,4,35,कानगांव,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,22,5,35,कानगांव,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,22,6,35,कानगांव,gp_ward,2,SC,1,0
+2019,Hinganghat,general,22,7,35,कानगांव,gp_ward,2,GEN,0,0
+2019,Hinganghat,general,22,8,35,कानगांव,gp_ward,3,ST,0,0
+2019,Hinganghat,general,22,9,35,कानगांव,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,22,10,35,कानगांव,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,22,11,36,धोची,gp_head,,GEN,1,0
+2019,Hinganghat,general,22,12,36,धोची,gp_ward,1,BCC,0,0
+2019,Hinganghat,general,22,13,36,धोची,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,22,14,36,धोची,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,22,15,36,धोची,gp_ward,2,GEN,0,0
+2019,Hinganghat,general,22,16,36,धोची,gp_ward,3,ST,0,0
+2019,Hinganghat,general,22,17,36,धोची,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,22,18,36,धोची,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,22,19,37,डिवरी-पिपरी,gp_head,,BCC,1,0
+2019,Hinganghat,general,22,20,37,डिवरी-पिपरी,gp_ward,1,ST,0,0
+2019,Hinganghat,general,22,21,37,डिवरी-पिपरी,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,22,22,37,डिवरी-पिपरी,gp_ward,2,GEN,0,0
+2019,Hinganghat,general,22,23,37,डिवरी-पिपरी,gp_ward,2,BCC,1,0
+2019,Hinganghat,general,22,24,37,डिवरी-पिपरी,gp_ward,3,BCC,0,0
+2019,Hinganghat,general,22,25,37,डिवरी-पिपरी,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,22,26,37,डिवरी-पिपरी,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,23,1,38,फुकटा,gp_head,,BCC,1,0
+2019,Hinganghat,general,23,2,38,फुकटा,gp_ward,1,ST,0,0
+2019,Hinganghat,general,23,3,38,फुकटा,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,23,4,38,फुकटा,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,23,5,38,फुकटा,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,23,6,38,फुकटा,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,23,7,38,फुकटा,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,23,8,38,फुकटा,gp_ward,3,SC,0,0
+2019,Hinganghat,general,23,9,38,फुकटा,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,23,10,38,फुकटा,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,23,11,39,येरला,gp_head,,ST,1,0
+2019,Hinganghat,general,23,12,39,येरला,gp_ward,1,BCC,0,0
+2019,Hinganghat,general,23,13,39,येरला,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,23,14,39,येरला,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,23,15,39,येरला,gp_ward,2,GEN,0,0
+2019,Hinganghat,general,23,16,39,येरला,gp_ward,3,ST,0,0
+2019,Hinganghat,general,23,17,39,येरला,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,23,18,39,येरला,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,23,19,40,नांदगांव बो.,gp_head,,GEN,1,0
+2019,Hinganghat,general,23,20,40,नांदगांव बो.,gp_ward,1,BCC,1,0
+2019,Hinganghat,general,23,21,40,नांदगांव बो.,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,23,22,40,नांदगांव बो.,gp_ward,1,GEN,0,0
+2019,Hinganghat,general,23,23,40,नांदगांव बो.,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,23,24,40,नांदगांव बो.,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,23,25,40,नांदगांव बो.,gp_ward,3,ST,0,0
+2019,Hinganghat,general,23,26,40,नांदगांव बो.,gp_ward,3,SC,1,0
+2019,Hinganghat,general,23,27,40,नांदगांव बो.,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,23,28,40,नांदगांव बो.,gp_ward,4,SC,0,0
+2019,Hinganghat,general,23,29,40,नांदगांव बो.,gp_ward,4,BCC,1,0
+2019,Hinganghat,general,23,30,40,नांदगांव बो.,gp_ward,4,GEN,0,0
+2019,Hinganghat,general,24,1,41,बोरगाव (दा),gp_head,,BCC,1,0
+2019,Hinganghat,general,24,2,41,बोरगाव (दा),gp_ward,1,ST,1,0
+2019,Hinganghat,general,24,3,41,बोरगाव (दा),gp_ward,1,GEN,0,0
+2019,Hinganghat,general,24,4,41,बोरगाव (दा),gp_ward,2,ST,0,0
+2019,Hinganghat,general,24,5,41,बोरगाव (दा),gp_ward,2,BCC,1,0
+2019,Hinganghat,general,24,6,41,बोरगाव (दा),gp_ward,3,BCC,0,0
+2019,Hinganghat,general,24,7,41,बोरगाव (दा),gp_ward,3,GEN,1,0
+2019,Hinganghat,general,24,8,41,बोरगाव (दा),gp_ward,3,GEN,1,0
+2019,Hinganghat,general,24,9,42,किनगांव,gp_head,,BCC,0,0
+2019,Hinganghat,general,24,10,42,किनगांव,gp_ward,1,GEN,0,0
+2019,Hinganghat,general,24,11,42,किनगांव,gp_ward,1,BCC,1,0
+2019,Hinganghat,general,24,12,42,किनगांव,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,24,13,42,किनगांव,gp_ward,2,SC,1,0
+2019,Hinganghat,general,24,14,42,किनगांव,gp_ward,3,SC,0,0
+2019,Hinganghat,general,24,15,42,किनगांव,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,24,16,42,किनगांव,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,24,17,43,दोंदुडा,gp_head,,GEN,1,0
+2019,Hinganghat,general,24,18,43,दोंदुडा,gp_ward,1,BCC,0,0
+2019,Hinganghat,general,24,19,43,दोंदुडा,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,24,20,43,दोंदुडा,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,24,21,43,दोंदुडा,gp_ward,2,SC,0,0
+2019,Hinganghat,general,24,22,43,दोंदुडा,gp_ward,2,ST,1,0
+2019,Hinganghat,general,24,23,43,दोंदुडा,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,24,24,43,दोंदुडा,gp_ward,3,ST,0,0
+2019,Hinganghat,general,24,25,43,दोंदुडा,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,24,26,43,दोंदुडा,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,25,1,47,हडस्ती,gp_head,,ST,0,0
+2019,Hinganghat,general,25,2,47,हडस्ती,gp_ward,1,BCC,0,0
+2019,Hinganghat,general,25,3,47,हडस्ती,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,25,4,47,हडस्ती,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,25,5,47,हडस्ती,gp_ward,2,GEN,0,0
+2019,Hinganghat,general,25,6,47,हडस्ती,gp_ward,3,ST,1,0
+2019,Hinganghat,general,25,7,47,हडस्ती,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,25,8,47,हडस्ती,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,25,9,48,बोपापूर,gp_head,,GEN,1,0
+2019,Hinganghat,general,25,10,48,बोपापूर,gp_ward,1,ST,0,0
+2019,Hinganghat,general,25,11,48,बोपापूर,gp_ward,1,BCC,1,0
+2019,Hinganghat,general,25,12,48,बोपापूर,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,25,13,48,बोपापूर,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,25,14,48,बोपापूर,gp_ward,3,GEN,0,0
+2019,Hinganghat,general,25,15,48,बोपापूर,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,25,16,48,बोपापूर,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,25,17,49,हिवरा,gp_head,,ST,1,0
+2019,Hinganghat,general,25,18,49,हिवरा,gp_ward,1,BCC,1,0
+2019,Hinganghat,general,25,19,49,हिवरा,gp_ward,1,GEN,0,0
+2019,Hinganghat,general,25,20,49,हिवरा,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,25,21,49,हिवरा,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,25,22,49,हिवरा,gp_ward,3,SC,0,0
+2019,Hinganghat,general,25,23,49,हिवरा,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,25,24,49,हिवरा,gp_ward,3,ST,1,0
+2019,Hinganghat,general,26,1,50,काची,gp_head,,GEN,1,0
+2019,Hinganghat,general,26,2,50,काची,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,26,3,50,काची,gp_ward,1,GEN,0,0
+2019,Hinganghat,general,26,4,50,काची,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,26,5,50,काची,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,26,6,50,काची,gp_ward,3,ST,0,0
+2019,Hinganghat,general,26,7,50,काची,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,26,8,50,काची,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,26,9,51,चानकी,gp_head,,GEN,1,0
+2019,Hinganghat,general,26,10,51,चानकी,gp_ward,1,BCC,1,0
+2019,Hinganghat,general,26,11,51,चानकी,gp_ward,1,GEN,0,0
+2019,Hinganghat,general,26,12,51,चानकी,gp_ward,2,ST,0,0
+2019,Hinganghat,general,26,13,51,चानकी,gp_ward,2,GEN,1,0
+2019,Hinganghat,general,26,14,51,चानकी,gp_ward,3,BCC,0,0
+2019,Hinganghat,general,26,15,51,चानकी,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,26,16,51,चानकी,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,26,17,52,पवनी,gp_head,,BCC,1,0
+2019,Hinganghat,general,26,18,52,पवनी,gp_ward,1,SC,0,0
+2019,Hinganghat,general,26,19,52,पवनी,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,26,20,52,पवनी,gp_ward,2,GEN,0,0
+2019,Hinganghat,general,26,21,52,पवनी,gp_ward,2,BCC,1,0
+2019,Hinganghat,general,26,22,52,पवनी,gp_ward,3,BCC,0,0
+2019,Hinganghat,general,26,23,52,पवनी,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,26,24,52,पवनी,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,26,25,53,घाटसावली,gp_head,,GEN,1,0
+2019,Hinganghat,general,26,26,53,घाटसावली,gp_ward,1,BCC,0,0
+2019,Hinganghat,general,26,27,53,घाटसावली,gp_ward,1,SC,1,0
+2019,Hinganghat,general,26,28,53,घाटसावली,gp_ward,2,SC,0,0
+2019,Hinganghat,general,26,29,53,घाटसावली,gp_ward,2,ST,1,0
+2019,Hinganghat,general,26,30,53,घाटसावली,gp_ward,3,ST,0,0
+2019,Hinganghat,general,26,31,53,घाटसावली,gp_ward,3,BCC,1,0
+2019,Hinganghat,general,26,32,53,घाटसावली,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,27,1,54,अल्लीपुर,gp_head,,GEN,0,0
+2019,Hinganghat,general,27,2,54,अल्लीपुर,gp_ward,1,GEN,0,0
+2019,Hinganghat,general,27,3,54,अल्लीपुर,gp_ward,1,BCC,1,0
+2019,Hinganghat,general,27,4,54,अल्लीपुर,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,27,5,54,अल्लीपुर,gp_ward,2,GEN,0,0
+2019,Hinganghat,general,27,6,54,अल्लीपुर,gp_ward,2,ST,1,0
+2019,Hinganghat,general,27,7,54,अल्लीपुर,gp_ward,3,BCC,0,0
+2019,Hinganghat,general,27,8,54,अल्लीपुर,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,27,9,54,अल्लीपुर,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,27,10,54,अल्लीपुर,gp_ward,4,GEN,0,0
+2019,Hinganghat,general,27,11,54,अल्लीपुर,gp_ward,4,SC,1,0
+2019,Hinganghat,general,27,12,54,अल्लीपुर,gp_ward,4,BCC,1,0
+2019,Hinganghat,general,27,13,54,अल्लीपुर,gp_ward,5,BCC,0,0
+2019,Hinganghat,general,27,14,54,अल्लीपुर,gp_ward,5,GEN,0,0
+2019,Hinganghat,general,27,15,54,अल्लीपुर,gp_ward,5,GEN,0,0
+2019,Hinganghat,general,27,16,54,अल्लीपुर,gp_ward,6,BCC,0,0
+2019,Hinganghat,general,27,17,54,अल्लीपुर,gp_ward,6,GEN,0,0
+2019,Hinganghat,general,27,18,54,अल्लीपुर,gp_ward,6,GEN,1,0
+2019,Hinganghat,general,27,19,55,अलमडोह,gp_head,,BCC,1,0
+2019,Hinganghat,general,27,20,55,अलमडोह,gp_ward,1,BCC,1,0
+2019,Hinganghat,general,27,21,55,अलमडोह,gp_ward,1,GEN,0,0
+2019,Hinganghat,general,27,22,55,अलमडोह,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,27,23,55,अलमडोह,gp_ward,2,ST,1,0
+2019,Hinganghat,general,27,24,55,अलमडोह,gp_ward,3,ST,0,0
+2019,Hinganghat,general,27,25,55,अलमडोह,gp_ward,3,SC,1,0
+2019,Hinganghat,general,27,26,55,अलमडोह,gp_ward,3,GEN,1,0
+2019,Hinganghat,general,28,1,56,कोसुली ल.,gp_head,,BCC,1,0
+2019,Hinganghat,general,28,2,56,कोसुली ल.,gp_ward,1,BCC,1,0
+2019,Hinganghat,general,28,3,56,कोसुली ल.,gp_ward,1,GEN,1,0
+2019,Hinganghat,general,28,4,56,कोसुली ल.,gp_ward,2,ST,0,0
+2019,Hinganghat,general,28,5,56,कोसुली ल.,gp_ward,2,BCC,0,0
+2019,Hinganghat,general,28,6,56,कोसुली ल.,gp_ward,3,SC,0,0
+2019,Hinganghat,general,28,7,56,कोसुली ल.,gp_ward,3,ST,1,0
+2019,Hinganghat,general,28,8,56,कोसुली ल.,gp_ward,3,GEN,1,0

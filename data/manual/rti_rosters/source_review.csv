@@ -7,25 +7,25 @@ sha256,filename,pages,status,evidence
 377069ff0011375837ef8aeae8b1dc816db9ec285e2aae398bffb4dfe127d1ee,Khatav-1.jpg,,alternate,Khatav photo. Check against the corresponding roster before adding any rows.
 37f58bbec46ae78bdc68258da010dde5ad217dedcc1cacd9d87b0fabfcddd79b,"1Loha taluka, Nanded.pdf",66,draft,Loha June 9 draft. Keep separate from the August final notice.
 45df57cdc7b387271022fd7a1eebd0e761d4ed8205adc516b7f9f5cf61ddb805,reservation 2002.pdf,17,used,Hingoli 2002 district schedule. Omitted blurred page 3. Page 8 flagged.
-4625caeb6f726d53a1a5bda69596408892f794b1d006a53de2fa3e28b6085cf5,"Panchayat Samiti Hinganghaat, Wardha.pdf",28,review,Hinganghat response includes ward tables. Verify office from each heading.
+4625caeb6f726d53a1a5bda69596408892f794b1d006a53de2fa3e28b6085cf5,"Panchayat Samiti Hinganghaat, Wardha.pdf",28,used,Wardha ward entries on pages 2–28. Head rows retained only as locators. March 2019 skips council numbers 44–46.
 4ad49abe1643b80ff8d7078bbd33f7f229ada4cb56ef4c8ef1dd39d698f9cfe5,District and Blockwise table.xlsx,,exclude,Block summary template without usable council records.
 4cde4042e99090425f229fcd8c7809482f5ac5030dfed5acdb12f1b70ddc15a4,SARPANCH INFORMATION YASHADA   13.03.2021 (4).xlsx,,used,Gondia March 13 workbook. Council and category columns only.
 4f81eee29ea100b968a23ef0f9e33543c3d143178ccac1efee26c698f38a651d,"Dhule taluka, Dhule District 1995-2025.pdf",4,alternate,Dhule scan reuses images from the roster collection.
 4ff530e750091444faf37b656e930fe9c3090efc3353a2c33a7c8c68c50ac7c6,Book (Priyadarshi Amar_s conflicted copy 2023-03-04).xlsx,,exclude,Summary counts without identified seat observations.
 51321d36e48fb052e8322e97d1b94162c2c2687fce7f0cfaf0a7a7ee2d480ba0,Khatav-5.jpg,,alternate,Khatav photo. Check against the corresponding roster before adding any rows.
-56995e6a411d4783a1b6cde767ee152f0490e635c575f99d2c0b42127aea7674,"Panchayat Samiti Dharur , Beed.pdf",163,review,Dharur scans. Check orientation and handwritten terms before assigning years.
+56995e6a411d4783a1b6cde767ee152f0490e635c575f99d2c0b42127aea7674,"Panchayat Samiti Dharur , Beed.pdf",163,partial,Dharur. Matched 54 register pages to the shorter scan. Page 113 clarifies its page 5. Earlier registers still need extraction.
 74310a5dc838446e78bcca36ca41969986fac11ab775294bbe5dc66f51adb3d9,Seat Reservations-GP Expiry Dates.xlsx,,used,Workbook term fields checked against published reservation rows.
 75fbf6b00868131b6a51419d4c3a89a8e4ebff5e4df9c965a134a931af7bde61,"3Loha taluka, Nanded district.pdf",63,draft,August 1 draft. Page 22 checks Kaudgaon only. Exclude from final seats.
 8795cec60b66c35a900c6adbcbef3fa058fddb1cf5fb6a9b99216771666e0f45,Zp Gazzet year 1997 to 2017.pdf,21,partial,Kolhapur Zilla Parishad 2017 pp. 17–21 released. Earlier notices start at pages 1/6/9/14 with a letter at 13.
-8e3908cde4091ab28e3e419d34637e013b14e8ee37f9420be20555f52b8d9afd,GPs_Buldhana_Maharashtra.pdf,14,review,Buldhana council and term fields. Check overlap with the expiry workbook.
-91ae2c63b7b5359366632e691440d56e477edf84c7a6cc988bd337bb98074bbf,"Dharmabad, Nanded (Grampanchayat).pdf",130,review,Dharmabad notices. Separate dates and remove personal fields.
+8e3908cde4091ab28e3e419d34637e013b14e8ee37f9420be20555f52b8d9afd,GPs_Buldhana_Maharashtra.pdf,14,used,"Buldhana pages 2–14. Council serials, categories and term ends. No election year assigned."
+91ae2c63b7b5359366632e691440d56e477edf84c7a6cc988bd337bb98074bbf,"Dharmabad, Nanded (Grampanchayat).pdf",130,review,Dharmabad notices on pages 2–130. Compare dates with reference numbers before grouping. Pages 114–117 carry conflicting years.
 9d674ef50a4bbda813678969dbde272c8b6e841a3dc0bd506c32adfd756fb674,zp- ps mem. .pdf,7,used,Hingoli 2017 district and block constituencies. Personal fields withheld.
-a5fb1ca01aa407cddb4400cd832416ba2ed47209be1ae2c164753976a88c0b60,Zilha Parishad Buldhana.pdf,39,review,Buldhana response. Check which pages document membership and which identify seats.
+a5fb1ca01aa407cddb4400cd832416ba2ed47209be1ae2c164753976a88c0b60,Zilha Parishad Buldhana.pdf,39,partial,Buldhana 2017 district and block categories on pages 29–39. Pages 38–39 jump from 96 to 113. Earlier notices remain.
 abc149109c991f54690871c412a5598f3c2edf541b18ef5a24bde1b301f5ea13,resrvation 2007.pdf,21,used,Hingoli 2007 district schedule. Division 5 absent.
 b4af4e9f581d3bcc50607346f23d0737f47fe3596531e7248103a930f81e6aae,reservation 2017.pdf,13,used,"Hingoli 2017 district schedule. Compare numbers 13, 14 and 34 before linking."
-bcc73932942ca03c978e5e5cc4df6c9590587695c7503646189fe5e4ec0af53d,GPs_Maharashtra.pdf,99,review,Multiple RTI replies including Sangameshwar. Filename does not establish statewide coverage.
+bcc73932942ca03c978e5e5cc4df6c9590587695c7503646189fe5e4ec0af53d,GPs_Maharashtra.pdf,99,review,Mixed replies. Sangameshwar pages 3–7 and Hinganghat pages 9–10 include rosters. Pages 56–99 include Shirur Kasar notices in Beed district.
 ca5ba272b5b0e67d412394ec70aeaf3d44f1bc72dc85da19411054dfd7c827e3,Khatav-3.jpg,,alternate,Khatav photo. Check against the corresponding roster before adding any rows.
-cf36ebadb8b285f4287bcc4f420365e1024669375efdd2fa16a14540db570be1,New Doc 2019-07-17.pdf,20,review,Ratnagiri district returns. Notices for 1997/2002/2007/2012/2017 start at pages 1/4/10/14/17. Withhold addresses.
+cf36ebadb8b285f4287bcc4f420365e1024669375efdd2fa16a14540db570be1,New Doc 2019-07-17.pdf,20,used,Ratnagiri district divisions in five notices starting on pages 1/4/10/14/17. Three names unread.
 d093b9c7449c4997ddf53ed07762fa52230322c517e169da52fa27a0a8303d96,Khatav-4.jpg,,alternate,Khatav photo. Check against the corresponding roster before adding any rows.
 d4bdee963aa785ce027b3ae0e990f2ffed5d4d2a9f8c3b17c12530bf77b9c9ff,GazetteSearch.pdf,13,used,Thane Gazette 62. Redacted district and block reservation receipt.
 da0b39b2c7215b9c375eaccb77d53a3270db1485b7b6243e61046c9f92ebc7dd,"2Loha taluka, Nanded district.pdf",33,draft,Loha February 25 draft. Exclude from the final notice.
@@ -35,6 +35,6 @@ de30f408b45de15a8d2d02d0cd7a8ca8b807c94cec3b8ea2ba5d31453af9feda,resrvation 2012
 e23b93fac6ce1e69fb2692ee3f7da184cffaa2e09fe88def6c9621da41028a25,"5Loha taluka, Nanded district.pdf",33,used,Loha June summary for comparison only.
 ee69aa579d8259d957a9bb6a9ed43a4da9f174c19dd104536264b07931eab973,SARPANCH INFORMATION YASHADA  12.03.2021 (1) copy.xlsx,,used,Gondia March 12 workbook. Council and category columns only.
 f0825f7e087650e323aff87366b27158ac989f010cb71c81ff6085e3f9e346cb,रजिस्टर.docx,,used,Thane party register. Columns 4–8 from three tables.
-f2aac36669f08ba3ddf92253f8939ed98b34afc289c1b1c9dca26003c9fc22e9,documents beed (Grampanchayat).pdf,471,review,Beed mixed gram panchayat notices. Split by election and redact before release.
+f2aac36669f08ba3ddf92253f8939ed98b34afc289c1b1c9dca26003c9fc22e9,documents beed (Grampanchayat).pdf,471,review,"Beed. Check 2007 at page 2, 2012 at 138, 2010 at 145, 2012 at 156, 2015 at 281 and 2017 at 309. Pages 443–444 include 2018. Mixed correspondence at the end."
 f7abff988d98856c4c3dd3bf1aa39f98f203932c2cdb59945f5ebcf0ad163da8,Ps Gazzet year 1997 to 2017.pdf,29,partial,Kolhapur Panchayat Samiti 2017 pp. 21–29 released. Earlier notices start at pages 1/7/12/18.
-f8c4deca5540e7fd12246f520a1ab299996bd960756e72492e9140b5a5610237,"Dharur, Beed (Grampanchayat).pdf",57,review,Dharur GP scans. Verify handwritten terms and office.
+f8c4deca5540e7fd12246f520a1ab299996bd960756e72492e9140b5a5610237,"Dharur, Beed (Grampanchayat).pdf",57,partial,Dharur pages 2–56. Serial totals checked against page 57. Page 18 lacks a confirmed counterpart. Individual records remain.

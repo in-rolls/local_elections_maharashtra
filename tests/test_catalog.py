@@ -32,14 +32,28 @@ def test_round_trip():
         source = ROOT / row["source_table"]
         if source.name == "source_inventory.csv":
             tier = row["tier"]
-            assert tier in {"zp_member", "block_member"}
-            assert row["path"] == f"2017/{tier}_reservations.parquet"
-            expected = {
-                "data/raw/rti/thane_2017_gazette_62_redacted.pdf",
-                f"data/raw/rti/kolhapur_2017_{tier}.pdf",
-            }
-            if tier == "zp_member":
-                expected.add("data/raw/rti/hingoli_2017_reservations_tables.pdf")
+            assert tier in {"zp_member", "block_member", "gp_ward"}
+            if tier == "gp_ward":
+                expected = {
+                    f"data/raw/rti/majalgaon_{row['year']}_wards_redacted.pdf",
+                    "data/raw/rti/wardha_wards.pdf",
+                }
+            elif row["record_type"] == "seat":
+                year = row["year"]
+                assert row["path"] == f"{year}/zp_member_seats.parquet"
+                expected = {
+                    f"data/raw/rti/hingoli_{year}_seats_redacted.pdf",
+                    "data/raw/rti/ratnagiri_zp_seats.pdf",
+                }
+            else:
+                assert row["path"] == f"2017/{tier}_reservations.parquet"
+                expected = {
+                    "data/raw/rti/thane_2017_gazette_62_redacted.pdf",
+                    f"data/raw/rti/kolhapur_2017_{tier}.pdf",
+                }
+                if tier == "zp_member":
+                    expected.add("data/raw/rti/hingoli_2017_reservations_tables.pdf")
+                expected.add("data/raw/rti/buldhana_2017_reservations.pdf")
             assert set(part["source_path"].to_pylist()) == expected
             for record in part.select(["source_path", "source_sha256"]).to_pylist():
                 assert (
@@ -51,6 +65,8 @@ def test_round_trip():
             continue
         if source.suffix == ".pdf":
             assert source.name in {
+                "ratnagiri_zp_seats.pdf",
+                "wardha_wards.pdf",
                 "thane_2017_gazette_62_redacted.pdf",
                 "majalgaon_2017_wards_redacted.pdf",
                 "majalgaon_2018_wards_redacted.pdf",

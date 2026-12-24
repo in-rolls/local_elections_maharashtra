@@ -27,6 +27,11 @@ the council numbers restart in December, so include the schedule date in joins.
 block constituencies to the 2017 reservation tables. Filter by district
 before matching constituency numbers.
 
+[Ratnagiri, Buldhana and Wardha](data/README.md#ratnagiri-buldhana-and-wardha)
+add 284 district divisions, 164 district and block reservations and 593
+ward entries. The [Buldhana roster and Dharur register](data/README.md#roster-and-register-checks)
+provide separate checks on coverage.
+
 The [Thane 2017 reservation tables](data/README.md#thane-2017) cover 52 Zilla
 Parishad and 104 Panchayat Samiti constituencies. Each record points to a
 page and row in the [gazette with names and addresses removed](data/raw/rti/thane_2017_gazette_62_redacted.pdf).

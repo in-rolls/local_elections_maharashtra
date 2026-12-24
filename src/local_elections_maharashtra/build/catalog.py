@@ -2,14 +2,22 @@
 
 import csv
 import hashlib
+from itertools import chain
 
 import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 
-from local_elections_maharashtra.build import hingoli, loha, majalgaon, thane_register
+from local_elections_maharashtra.build import (
+    gazettes,
+    hingoli,
+    loha,
+    majalgaon,
+    thane_register,
+)
 from local_elections_maharashtra.build.kolhapur import append_kolhapur
 from local_elections_maharashtra.build.thane import reservations
+from local_elections_maharashtra.collect import hinganghat, ratnagiri
 from local_elections_maharashtra.paths import DATA, RELEASE
 
 MUMBAI = DATA / "maharashtra/release"
@@ -19,16 +27,37 @@ OFFICE = "municipal_corporation_ward"
 def tables():
     # Shared year files retain district and PDF identifiers on each row.
     thane, block = reservations()
-    yield hingoli.INVENTORY, "2017", block[2], append_kolhapur(block[3], "block_member")
-    for source, year, stem, table in hingoli.divisions():
+    district_seats = gazettes.seats()
+    labels = gazettes.reservations()
+    yield ratnagiri.PDF, "1997", "zp_member_seats", district_seats.pop("1997")
+    block_table = append_kolhapur(block[3], "block_member")
+    yield hingoli.INVENTORY, "2017", block[2], pa.concat_tables(
+        [block_table, labels["block_member"]], promote_options="default"
+    )
+    for source, year, stem, table in chain(hingoli.divisions(), hingoli.tables()):
         if (year, stem) == ("2017", "zp_member_reservations"):
             source = hingoli.INVENTORY
             table = pa.concat_tables([thane[3], table], promote_options="default")
             table = append_kolhapur(table, "zp_member")
+            table = pa.concat_tables(
+                [table, labels["zp_member"]], promote_options="default"
+            )
+        elif stem == "zp_member_seats":
+            source = hingoli.INVENTORY
+            table = pa.concat_tables(
+                [table, district_seats.pop(year)], promote_options="default"
+            )
         yield source, year, stem, table
-    yield from majalgaon.reservations()
+    if district_seats:
+        raise ValueError("Unpublished Ratnagiri rounds")
+    wardha = gazettes.wards()
+    for _, year, stem, table in majalgaon.reservations():
+        yield hingoli.INVENTORY, year, stem, pa.concat_tables(
+            [table, wardha.pop(year)], promote_options="default"
+        )
+    for year, table in wardha.items():
+        yield hinganghat.PDF, year, "gp_ward_reservations", table
     yield from loha.reservations()
-    yield from hingoli.tables()
     yield from hingoli.block_seats()
     yield from thane_register.tables()
     for kind in ("results", "candidates"):
@@ -100,9 +129,17 @@ def build():
             raise ValueError(f"Changed cells in {path}")
         if source == hingoli.INVENTORY:
             coverage = (
-                " and ".join(sorted(set(table["district"].to_pylist())))
+                ", ".join(sorted(set(table["district"].to_pylist())))
                 + ". Check district and source_path."
             )
+        elif source == hinganghat.PDF:
+            coverage = (
+                "Wardha district, listed general and by-election wards"
+                if folder == "2015"
+                else "Hinganghat, serials 44–46 absent"
+            )
+        elif source == ratnagiri.PDF:
+            coverage = "Ratnagiri district, elected member notice"
         elif source.name.startswith("hingoli_") and folder != "2012":
             if stem.endswith("_seats"):
                 coverage = "Hingoli district, divisions in the elected member return"
@@ -118,10 +155,6 @@ def build():
             coverage = "Hingoli district, constituencies in the elected member return"
         elif source == loha.PDF:
             coverage = "Nanded, Loha block, August 2022 notices for 32 councils"
-        elif source == majalgaon.EARLY_PDF:
-            coverage = "Beed, Majalgaon block, October and December 2017 schedules"
-        elif source == majalgaon.PDF:
-            coverage = "Beed, Majalgaon block, February 2018 schedule only"
         elif folder == "historical":
             coverage = (
                 "Selected GP rounds from RTI documents and the reservation workbook"
