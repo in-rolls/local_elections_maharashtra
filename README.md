@@ -72,6 +72,9 @@ Column names follow that repository's pooled schema.
 
 <!-- status:end -->
 
+- **One counting contest has no seat link.** Five rows from a 2017 contest match
+  two seats by programme and place name. The rows remain in `sarpanch_candidates`
+  without assigning the contest to either seat.
 - **Sarpanch seats only.** The SEC portal collection excludes ward-member seats.
 - **2017 has no candidate names.** Every 2017 counting row prints `NOTA` in the name column; the
   names are released as missing and no 2017 winner is named. Votes and ranks are kept.
@@ -87,8 +90,9 @@ Sources, every column, what was changed from the sources, known issues and the c
 ## Council history and term dates
 
 [Council history](data/checks/gp_history.parquet) has one row per workbook local
-body ID. Join it to [coverage](data/checks/sarpanch_coverage.parquet) on `lbid`
-as a many-to-one join. It links the [SEC expiry register](data/checks/gp_expiry.parquet)
+body ID. Start with [coverage](data/checks/sarpanch_coverage.parquet), which has
+six rounds per ID, and join council history on `lbid` to keep one row per ID
+and round. Council history links the [SEC expiry register](data/checks/gp_expiry.parquet)
 and dated Local Government Directory records. The 2021 flag identifies leads
 for checking council records. It cannot establish indirect selection.
 See [sources, linkage rules and examples](data/sec_expiry.md#council-history).

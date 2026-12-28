@@ -68,8 +68,10 @@ election method require additional evidence.
 ## Council history
 
 [gp_history.parquet](checks/gp_history.parquet) has one row per nonblank workbook
-local body ID (27,813). Join to [coverage](checks/sarpanch_coverage.parquet) by
-`lbid` with `validate="many_to_one"`. This file describes dated observations.
+local body ID (27,813). Start with [coverage](checks/sarpanch_coverage.parquet)
+on the left and council history on the right. In pandas,
+`coverage.merge(history, on="lbid", how="left", validate="many_to_one")`
+keeps all 166,878 rows, one per ID and round. Council history describes dated observations.
 An LGD event in one year does not establish continuous existence across rounds.
 The coverage table retains the evidence from reservation and election reports.
 
